@@ -20,8 +20,8 @@ import { Card } from '@/components/ui/Card'
 import { ROUTES } from '@/routes/constants'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useReveal } from '@/hooks/useReveal'
-import { useCountUp } from '@/hooks/useCountUp'
 import { useLandingStats } from '@/features/landing/hooks/useLandingStats'
+import LiveStats from '@/features/landing/components/LiveStats'
 import { cn } from '@/lib/utils'
 
 /** Wrapper that fades + rises its children in the first time they scroll into view. */
@@ -36,40 +36,6 @@ function Reveal({ as: Tag = 'div', delay = 0, className, children, ...rest }) {
     >
       {children}
     </Tag>
-  )
-}
-
-/**
- * One live figure in the hero strip: skeleton while the count loads, then the
- * number counts up as it scrolls into view.
- */
-function StatCard({ value, label, delay = 0, shown, failed }) {
-  const count = useCountUp(value, { enabled: shown })
-  const { i18n } = useTranslation()
-  const loading = value == null && !failed
-  const display = failed
-    ? '—'
-    : loading
-      ? null
-      : new Intl.NumberFormat(i18n.language?.startsWith('bn') ? 'bn-BD' : 'en-US').format(
-          count ?? value
-        )
-
-  return (
-    <div
-      className="animate-pop-in px-6 first:pl-0"
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {loading ? (
-        <>
-          <span aria-hidden="true" className="block h-8 w-14 animate-pulse rounded bg-slate-200" />
-          <span className="sr-only">{label}</span>
-        </>
-      ) : (
-        <p className="font-display text-3xl font-medium text-brand-700 tabular-nums">{display}</p>
-      )}
-      <p className="mt-1 text-xs text-slate-500">{label}</p>
-    </div>
   )
 }
 
@@ -268,20 +234,14 @@ export default function LandingPage() {
           {/* ledger strip: live counts across the full width */}
           <div ref={statsRef} className="mt-14 border-t border-slate-300 lg:mt-20">
             <p className="flex items-center gap-2 pt-4 text-xs text-slate-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" />
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />
+              </span>
               {t('landing.statsLive', { defaultValue: 'Live data' })}
             </p>
-            <div data-testid="live-stats" className="grid grid-cols-3 divide-x divide-slate-300 pb-10 pt-3">
-              {statCards.map((card, i) => (
-                <StatCard
-                  key={card.key}
-                  value={card.value}
-                  label={card.label}
-                  failed={stats.isError}
-                  shown={statsShown}
-                  delay={380 + i * 90}
-                />
-              ))}
+            <div data-testid="live-stats" className="relative">
+              <LiveStats cards={statCards} shown={statsShown} failed={stats.isError} />
             </div>
           </div>
         </div>

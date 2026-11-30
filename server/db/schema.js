@@ -163,3 +163,35 @@ export const professors = pgTable(
     index('professors_name_idx').on(t.name),
   ]
 )
+
+/**
+ * Bangladesh university rankings. One row per university, maintained by an
+ * admin because the app never invents a position: `nationalRank` is the
+ * position inside its own `category` list ('public' | 'private'), and
+ * `worldRank` is kept only when a published source states one.
+ */
+export const rankings = pgTable(
+  'rankings',
+  {
+    id: text('id').primaryKey(),
+    university: text('university').notNull(),
+    shortName: text('short_name'),
+    category: text('category').notNull().default('public'), // 'public' | 'private'
+    city: text('city'),
+    nationalRank: integer('national_rank').notNull(),
+    worldRank: integer('world_rank'),
+    score: integer('score'), // optional 0-100 composite score
+    year: integer('year'),
+    source: text('source'),
+    sourceUrl: text('source_url'),
+    notes: text('notes'),
+    addedBy: text('added_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('rankings_rank_idx').on(t.nationalRank),
+    index('rankings_university_idx').on(t.university),
+    index('rankings_category_idx').on(t.category),
+  ]
+)

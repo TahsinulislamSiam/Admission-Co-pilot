@@ -9,7 +9,7 @@ import { and, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import { getNews, getPapers } from '../lib/news.js'
 
-const { users, sessions, universities, videos, messages, professors } = schema
+const { users, sessions, universities, videos, messages, professors, rankings } = schema
 const router = Router()
 
 const fail = (res, status, message) => res.status(status).json({ message })
@@ -376,6 +376,95 @@ router.delete('/admin/professors/:id', requireUser(true), async (req, res) => {
     .delete(professors)
     .where(eq(professors.id, req.params.id))
     .returning({ id: professors.id })
+  if (!deleted.length) return fail(res, 404, 'notFound')
+  res.json({ deleted: true })
+})
+
+// ---------------------------------------------------------------- rankings
+//
+// Bangladesh university rankings. Students read; admins maintain. `category`
+// separates the public and private lists because each is ranked on its own, and
+// `nationalRank` is the position inside that list (never invented by the app).
+
+const rankingRow = (r) => ({
+  id: r.id,
+  university: r.university,
+  shortName: r.shortName,
+  category: r.category,
+  city: r.city,
+  nationalRank: r.nationalRank,
+  worldRank: r.worldRank,
+  score: r.score,
+  year: r.year,
+  source: r.source,
+  sourceUrl: r.sourceUrl,
+  notes: r.notes,
+  updatedAt: r.updatedAt,
+})
+
+/** Shared input parsing so create and update validate the same way. */
+const rankingValues = (b) => {
+  const rank = Number(b.nationalRank)
+  const world = b.worldRank === '' || b.worldRank == null ? null : Number(b.worldRank)
+  const score = b.score === '' || b.score == null ? null : Number(b.score)
+  const year = b.year === '' || b.year == null ? null : Number(b.year)
+  const category = b.category === 'private' ? 'private' : 'public'
+  return {
+    university: String(b.university ?? '').trim().slice(0, 160),
+    shortName: b.shortName ? String(b.shortName).trim().slice(0, 20) : null,
+    category,
+    city: b.city ? String(b.city).trim().slice(0, 80) : null,
+    nationalRank: Number.isFinite(rank) ? Math.trunc(rank) : null,
+    worldRank: Number.isFinite(world) ? Math.trunc(world) : null,
+    score: Number.isFinite(score) ? Math.trunc(score) : null,
+    year: Number.isFinite(year) ? Math.trunc(year) : null,
+    source: b.source ? String(b.source).trim().slice(0, 200) : null,
+    sourceUrl: b.sourceUrl ? String(b.sourceUrl).trim().slice(0, 300) : null,
+    notes: b.notes ? String(b.notes).trim().slice(0, 500) : null,
+  }
+}
+
+router.get('/rankings', async (req, res) => {
+  const category = String(req.query.category ?? '').trim()
+  const order = [rankings.nationalRank, rankings.university]
+  const rows =
+    category && category !== 'all'
+      ? await db.select().from(rankings).where(eq(rankings.category, category)).orderBy(...order)
+      : await db.select().from(rankings).orderBy(...order)
+  res.json(rows.map(rankingRow))
+})
+
+router.post('/admin/rankings', requireUser(true), async (req, res) => {
+  const v = rankingValues(req.body ?? {})
+  if (!v.university) return fail(res, 400, 'universityRequired')
+  if (!v.nationalRank || v.nationalRank < 1) return fail(res, 400, 'rankRequired')
+
+  const [row] = await db
+    .insert(rankings)
+    .values({ id: `r-${randomUUID()}`, ...v, addedBy: req.user.id })
+    .returning()
+  res.json(rankingRow(row))
+})
+
+router.patch('/admin/rankings/:id', requireUser(true), async (req, res) => {
+  const v = rankingValues(req.body ?? {})
+  if (!v.university) return fail(res, 400, 'universityRequired')
+  if (!v.nationalRank || v.nationalRank < 1) return fail(res, 400, 'rankRequired')
+
+  const [row] = await db
+    .update(rankings)
+    .set({ ...v, updatedAt: new Date() })
+    .where(eq(rankings.id, req.params.id))
+    .returning()
+  if (!row) return fail(res, 404, 'notFound')
+  res.json(rankingRow(row))
+})
+
+router.delete('/admin/rankings/:id', requireUser(true), async (req, res) => {
+  const deleted = await db
+    .delete(rankings)
+    .where(eq(rankings.id, req.params.id))
+    .returning({ id: rankings.id })
   if (!deleted.length) return fail(res, 404, 'notFound')
   res.json({ deleted: true })
 })
