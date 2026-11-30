@@ -18,6 +18,7 @@ import {
   X,
   ShieldCheck,
   Newspaper,
+  Trophy,
 } from 'lucide-react'
 import { ROUTES } from '@/routes/constants'
 import { useAuthStore } from '@/store/authStore'
@@ -37,6 +38,7 @@ const navGroups = [
     { to: ROUTES.publicUniversities, icon: Landmark, key: 'nav.publicUniversities' },
     { to: ROUTES.privateUniversities, icon: Building2, key: 'nav.privateUniversities' },
     { to: ROUTES.professors, icon: GraduationCap, key: 'nav.professors' },
+    { to: ROUTES.rankings, icon: Trophy, key: 'nav.rankings' },
     { to: ROUTES.compare, icon: Scale, key: 'nav.compare' },
   ],
   [

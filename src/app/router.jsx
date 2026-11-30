@@ -36,6 +36,7 @@ const VideoSectionPage = lazy(() => import('@/features/videos/pages/VideoSection
 const NewspaperPage = lazy(() => import('@/features/news/pages/NewspaperPage'))
 const StudentMailPage = lazy(() => import('@/features/mail/pages/StudentMailPage'))
 const ProfessorsPage = lazy(() => import('@/features/professors/pages/ProfessorsPage'))
+const RankingsPage = lazy(() => import('@/features/rankings/pages/RankingsPage'))
 
 // --- admin pages (lazy) ---
 const AdminOverviewPage = lazy(() => import('@/features/admin/pages/AdminOverviewPage'))
@@ -47,6 +48,7 @@ const AdminUsersPage = lazy(() => import('@/features/admin/pages/AdminUsersPage'
 const AdminVideosPage = lazy(() => import('@/features/admin/pages/AdminVideosPage'))
 const AdminMailPage = lazy(() => import('@/features/admin/pages/AdminMailPage'))
 const AdminProfessorsPage = lazy(() => import('@/features/admin/pages/AdminProfessorsPage'))
+const AdminRankingsPage = lazy(() => import('@/features/admin/pages/AdminRankingsPage'))
 
 /** Wrap a lazy page in the shared Suspense loader. */
 const lz = (Component) => (
@@ -94,6 +96,7 @@ export const router = createBrowserRouter([
           { path: 'private-universities', element: lz(PrivateDirectoryPage) },
           { path: 'private-universities/:id', element: lz(PrivateDetailPage) },
           { path: 'professors', element: lz(ProfessorsPage) },
+          { path: 'rankings', element: lz(RankingsPage) },
           { path: 'compare', element: lz(ComparePage) },
           { path: 'assistant', element: lz(AssistantPage) },
           { path: 'recommendations', element: lz(RecommendationsPage) },
@@ -127,6 +130,7 @@ export const router = createBrowserRouter([
           { path: 'videos', element: lz(AdminVideosPage) },
           { path: 'mail', element: lz(AdminMailPage) },
           { path: 'professors', element: lz(AdminProfessorsPage) },
+          { path: 'rankings', element: lz(AdminRankingsPage) },
         ],
       },
       { path: 'circulars/:id/review', element: lz(CircularReviewPage) },

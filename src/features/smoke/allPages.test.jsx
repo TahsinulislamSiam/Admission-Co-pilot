@@ -209,6 +209,23 @@ const byPath = (url) => {
         profileUrl: 'https://du.ac.bd/p',
       },
     ]
+  if (path.startsWith('/rankings'))
+    return [
+      {
+        id: 'r1',
+        university: 'University of Dhaka',
+        shortName: 'DU',
+        category: 'public',
+        city: 'Dhaka',
+        nationalRank: 1,
+        worldRank: 801,
+        score: 82,
+        year: 2026,
+        source: 'QS',
+        sourceUrl: 'https://www.topuniversities.com/',
+        notes: null,
+      },
+    ]
   if (path.startsWith('/mail/inbox')) return []
   if (path.startsWith('/mail/sent')) return []
   if (path.startsWith('/mail/unread')) return { total: 0 }
@@ -252,6 +269,7 @@ const VideoSectionPage = pick(await import('@/features/videos/pages/VideoSection
 const NewspaperPage = pick(await import('@/features/news/pages/NewspaperPage'))
 const StudentMailPage = pick(await import('@/features/mail/pages/StudentMailPage'))
 const ProfessorsPage = pick(await import('@/features/professors/pages/ProfessorsPage'))
+const RankingsPage = pick(await import('@/features/rankings/pages/RankingsPage'))
 const NotFoundPage = pick(await import('@/features/misc/pages/NotFoundPage'))
 const AdminOverviewPage = pick(await import('@/features/admin/pages/AdminOverviewPage'))
 const CircularUploadPage = pick(await import('@/features/admin/pages/CircularUploadPage'))
@@ -260,6 +278,7 @@ const QuestionReviewPage = pick(await import('@/features/admin/pages/QuestionRev
 const AdminUsersPage = pick(await import('@/features/admin/pages/AdminUsersPage'))
 const AdminVideosPage = pick(await import('@/features/admin/pages/AdminVideosPage'))
 const AdminProfessorsPage = pick(await import('@/features/admin/pages/AdminProfessorsPage'))
+const AdminRankingsPage = pick(await import('@/features/admin/pages/AdminRankingsPage'))
 const AdminMailPage = pick(await import('@/features/admin/pages/AdminMailPage'))
 
 const PAGES = [
@@ -281,6 +300,7 @@ const PAGES = [
   ['NewspaperPage', NewspaperPage, '/app/newspaper'],
   ['StudentMailPage', StudentMailPage, '/app/mail'],
   ['ProfessorsPage', ProfessorsPage, '/app/professors'],
+  ['RankingsPage', RankingsPage, '/app/rankings'],
   ['AdminOverviewPage', AdminOverviewPage, '/admin/overview'],
   ['CircularUploadPage', CircularUploadPage, '/admin/circulars'],
   ['RecordsPage', RecordsPage, '/admin/records'],
@@ -288,6 +308,7 @@ const PAGES = [
   ['AdminUsersPage', AdminUsersPage, '/admin/users'],
   ['AdminVideosPage', AdminVideosPage, '/admin/videos'],
   ['AdminProfessorsPage', AdminProfessorsPage, '/admin/professors'],
+  ['AdminRankingsPage', AdminRankingsPage, '/admin/rankings'],
   ['AdminMailPage', AdminMailPage, '/admin/mail'],
   ['NotFoundPage', NotFoundPage, '/nope'],
 ]

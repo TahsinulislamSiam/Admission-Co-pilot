@@ -16,6 +16,7 @@ export const ROUTES = {
   privateUniversities: '/app/private-universities',
   privateUniversityDetail: '/app/private-universities/:id',
   professors: '/app/professors',
+  rankings: '/app/rankings',
   compare: '/app/compare',
   assistant: '/app/assistant',
   recommendations: '/app/recommendations',
@@ -39,6 +40,7 @@ export const ROUTES = {
   adminVideos: '/admin/videos',
   adminMail: '/admin/mail',
   adminProfessors: '/admin/professors',
+  adminRankings: '/admin/rankings',
 }
 
 export const route = (path, params) => {

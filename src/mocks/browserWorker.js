@@ -24,6 +24,8 @@ const DB_PATHS = [
   '/api/mail',
   '/api/professors',
   '/api/admin/professors',
+  '/api/rankings',
+  '/api/admin/rankings',
   '/api/news',
 ]
 
