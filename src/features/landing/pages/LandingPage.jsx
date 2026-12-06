@@ -140,7 +140,7 @@ export default function LandingPage() {
               </p>
               <div className="mt-7 flex animate-fade-in-up flex-wrap justify-center gap-3 [animation-delay:280ms]">
                 <Link to={ROUTES.register}>
-                  <Button size="lg" className="rounded-full bg-slate-950 px-7 text-white shadow-lg hover:bg-slate-800">{t('landing.ctaPrimary')}</Button>
+                  <Button size="lg" className="rounded-full bg-sky-600 px-7 text-white shadow-lg hover:bg-sky-700">{t('landing.ctaPrimary')}</Button>
                 </Link>
                 <Link to={ROUTES.login}>
                   <Button size="lg" variant="ghost" className="rounded-full border border-slate-900/15 bg-white/65 px-7 text-slate-900 hover:bg-white">
@@ -213,7 +213,7 @@ export default function LandingPage() {
 
           <div className="mt-7 flex justify-center">
             <Link to={ROUTES.register}>
-              <Button size="lg" className="rounded-full bg-slate-950 px-8 text-white shadow-lg hover:bg-slate-800">
+              <Button size="lg" className="rounded-full bg-sky-600 px-8 text-white shadow-lg hover:bg-sky-700">
                 {t('landing.ctaPrimary')}
               </Button>
             </Link>
@@ -274,7 +274,7 @@ export default function LandingPage() {
           <p className="relative mx-auto mt-3 max-w-xl text-brand-100">{t('landing.ctaDesc')}</p>
           <div className="relative mt-8">
             <Link to={ROUTES.register}>
-              <Button size="lg" variant="accent" className="group">
+              <Button size="lg" variant="accent" className="group bg-sky-600 text-white hover:bg-sky-700">
                 {t('landing.ctaButton')}
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Button>

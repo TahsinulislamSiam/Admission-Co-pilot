@@ -41,7 +41,7 @@ export function Navbar() {
           <LanguageSwitcher className={LANG_ON_LIGHT} />
           {isAuthenticated ? (
             <Link to={ROUTES.dashboard}>
-              <Button variant="accent" size="sm">
+              <Button variant="accent" size="sm" className="bg-sky-600 text-white hover:bg-sky-700">
                 {t('nav.dashboard')}
               </Button>
             </Link>
@@ -57,7 +57,7 @@ export function Navbar() {
                 </Button>
               </Link>
               <Link to={ROUTES.register}>
-                <Button variant="accent" size="sm">
+                <Button variant="accent" size="sm" className="bg-sky-600 text-white hover:bg-sky-700">
                   {t('nav.getStarted')}
                 </Button>
               </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
             </a>
             {isAuthenticated ? (
               <Link to={ROUTES.dashboard}>
-                <Button variant="accent" className="w-full" size="sm">
+                <Button variant="accent" className="w-full bg-sky-600 text-white hover:bg-sky-700" size="sm">
                   {t('nav.dashboard')}
                 </Button>
               </Link>
@@ -105,7 +105,7 @@ export function Navbar() {
                   </Button>
                 </Link>
                 <Link to={ROUTES.register} className="flex-1">
-                  <Button variant="accent" className="w-full" size="sm">
+                  <Button variant="accent" className="w-full bg-sky-600 text-white hover:bg-sky-700" size="sm">
                     {t('nav.getStarted')}
                   </Button>
                 </Link>
