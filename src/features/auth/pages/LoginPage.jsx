@@ -53,14 +53,16 @@ export default function LoginPage() {
       if (user.role === 'admin' && !from) navigate(ROUTES.adminOverview, { replace: true })
       else navigate(from || ROUTES.dashboard, { replace: true })
     } catch (e) {
+      const errorMessage = e.message || e.normalized?.message
       const msg =
-        e.message === 'userNotFound'
+        errorMessage === 'userNotFound'
           ? 'userNotFound'
-          : e.message === 'invalidCredentials'
+          : errorMessage === 'invalidCredentials'
             ? 'invalidCredentials'
-            : 'generic'
+            : errorMessage === 'timeout'
+              ? 'timeout'
+              : 'generic'
       setError('email', { message: msg })
-      setError('password', { message: ' ' })
     }
   }
 
@@ -68,8 +70,9 @@ export default function LoginPage() {
     <div className="relative isolate flex min-h-screen flex-col bg-slate-50">
       <AuthNavbar />
       <AuthBackground />
-      <div className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full rounded-2xl border border-white/60 bg-white/45 p-8 shadow-[0_8px_32px_rgba(30,59,47,0.12)] backdrop-blur-xl lg:w-[45%]">
+      <div className="flex flex-1 items-center justify-center px-4 py-12 lg:justify-start lg:pl-12 xl:pl-24">
+        <div className="w-full lg:w-[45%] lg:max-w-xl">
+          <div className="rounded-2xl border border-white/60 bg-white/55 p-8 shadow-[0_8px_32px_rgba(35,40,38,0.12)] backdrop-blur-xl">
           <h1 className="text-center text-xl font-semibold text-slate-900">
             {isAdminMode ? t('auth.adminLoginTitle') : t('auth.loginTitle')}
           </h1>
@@ -112,6 +115,13 @@ export default function LoginPage() {
               </>
             )}
           </p>
+          </div>
+          <Link
+            to={ROUTES.landing}
+            className="mt-5 block text-center text-3xl font-bold tracking-wide text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] hover:text-white sm:text-4xl"
+          >
+            {t('common.appName')}
+          </Link>
         </div>
       </div>
     </div>

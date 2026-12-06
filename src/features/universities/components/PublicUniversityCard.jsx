@@ -24,7 +24,7 @@ export function PublicUniversityCard({ university: u }) {
   const urgent = days != null && days >= 0 && days <= 14
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300">
+    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-card-hover">
       <header>
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-base font-medium leading-snug text-slate-900">{loc(u.name)}</h3>

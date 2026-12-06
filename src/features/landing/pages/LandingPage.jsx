@@ -177,10 +177,10 @@ export default function LandingPage() {
       {/* ---------- How it works ---------- */}
       <section
         id="how-it-works"
-        className="how-growth-section relative isolate min-h-[680px] scroll-mt-20 overflow-hidden bg-white"
+        className="how-growth-section relative isolate min-h-[680px] scroll-mt-20 overflow-hidden bg-primarySky"
         style={{
           backgroundImage:
-            'linear-gradient(to bottom, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 18%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0) 52%), url(/Images/hero2.png)',
+            'linear-gradient(to bottom, rgba(128,202,253,0.94) 0%, rgba(166,217,253,0.82) 18%, rgba(228,241,253,0.18) 38%, rgba(228,241,253,0) 52%), url(/Images/hero2.png)',
           backgroundPosition: 'center, center bottom',
           backgroundRepeat: 'no-repeat',
         }}
@@ -191,7 +191,7 @@ export default function LandingPage() {
               {t('landing.badge')}
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-slate-950 sm:text-4xl lg:text-5xl">
-              <span className="relative isolate inline-block px-2 after:absolute after:inset-x-0 after:bottom-1 after:-z-10 after:h-4 after:-rotate-1 after:bg-brand-200">
+              <span className="relative isolate inline-block px-2 after:absolute after:inset-x-0 after:bottom-1 after:-z-10 after:h-4 after:-rotate-1 after:bg-accent-200">
                 {t('landing.howTitle')}
               </span>
             </h2>

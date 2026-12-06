@@ -14,6 +14,9 @@ import {
   UserRound,
   LifeBuoy,
   Newspaper,
+  BookOpen,
+  Clock3,
+  ChevronRight,
 } from 'lucide-react'
 import {
   LineChart,
@@ -77,7 +80,8 @@ export default function DashboardPage() {
   const noData = !analytics || analytics.testsTaken === 0
 
   return (
-    <div>
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <main className="min-w-0">
       {/* header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -88,8 +92,50 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Continue preparing: prominent actions take the place of generic course cards. */}
+      <section className="mb-6">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-slate-900">{t('dashboard.suggestedTitle')}</h2>
+          <span className="text-xs font-medium text-slate-500">{t('dashboard.subtitle')}</span>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link
+            to={ROUTES.tests}
+            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-card-hover"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-600 text-white">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <ChevronRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-sky-700" />
+            </div>
+            <h3 className="mt-4 font-semibold text-slate-900">{t('nav.mockTests')}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-500">{t('dashboard.takeFirstTest')}</p>
+            <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-sky-700">
+              {t('dashboard.startSuggested')} <ArrowRight className="h-4 w-4" />
+            </div>
+          </Link>
+          <Link
+            to={ROUTES.assistant}
+            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-card-hover"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-600 text-white">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <ChevronRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-sky-700" />
+            </div>
+            <h3 className="mt-4 font-semibold text-slate-900">{t('nav.assistant')}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-500">{t('dashboard.suggestedSubtitle')}</p>
+            <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-sky-700">
+              {t('dashboard.quickLinks')} <ArrowRight className="h-4 w-4" />
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {noData ? (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden shadow-md shadow-slate-900/5">
           <div className="grid items-center gap-8 p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
             <div>
               <h2 className="text-2xl font-medium leading-snug text-slate-900">{t('dashboard.noData')}</h2>
@@ -116,7 +162,7 @@ export default function DashboardPage() {
               { icon: Trophy, label: t('dashboard.bestScore'), value: `${analytics.bestScore}%`, tone: 'text-accent-500' },
               { icon: PlayCircle, label: t('dashboard.lastScore'), value: `${analytics.lastScore}%`, tone: 'text-emerald-600' },
             ].map((s, i) => (
-              <Card key={i}>
+              <Card key={i} className="shadow-md shadow-slate-900/5">
                 <CardContent className="py-4">
                   <p className="text-xs text-slate-500">{s.label}</p>
                   <p className="mt-1 text-3xl font-medium tabular-nums text-slate-900">{s.value}</p>
@@ -126,7 +172,7 @@ export default function DashboardPage() {
           </div>
 
           {/* charts row 1: history */}
-          <Card className="mb-6">
+          <Card className="mb-6 shadow-md shadow-slate-900/5">
             <CardHeader>
               <CardTitle>{t('dashboard.historyChartTitle')}</CardTitle>
               <p className="mt-0.5 text-xs text-slate-400">{t('dashboard.historyChartSubtitle')}</p>
@@ -138,19 +184,19 @@ export default function DashboardPage() {
                     <XAxis
                       dataKey="label"
                       tickFormatter={(v, i) => `${i + 1}`}
-                      tick={{ fontSize: 11, fill: '#8A9279' }}
+                      tick={{ fontSize: 11, fill: '#667F88' }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: '#8A9279' }}
+                      tick={{ fontSize: 11, fill: '#667F88' }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <Tooltip
-                      cursor={{ stroke: '#7F8C6A', strokeDasharray: '4 4' }}
-                      contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
+                      cursor={{ stroke: '#2C678E', strokeDasharray: '4 4' }}
+                      contentStyle={{ borderRadius: 12, border: '1px solid #C4DDED', fontSize: 13 }}
                       formatter={(value) => [`${value}%`, t('dashboard.score')]}
                       labelFormatter={(v, payload) => {
                         const p = payload?.[0]?.payload
@@ -160,9 +206,9 @@ export default function DashboardPage() {
                     <Line
                       type="monotone"
                       dataKey="percentage"
-                      stroke="#1E3B2F"
+                      stroke="#2C678E"
                       strokeWidth={2.5}
-                      dot={{ r: 4, fill: '#1E3B2F' }}
+                      dot={{ r: 4, fill: '#2C678E' }}
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>
@@ -174,7 +220,7 @@ export default function DashboardPage() {
           {/* charts row 2: weak topics + mistake donut */}
           <div className="mb-6 grid gap-6 lg:grid-cols-2">
             {/* weak topics bar */}
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <CardHeader>
                 <CardTitle>{t('dashboard.weakTopicsTitle')}</CardTitle>
                 <p className="mt-0.5 text-xs text-slate-400">{t('dashboard.weakTopicsSubtitle')}</p>
@@ -195,16 +241,16 @@ export default function DashboardPage() {
                           type="category"
                           dataKey="topicLabel"
                           width={130}
-                          tick={{ fontSize: 11, fill: '#4B5A46' }}
+                          tick={{ fontSize: 11, fill: '#394441' }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <Tooltip
-                          cursor={{ fill: 'rgba(16,185,129,0.06)' }}
-                          contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
+                          cursor={{ fill: 'rgba(107,145,82,0.08)' }}
+                          contentStyle={{ borderRadius: 12, border: '1px solid #D7EAF4', fontSize: 13 }}
                           formatter={(v) => [v, t('dashboard.wrongCount')]}
                         />
-                        <Bar dataKey="wrong" radius={[0, 8, 8, 0]} fill="#B85C47" barSize={18} />
+                        <Bar dataKey="wrong" radius={[0, 8, 8, 0]} fill="#232826" barSize={18} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -213,7 +259,7 @@ export default function DashboardPage() {
             </Card>
 
             {/* mistake types donut */}
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <CardHeader>
                 <CardTitle>{t('dashboard.mistakeChartTitle')}</CardTitle>
                 <p className="mt-0.5 text-xs text-slate-400">{t('dashboard.mistakeChartSubtitle')}</p>
@@ -240,7 +286,7 @@ export default function DashboardPage() {
                           ))}
                         </Pie>
                         <Tooltip
-                          contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
+                          contentStyle={{ borderRadius: 12, border: '1px solid #D7EAF4', fontSize: 13 }}
                         />
                       </PieChart>
                     </ResponsiveContainer>
@@ -266,7 +312,7 @@ export default function DashboardPage() {
 
           {/* suggested next practice + quick links */}
           <div className="grid gap-6 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
+            <Card className="shadow-md shadow-slate-900/5 lg:col-span-2">
               <CardHeader>
                 <CardTitle>{t('dashboard.suggestedTitle')}</CardTitle>
                 <p className="mt-0.5 text-xs text-slate-400">{t('dashboard.suggestedSubtitle')}</p>
@@ -296,7 +342,7 @@ export default function DashboardPage() {
             </Card>
 
             {/* quick links */}
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <CardHeader>
                 <CardTitle>{t('dashboard.quickLinks')}</CardTitle>
               </CardHeader>
@@ -322,7 +368,7 @@ export default function DashboardPage() {
           </div>
 
           {/* recent results */}
-          <Card className="mt-6">
+          <Card className="mt-6 shadow-md shadow-slate-900/5">
             <CardHeader>
               <CardTitle>{t('dashboard.recentResults')}</CardTitle>
             </CardHeader>
@@ -348,7 +394,112 @@ export default function DashboardPage() {
           </Card>
         </>
       )}
+      </main>
+      <DashboardSidePanel analytics={analytics} user={user} t={t} />
     </div>
+  )
+}
+
+function DashboardSidePanel({ analytics, user, t }) {
+  const recent = (analytics?.history ?? []).slice(-7)
+  const stats = analytics
+    ? [
+        { label: t('dashboard.testsTaken'), value: analytics.testsTaken },
+        { label: t('dashboard.avgScore'), value: `${analytics.avgScore}%` },
+        { label: t('dashboard.bestScore'), value: `${analytics.bestScore}%` },
+      ]
+    : [{ label: t('dashboard.testsTaken'), value: 0 }]
+
+  return (
+    <aside className="space-y-5 xl:sticky xl:top-20">
+      <Card className="overflow-hidden shadow-md shadow-slate-900/5">
+        <div className="bg-brand-50 p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 text-lg font-semibold text-white ring-4 ring-white">
+              {(user?.name || 'U').slice(0, 1)}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-slate-900">{user?.name}</p>
+              <p className="truncate text-xs text-slate-600">{user?.email}</p>
+            </div>
+          </div>
+          <Link to={ROUTES.profile} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+            {t('nav.profile')} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 divide-x divide-slate-100 px-2 py-4 text-center">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-1">
+              <p className="text-lg font-semibold tabular-nums text-slate-900">{stat.value}</p>
+              <p className="mt-1 text-[11px] leading-tight text-slate-500">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card className="shadow-md shadow-slate-900/5">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>{t('dashboard.historyChartTitle')}</CardTitle>
+          <Clock3 className="h-4 w-4 text-sky-700" />
+        </CardHeader>
+        <CardContent>
+          {recent.length ? (
+            <>
+              <div className="h-36">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={recent} margin={{ top: 8, right: 0, left: -28, bottom: 0 }}>
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 10, fill: '#687D85' }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis domain={[0, 100]} hide />
+                    <Tooltip
+                      cursor={{ fill: 'rgba(44,103,142,0.1)' }}
+                      contentStyle={{ borderRadius: 12, border: '1px solid #C4DDED', fontSize: 12 }}
+                      formatter={(value) => [`${value}%`, t('dashboard.score')]}
+                    />
+                    <Bar dataKey="percentage" fill="#2C678E" radius={[6, 6, 0, 0]} maxBarSize={24} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <p className="mt-2 text-xs text-slate-500">{t('dashboard.historyChartSubtitle')}</p>
+            </>
+          ) : (
+            <div className="py-3">
+              <p className="text-sm font-medium text-slate-800">{t('dashboard.noData')}</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">{t('dashboard.emptyChartHint')}</p>
+              <Link to={ROUTES.tests} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                {t('dashboard.takeFirstTest')} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card className="shadow-md shadow-slate-900/5">
+        <CardHeader>
+          <CardTitle>{t('dashboard.weakTopicsTitle')}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {analytics?.weakTopics?.length ? analytics.weakTopics.slice(0, 3).map((topic) => (
+            <Link
+              key={topic.topic}
+              to={ROUTES.tests}
+              className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 transition hover:bg-brand-50"
+            >
+              <span className="min-w-0 truncate text-sm font-medium text-slate-700">{topic.topicLabel}</span>
+              <span className="shrink-0 text-xs text-slate-500">
+                {topic.wrong} {t('dashboard.wrongCount').toLowerCase()}
+              </span>
+            </Link>
+          )) : (
+            <p className="py-2 text-sm leading-relaxed text-slate-500">{t('dashboard.noDataDesc')}</p>
+          )}
+        </CardContent>
+      </Card>
+    </aside>
   )
 }
 
@@ -358,17 +509,17 @@ function EmptyChartSketch({ label }) {
     <div className="relative h-44 rounded-xl border border-dashed border-slate-300 bg-slate-50/70">
       <svg viewBox="0 0 320 160" className="absolute inset-0 h-full w-full" aria-hidden>
         {[40, 80, 120].map((y) => (
-          <line key={y} x1="16" x2="304" y1={y} y2={y} stroke="#DED7C4" strokeWidth="1" />
+          <line key={y} x1="16" x2="304" y1={y} y2={y} stroke="#D7EAF4" strokeWidth="1" />
         ))}
         <path
           d="M16 118 C 60 108, 84 124, 120 96 S 190 70, 224 78 S 280 44, 304 34"
           fill="none"
-          stroke="#A3AE8E"
+          stroke="#2C678E"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="2 7"
         />
-        <circle cx="304" cy="34" r="4" fill="#1E3B2F" />
+        <circle cx="304" cy="34" r="4" fill="#2C678E" />
       </svg>
       <p className="absolute bottom-3 left-4 text-xs text-slate-400">{label}</p>
     </div>

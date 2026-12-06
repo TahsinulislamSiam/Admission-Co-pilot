@@ -103,7 +103,7 @@ export function PublicFilters({ universities, onFilter }) {
     }`
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/5">
       {/* row 1: search, group, clear */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-[240px] flex-1">

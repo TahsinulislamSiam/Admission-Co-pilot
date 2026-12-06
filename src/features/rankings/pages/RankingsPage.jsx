@@ -163,7 +163,7 @@ export function RankingsPage() {
                       className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:underline"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      {r.source || t('rankings.columns.source')}
+                      Open University Website
                     </a>
                   ) : (
                     <span className="text-xs text-slate-500">{r.source || '—'}</span>

@@ -83,29 +83,39 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-7xl">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">{t('profile.title')}</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">{t('profile.title')}</h1>
         <p className="mt-1 text-sm text-slate-500">{t('profile.subtitle')}</p>
       </div>
 
-      {/* Completeness */}
-      <Card className="mb-6">
-        <CardContent className="py-4">
-          <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="font-medium text-slate-700">{t('profile.completeness')}</span>
-            <span className="font-semibold text-brand-700">{completeness}%</span>
+      <Card className="mb-6 overflow-hidden shadow-md shadow-slate-900/5">
+        <div className="grid gap-5 bg-gradient-to-r from-sky-100 via-white to-brand-50 p-5 sm:grid-cols-[auto_minmax(0,1fr)_minmax(200px,0.7fr)] sm:items-center sm:p-6">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+            <UserRound className="h-8 w-8" />
           </div>
-          <Progress value={completeness} />
-          {completeness < 60 && (
-            <p className="mt-2 text-xs text-amber-600">{t('profile.completeToRecommend')}</p>
-          )}
-        </CardContent>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-800">{t('profile.accountSection')}</p>
+            <h2 className="mt-1 truncate text-xl font-semibold text-slate-900">{user?.name}</h2>
+            <p className="mt-1 truncate text-sm text-slate-600">{user?.email}</p>
+          </div>
+          <div className="rounded-2xl border border-white/80 bg-white/75 p-4 backdrop-blur-sm">
+            <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+              <span className="font-medium text-slate-700">{t('profile.completeness')}</span>
+              <span className="font-semibold text-sky-800">{completeness}%</span>
+            </div>
+            <Progress value={completeness} />
+            {completeness < 60 && (
+              <p className="mt-2 text-xs text-slate-600">{t('profile.completeToRecommend')}</p>
+            )}
+          </div>
+        </div>
       </Card>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-6">
         {/* Account */}
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <UserRound className="h-4 w-4 text-brand-600" />
@@ -126,7 +136,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Academic */}
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-brand-600" />
@@ -175,7 +185,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Preferences & budget */}
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Wallet className="h-4 w-4 text-brand-600" />
@@ -250,13 +260,58 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        <div className="flex justify-end">
-          <Button type="submit" loading={isSubmitting} disabled={!isDirty && !isSubmitting}>
+        </div>
+
+        <aside className="space-y-5 xl:sticky xl:top-20">
+          <Card className="shadow-md shadow-slate-900/5">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 text-sky-700" />
+                {t('profile.academicSection')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <SummaryRow label={t('profile.sscGpa')} value={watched.sscGpa || '—'} />
+              <SummaryRow label={t('profile.hscGpa')} value={watched.hscGpa || '—'} />
+              <SummaryRow label={t('profile.group')} value={t(`profile.groups.${watched.group}`)} />
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-md shadow-slate-900/5">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Wallet className="h-4 w-4 text-sky-700" />
+                {t('profile.preferencesSection')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <SummaryRow label={t('profile.budget')} value={watched.budget ? Number(watched.budget).toLocaleString() : '—'} />
+              <SummaryRow label={t('profile.preferredSubjects')} value={watched.preferredSubjects?.length || 0} />
+              <SummaryRow label={t('profile.preferredCities')} value={watched.preferredCities?.length || 0} />
+              <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                <Heart className="h-4 w-4 text-brand-600" />
+                {t('profile.needsHostel')}: {watched.needsHostel ? t('common.yes') : t('common.no')}
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-md shadow-slate-900/5">
+            <Button className="w-full" type="submit" loading={isSubmitting} disabled={!isDirty && !isSubmitting}>
             {!isSubmitting && <Save className="h-4 w-4" />}
             {isSubmitting ? t('common.saving') : t('common.save')}
-          </Button>
-        </div>
+            </Button>
+          </div>
+        </aside>
       </form>
+    </div>
+  )
+}
+
+function SummaryRow({ label, value }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2 text-sm last:border-0 last:pb-0">
+      <span className="text-slate-500">{label}</span>
+      <span className="max-w-[55%] truncate font-semibold text-slate-800">{value}</span>
     </div>
   )
 }
