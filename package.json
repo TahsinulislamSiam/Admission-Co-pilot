@@ -46,7 +46,6 @@
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "framer-motion": "^14.14.0",
-    "i18next": "^27.2.11",
     "i18next": "^24.2.2",
     "lucide-react": "^0.469.0",
     "msw": "^2.7.0",
