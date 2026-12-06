@@ -22,6 +22,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-transparent px-4 pt-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 bg-sky-200 px-4 pt-3 sm:px-6 lg:px-8">
       <div className="container-app flex h-14 items-center justify-between rounded-full border border-white/80 bg-white/90 shadow-lg shadow-sky-900/10 backdrop-blur">
         <Link to={ROUTES.landing} className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-white">

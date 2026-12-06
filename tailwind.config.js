@@ -44,6 +44,48 @@ export default {
           800: '#12384F',
           900: '#111111',
           950: '#080B0D',
+      // Palette: forest ink, sage, sand and cream paper (printed-prospectus feel).
+      // `slate` is re-tinted toward forest so every neutral in the app follows it.
+      colors: {
+        white: '#FCFAF5',
+        slate: {
+          50: '#F5F0E6',
+          100: '#ECE6D8',
+          200: '#DED7C4',
+          300: '#C9C1AB',
+          400: '#8A9279',
+          500: '#626E58',
+          600: '#4B5A46',
+          700: '#344A3C',
+          800: '#1E3B2F',
+          900: '#16291F',
+          950: '#0F1D16',
+        },
+        brand: {
+          50: '#F0F2E8',
+          100: '#E4E8D8',
+          200: '#CBD2BA',
+          300: '#A3AE8E',
+          400: '#7F8C6A',
+          500: '#3A5A47',
+          600: '#1E3B2F',
+          700: '#183026',
+          800: '#12251D',
+          900: '#0E1C16',
+          950: '#08120D',
+        },
+        accent: {
+          50: '#FAF6EC',
+          100: '#F2EBD8',
+          200: '#E7DAB9',
+          300: '#DAC89F',
+          400: '#D0BC93',
+          500: '#C8B48A',
+          600: '#A8935F',
+          700: '#7A6733',
+          800: '#5F4F27',
+          900: '#4A3E24',
+          950: '#2E2615',
         },
         // Status colors stay recognisable but are muted to sit inside the palette.
         emerald: {
@@ -93,6 +135,16 @@ export default {
           700: '#1D638C',
           800: '#174B6A',
           900: '#12384F',
+          50: '#EEF2F0',
+          100: '#DCE5E1',
+          200: '#BDCFC8',
+          300: '#97B1A8',
+          400: '#6F9187',
+          500: '#52766B',
+          600: '#41605A',
+          700: '#364E49',
+          800: '#2D403C',
+          900: '#253531',
         },
         purple: {
           50: '#F3F0EA',
@@ -110,6 +162,7 @@ export default {
         warning: '#9A7F47',
         danger: '#A04A37',
         info: '#287EAF',
+        info: '#41605A',
       },
       fontFamily: {
         // Latin-first stack: Inter renders English, Hind Siliguri covers Bangla glyphs
@@ -133,6 +186,8 @@ export default {
       boxShadow: {
         card: '0 1px 2px 0 rgb(17 17 17 / 0.05)',
         'card-hover': '0 12px 32px -12px rgb(18 56 79 / 0.2)',
+        card: '0 1px 0 0 rgb(30 59 47 / 0.04)',
+        'card-hover': '0 8px 24px -12px rgb(30 59 47 / 0.18)',
       },
       keyframes: {
         'typing-dot': {

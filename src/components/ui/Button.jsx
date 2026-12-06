@@ -14,6 +14,7 @@ const buttonVariants = cva(
         ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
         danger: 'bg-rose-600 text-white hover:bg-rose-700',
         accent: 'bg-brand-300 text-brand-900 hover:bg-brand-200',
+        accent: 'bg-accent-500 text-brand-900 hover:bg-accent-400',
         link: 'text-brand-700 underline-offset-4 hover:underline',
       },
       size: {

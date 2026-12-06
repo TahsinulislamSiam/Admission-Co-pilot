@@ -42,6 +42,12 @@ export default function App() {
             maxWidth: '480px',
           },
           success: { iconTheme: { primary: '#1D638C', secondary: '#fff' } },
+            background: '#1E3B2F',
+            color: '#fff',
+            fontSize: '0.9rem',
+            maxWidth: '480px',
+          },
+          success: { iconTheme: { primary: '#C8B48A', secondary: '#fff' } },
           error: { iconTheme: { primary: '#DF9C8C', secondary: '#fff' } },
         }}
       />
