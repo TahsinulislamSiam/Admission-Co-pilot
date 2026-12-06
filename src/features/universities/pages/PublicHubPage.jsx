@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Landmark, SearchX } from 'lucide-react'
+import { SearchX } from 'lucide-react'
 import { usePublicUniversities } from '../hooks/useUniversities'
 import { PublicUniversityCard } from '../components/PublicUniversityCard'
 import { PublicFilters, ViewToggle } from '../components/PublicFilters'
@@ -16,6 +16,8 @@ import { ROUTES, route } from '@/routes/constants'
 import { Link } from 'react-router-dom'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
+const NO_UNIVERSITIES = []
+
 /**
  * FR-2 — Public university hub.
  * Cards + table views, filters (dates, eligibility, exam pattern, fees, seats),
@@ -25,7 +27,10 @@ export default function PublicHubPage() {
   useDocumentTitle('nav.publicUniversities')
   const { t } = useTranslation()
   const { loc, lang } = useLocale()
-  const { data: universities = [], isLoading, isError, error } = usePublicUniversities()
+  const { data, isLoading, isError, error } = usePublicUniversities()
+  // Stable reference while loading: a fresh `[]` each render made the filter
+  // re-notify the parent forever (infinite render loop).
+  const universities = data ?? NO_UNIVERSITIES
 
   const [filtered, setFiltered] = useState([])
   const [view, setView] = useState('cards')
@@ -45,14 +50,11 @@ export default function PublicHubPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
-          <Landmark className="h-5 w-5 text-brand-600" />
-          {t('universities.publicTitle')}
-        </h1>
+        <h1 className="text-2xl font-medium text-slate-900">{t('universities.publicTitle')}</h1>
         <p className="mt-1 text-sm text-slate-500">{t('universities.publicSubtitle')}</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="space-y-5">
         <PublicFilters universities={universities} onFilter={handleFilter} />
 
         <div>
@@ -74,7 +76,7 @@ export default function PublicHubPage() {
               />
             </Card>
           ) : view === 'cards' ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((u) => (
                 <PublicUniversityCard key={u.id} university={u} />
               ))}
@@ -110,18 +112,21 @@ export default function PublicHubPage() {
                     <TD>{loc(u.city)}</TD>
                     <TD>
                       <div className="flex flex-wrap gap-1">
-                        {u.groups.map((g) => (
+                        {(u.groups || []).map((g) => (
                           <Badge key={g} variant="outline">
                             {t(`profile.groups.${g}`)}
                           </Badge>
                         ))}
+                        {(u.groups || []).length === 0 && <span className="text-xs text-slate-300">—</span>}
                       </div>
                     </TD>
-                    <TD className="text-right font-medium">{u.seatsTotal.toLocaleString('en-IN')}</TD>
-                    <TD>{formatDate(u.deadline, lang)}</TD>
+                    <TD className="text-right font-medium">
+                      {u.seatsTotal != null ? u.seatsTotal.toLocaleString('en-IN') : '—'}
+                    </TD>
+                    <TD>{u.deadline ? formatDate(u.deadline, lang) : '—'}</TD>
                     <TD>{formatBDT(u.applicationFee)}</TD>
-                    <TD>{u.minHscGpa?.toFixed(2)}</TD>
-                    <TD className="text-xs">{u.examPattern}</TD>
+                    <TD>{u.minHscGpa != null ? u.minHscGpa.toFixed(2) : '—'}</TD>
+                    <TD className="text-xs">{u.examPattern || '—'}</TD>
                     <TD>
                       <div className="flex flex-col gap-1">
                         <SourceLink url={u.sourceUrl} compact />
