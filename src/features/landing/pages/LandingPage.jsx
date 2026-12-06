@@ -2,12 +2,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Compass,
-  Bot,
-  Send,
-  Link2,
   MessagesSquare,
   ShieldCheck,
-  Target,
   FileStack,
   BarChart3,
   Scale,
@@ -20,8 +16,6 @@ import { Card } from '@/components/ui/Card'
 import { ROUTES } from '@/routes/constants'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useReveal } from '@/hooks/useReveal'
-import { useLandingStats } from '@/features/landing/hooks/useLandingStats'
-import LiveStats from '@/features/landing/components/LiveStats'
 import { cn } from '@/lib/utils'
 
 /** Wrapper that fades + rises its children in the first time they scroll into view. */
@@ -100,35 +94,12 @@ const FEATURE_ICONS = {
 export default function LandingPage() {
   useDocumentTitle('nav.home')
   const { t } = useTranslation()
-  const stats = useLandingStats()
-  const [statsRef, statsShown] = useReveal({ threshold: 0.25 })
 
   // Motivational lines for the marquee band (one list per language).
   const marqueeQuotes = t('landing.quotes', { returnObjects: true })
   const quotes = Array.isArray(marqueeQuotes) ? marqueeQuotes : []
 
   // Live figures — nothing here is hardcoded, the counts come from the API.
-  const statCards = [
-    {
-      key: 'universities',
-      icon: GraduationCap,
-      value: stats.data?.universities,
-      label: t('landing.statsUniversities', { defaultValue: 'University records' }),
-    },
-    {
-      key: 'questions',
-      icon: FileStack,
-      value: stats.data?.questions,
-      label: t('landing.statsQuestions', { defaultValue: 'Practice questions' }),
-    },
-    {
-      key: 'tests',
-      icon: Target,
-      value: stats.data?.tests,
-      label: t('landing.statsTests', { defaultValue: 'Mock tests' }),
-    },
-  ]
-
   const steps = ['s1', 's3', 's4', 's5', 's6', 's7'].map((k, i) => ({
     icon: STEP_ICONS[i],
     title: t(`landing.steps.${k}.title`),
@@ -149,101 +120,42 @@ export default function LandingPage() {
       <Navbar />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50">
-        {/* photo of the product's world: books and reading glasses, kept to the right */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-cover bg-[position:85%_35%] bg-no-repeat"
-          style={{ backgroundImage: "url('/Images/landing-hero.webp')" }}
-        />
-        {/* cream fade keeps the text on calm space; it also hands the bottom over to the stats strip */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-slate-50/85 lg:bg-transparent lg:bg-[linear-gradient(to_right,#F5F0E6_0%,#F5F0E6_38%,rgba(245,240,230,0.55)_52%,rgba(245,240,230,0)_66%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-slate-50 to-slate-50/0"
-        />
-        <div className="container-app relative pt-14 lg:pt-20">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <span className="mb-5 inline-flex animate-pop-in items-center rounded-full bg-accent-100 px-3.5 py-1 text-sm text-accent-800">
+      <section className="relative isolate overflow-hidden border-b border-sky-200 bg-gradient-to-b from-sky-200 via-sky-100 to-white">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-white/70 to-transparent" />
+        <div className="container-app relative flex min-h-[720px] flex-col items-center pt-12 text-center sm:min-h-[790px] lg:min-h-[calc(66.67vw+360px)] lg:pt-16">
+          <div className="relative z-10 flex w-full flex-col items-center">
+              <span className="mb-5 inline-flex animate-pop-in items-center rounded-full border border-white/70 bg-white/55 px-4 py-1.5 text-sm font-medium text-sky-950 shadow-sm backdrop-blur">
                 {t('landing.badge')}
               </span>
-              <h1 className="max-w-[34rem] animate-fade-in-up font-display text-4xl font-medium leading-[1.15] text-brand-700 [animation-delay:80ms] sm:text-5xl">
+              <h1 className="max-w-4xl animate-fade-in-up font-display text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 [animation-delay:80ms] sm:text-5xl lg:text-6xl">
                 {t('landing.heroTitle')}
               </h1>
-              <p className="mt-6 max-w-xl animate-fade-in-up text-base leading-relaxed text-slate-600 [animation-delay:180ms]">
+              <p className="mt-5 max-w-2xl animate-fade-in-up text-base leading-relaxed text-slate-700 [animation-delay:180ms] sm:text-lg">
                 {t('landing.heroSubtitle')}
               </p>
-              <div className="mt-8 flex animate-fade-in-up flex-wrap gap-3 [animation-delay:280ms]">
+              <div className="mt-7 flex animate-fade-in-up flex-wrap justify-center gap-3 [animation-delay:280ms]">
                 <Link to={ROUTES.register}>
-                  <Button size="lg">{t('landing.ctaPrimary')}</Button>
+                  <Button size="lg" className="rounded-full bg-slate-950 px-7 text-white shadow-lg hover:bg-slate-800">{t('landing.ctaPrimary')}</Button>
                 </Link>
                 <Link to={ROUTES.login}>
-                  <Button size="lg" variant="ghost">
+                  <Button size="lg" variant="ghost" className="rounded-full border border-slate-900/15 bg-white/65 px-7 text-slate-900 hover:bg-white">
                     {t('landing.ctaSecondary')}
                   </Button>
                 </Link>
                 <Link to={ROUTES.adminLogin}>
-                  <Button size="lg" variant="ghost">
+                  <Button size="lg" variant="ghost" className="rounded-full border border-slate-900/15 bg-white/65 text-slate-900 hover:bg-white">
                     <ShieldCheck className="h-4 w-4" />
                     {t('landing.adminLogin')}
                   </Button>
                 </Link>
               </div>
-            </div>
-
-            {/* Mock chat card */}
-            <div className="relative hidden animate-fade-in-up [animation-delay:220ms] lg:block">
-              <div className="animate-float rounded-2xl border border-slate-200 bg-white p-5 shadow-card-hover">
-                <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-                    <Bot className="h-4 w-4" />
-                  </span>
-                  <p className="text-sm font-semibold text-slate-800">{t('landing.heroCardTitle')}</p>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 px-4 py-2.5 text-sm text-white">
-                    {t('landing.heroCardQ')}
-                  </div>
-                  <div className="max-w-[92%] rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-700">
-                    {t('landing.heroCardA')}
-                    <div className="mt-2 flex items-center gap-1.5 text-xs font-medium text-brand-700">
-                      <Link2 className="h-3 w-3" />
-                      {t('landing.heroCardSource')}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-3" style={{ width: 'fit-content' }}>
-                    <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400" />
-                    <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400 [animation-delay:150ms]" />
-                    <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400 [animation-delay:300ms]" />
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5">
-                  <span className="flex-1 text-sm text-slate-400">{t('assistant.placeholder')}</span>
-                  <Send className="h-4 w-4 text-brand-600" />
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* ledger strip: live counts across the full width */}
-          <div ref={statsRef} className="mt-14 border-t border-slate-300 lg:mt-20">
-            <p className="flex items-center gap-2 pt-4 text-xs text-slate-500">
-              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />
-              </span>
-              {t('landing.statsLive', { defaultValue: 'Live data' })}
-            </p>
-            <div data-testid="live-stats" className="relative">
-              <LiveStats cards={statCards} shown={statsShown} failed={stats.isError} />
-            </div>
-          </div>
+          <img
+            src="/Images/Hero_Anime.png"
+            alt="A cheerful group of students ready to begin their university admission journey"
+            className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-screen max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%)]"
+          />
         </div>
       </section>
 
