@@ -53,10 +53,10 @@ export const MISTAKE_TYPES = ['concept', 'careless', 'time', 'guess']
 
 /** Color mapping used for mistake-type badges and charts. */
 export const MISTAKE_TYPE_COLORS = {
-  concept: '#B85C47',
-  careless: '#C8B48A',
-  time: '#52766B',
-  guess: '#7F8C6A',
+  concept: '#33779F',
+  careless: '#8FAF6C',
+  time: '#394441',
+  guess: '#6B9152',
 }
 
 export const ELIGIBILITY_STATUS = {

@@ -30,10 +30,10 @@ export function RecommendationCard({ item }) {
       : route(ROUTES.privateUniversityDetail, { id: item.universityId })
 
   return (
-    <Card className="relative overflow-hidden transition-shadow hover:shadow-card-hover">
+    <Card className="relative overflow-hidden shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
       {/* match score ribbon */}
       <div
-        className="absolute right-0 top-0 rounded-bl-xl bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white"
+        className="absolute right-0 top-0 rounded-bl-xl bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white"
         title={t('recommendations.match')}
       >
         {item.matchScore}%
@@ -41,7 +41,7 @@ export function RecommendationCard({ item }) {
 
       <CardContent>
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-800">
             {item.kind === 'public' ? (
               <Landmark className="h-4.5 w-4.5 h-[18px] w-[18px]" />
             ) : (
@@ -142,7 +142,7 @@ export function RecommendationFilters({ value, onChange }) {
   const budgetSteps = [500000, 800000, 1000000, 1500000, Infinity]
 
   return (
-    <Card className="mb-6">
+    <Card className="mb-6 shadow-md shadow-slate-900/5">
       <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-4 py-4">
         {/* budget */}
         <div className="min-w-[220px] flex-1">

@@ -52,8 +52,9 @@ export default function RegisterPage() {
     <div className="relative isolate flex min-h-screen flex-col bg-slate-50">
       <AuthNavbar />
       <AuthBackground />
-      <div className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full rounded-2xl border border-white/60 bg-white/45 p-8 shadow-[0_8px_32px_rgba(30,59,47,0.12)] backdrop-blur-xl lg:w-[45%]">
+      <div className="flex flex-1 items-center justify-center px-4 py-12 lg:justify-start lg:pl-12 xl:pl-24">
+        <div className="w-full lg:w-[45%] lg:max-w-xl">
+          <div className="rounded-2xl border border-white/50 bg-white/35 p-8 shadow-[0_8px_32px_rgba(35,40,38,0.12)] backdrop-blur-xl">
           <h1 className="text-center text-xl font-semibold text-slate-900">{t('auth.registerTitle')}</h1>
           <p className="mt-1 text-center text-sm text-slate-500">{t('auth.registerSubtitle')}</p>
 
@@ -107,6 +108,13 @@ export default function RegisterPage() {
               {t('nav.login')}
             </Link>
           </p>
+          </div>
+          <Link
+            to={ROUTES.landing}
+            className="mt-5 block text-center text-3xl font-bold tracking-wide text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] hover:text-white sm:text-4xl"
+          >
+            {t('common.appName')}
+          </Link>
         </div>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function PrivateUniversityCard({ university: u }) {
   }
 
   return (
-    <Card className={cn('flex h-full flex-col transition-shadow hover:shadow-card-hover', inCompare && 'ring-2 ring-brand-500')}>
+    <Card className={cn('flex h-full flex-col shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover', inCompare && 'ring-2 ring-brand-500')}>
       <CardContent className="flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -105,7 +105,7 @@ export function DepartmentCard({ university: u, dept: d, showUniversity = false 
   const { loc } = useLocale()
 
   return (
-    <Card className="p-4">
+    <Card className="p-4 shadow-md shadow-slate-900/5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           {showUniversity && (

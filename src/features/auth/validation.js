@@ -14,7 +14,7 @@ export const budgetSchema = z.coerce
 
 /** Login form */
 export const loginSchema = z.object({
-  email: z.string().min(1, 'emailRequired').email('emailInvalid'),
+  email: z.string().trim().toLowerCase().min(1, 'emailRequired').email('emailInvalid'),
   password: z.string().min(1, 'passwordRequired'),
 })
 

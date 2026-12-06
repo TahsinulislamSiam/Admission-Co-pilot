@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
       <AuthNavbar />
       <AuthBackground />
       <div className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full rounded-2xl border border-white/60 bg-white/45 p-8 shadow-[0_8px_32px_rgba(30,59,47,0.12)] backdrop-blur-xl lg:w-[45%]">
+        <div className="w-full rounded-2xl border border-white/60 bg-white/45 p-8 shadow-[0_8px_32px_rgba(35,40,38,0.12)] backdrop-blur-xl lg:w-[45%]">
           {sent ? (
             <div className="py-8 text-center">
               <div className="mx-auto mb-4 w-fit rounded-full bg-brand-50 p-4">

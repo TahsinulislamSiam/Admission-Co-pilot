@@ -106,15 +106,17 @@ export function NewspaperPage() {
   const updatedLabel = data?.updatedAt ? relative(new Date(data.updatedAt).toISOString()) : null
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* ---------------------------------------------------------------- head */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <Newspaper className="h-6 w-6 text-brand-600" />
-            {t('newspaper.title')}
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">{t('newspaper.subtitle')}</p>
+        <div className="flex items-center gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+            <Newspaper className="h-6 w-6" />
+          </span>
+          <div>
+            <h1 className="text-2xl font-semibold text-slate-900">{t('newspaper.title')}</h1>
+            <p className="mt-1 text-sm text-slate-500">{t('newspaper.subtitle')}</p>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           {updatedLabel && (
@@ -136,6 +138,26 @@ export function NewspaperPage() {
         </div>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[
+          { icon: Newspaper, label: t('newspaper.all'), value: items.length, tone: 'bg-sky-100 text-sky-800' },
+          { icon: Globe2, label: t('newspaper.national'), value: counts.national, tone: 'bg-brand-50 text-brand-700' },
+          { icon: Globe2, label: t('newspaper.international'), value: counts.international, tone: 'bg-accent-100 text-accent-800' },
+        ].map(({ icon: Icon, label, value, tone }) => (
+          <Card key={label} className="shadow-md shadow-slate-900/5">
+            <CardContent className="flex items-center gap-4 py-4">
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs text-slate-500">{label}</p>
+                <p className="mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
       {/* ------------------------------------------------------------ papers */}
       <section>
         <div className="mb-3">
@@ -145,7 +167,7 @@ export function NewspaperPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           {papersLoading
             ? [0, 1].map((i) => (
-                <Card key={i}>
+                <Card key={i} className="overflow-hidden shadow-md shadow-slate-900/5">
                   <div className="h-40 animate-pulse rounded-t-xl bg-slate-100" />
                   <CardContent className="space-y-2 p-4">
                     <div className="h-4 w-1/3 animate-pulse rounded bg-slate-100" />
@@ -154,7 +176,7 @@ export function NewspaperPage() {
                 </Card>
               ))
             : papers.map((paper) => (
-                <Card key={paper.id} className="overflow-hidden">
+                <Card key={paper.id} className="overflow-hidden shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
                   <a
                     href={paper.url}
                     target="_blank"
@@ -187,7 +209,7 @@ export function NewspaperPage() {
       </section>
 
       {/* ------------------------------------------------------------- filters */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-md shadow-slate-900/5">
         {SCOPES.map((s) => (
           <Button
             key={s}
@@ -210,7 +232,7 @@ export function NewspaperPage() {
       {isLoading ? (
         <SkeletonList count={4} />
       ) : isError ? (
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <EmptyState
             icon={AlertCircle}
             title={t('newspaper.errorTitle')}
@@ -218,7 +240,7 @@ export function NewspaperPage() {
           />
         </Card>
       ) : items.length === 0 ? (
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <EmptyState
             icon={Newspaper}
             title={t('newspaper.emptyTitle')}
@@ -229,7 +251,7 @@ export function NewspaperPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <li key={item.id}>
-              <Card className="h-full overflow-hidden">
+              <Card className="h-full overflow-hidden shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
                 <a
                   href={item.url}
                   target="_blank"

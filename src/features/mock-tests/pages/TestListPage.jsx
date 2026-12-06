@@ -39,18 +39,42 @@ export default function TestListPage() {
     return list.length ? Math.max(...list.map((a) => a.percentage)) : null
   }
 
+  const bestOverall = attempts.length ? Math.max(...attempts.map((a) => a.percentage)) : null
+
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
-          <FileStack className="h-5 w-5 text-brand-600" />
-          {t('tests.title')}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">{t('tests.subtitle')}</p>
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+          <FileStack className="h-6 w-6" />
+        </span>
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('tests.title')}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t('tests.subtitle')}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[
+          { icon: FileStack, label: t('tests.title'), value: tests.length, tone: 'bg-sky-100 text-sky-800' },
+          { icon: ListChecks, label: t('tests.attempts'), value: attempts.length, tone: 'bg-brand-50 text-brand-700' },
+          { icon: Trophy, label: t('tests.bestScore'), value: bestOverall == null ? '—' : `${bestOverall}%`, tone: 'bg-accent-100 text-accent-800' },
+        ].map(({ icon: Icon, label, value, tone }) => (
+          <Card key={label} className="shadow-md shadow-slate-900/5">
+            <CardContent className="flex items-center gap-4 py-4">
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs text-slate-500">{label}</p>
+                <p className="mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       {tests.length === 0 ? (
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <EmptyState icon={FileStack} title={t('dashboard.noData')} description={t('dashboard.noDataDesc')} />
         </Card>
       ) : (
@@ -60,7 +84,7 @@ export default function TestListPage() {
             const best = bestScoreFor(test.id)
             const count = attempts.filter((a) => a.testId === test.id).length
             return (
-              <Card key={test.id} className="flex flex-col transition-shadow hover:shadow-card-hover">
+              <Card key={test.id} className="flex flex-col shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
                 <CardContent className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">

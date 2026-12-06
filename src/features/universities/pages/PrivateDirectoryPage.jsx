@@ -116,17 +116,19 @@ export default function PrivateDirectoryPage() {
         ]
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
-          <Building2 className="h-5 w-5 text-brand-600" />
-          {t('universities.privateTitle')}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">{t('universities.privateSubtitle')}</p>
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+          <Building2 className="h-6 w-6" />
+        </span>
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('universities.privateTitle')}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t('universities.privateSubtitle')}</p>
+        </div>
       </div>
 
       {/* Toolbar */}
-      <div className="mb-5 flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-md shadow-slate-900/5">
         {/* view toggle byUniversity / byDepartment */}
         <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
           <button
@@ -193,7 +195,7 @@ export default function PrivateDirectoryPage() {
             ))}
           </div>
           {uniList.length === 0 && (
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <EmptyState
                 icon={SearchX}
                 title={t('universities.noResults')}
@@ -226,7 +228,7 @@ export default function PrivateDirectoryPage() {
             ))}
           </div>
           {deptList.length === 0 && (
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <EmptyState
                 icon={SearchX}
                 title={t('universities.noResults')}

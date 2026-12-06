@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SearchX } from 'lucide-react'
+import { SearchX, Landmark } from 'lucide-react'
 import { usePublicUniversities } from '../hooks/useUniversities'
 import { PublicUniversityCard } from '../components/PublicUniversityCard'
 import { PublicFilters, ViewToggle } from '../components/PublicFilters'
@@ -48,10 +48,15 @@ export default function PublicHubPage() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-medium text-slate-900">{t('universities.publicTitle')}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t('universities.publicSubtitle')}</p>
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+          <Landmark className="h-6 w-6" />
+        </span>
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('universities.publicTitle')}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t('universities.publicSubtitle')}</p>
+        </div>
       </div>
 
       <div className="space-y-5">
@@ -68,7 +73,7 @@ export default function PublicHubPage() {
           {isLoading ? (
             <SkeletonList count={4} />
           ) : filtered.length === 0 ? (
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <EmptyState
                 icon={SearchX}
                 title={t('universities.noResults')}
