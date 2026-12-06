@@ -100,7 +100,6 @@ export default function LandingPage() {
   const quotes = Array.isArray(marqueeQuotes) ? marqueeQuotes : []
 
   // Live figures — nothing here is hardcoded, the counts come from the API.
-  const steps = ['s1', 's3', 's4', 's5'].map((k, i) => ({
   const steps = ['s1', 's3', 's4', 's5', 's6', 's7'].map((k, i) => ({
     icon: STEP_ICONS[i],
     title: t(`landing.steps.${k}.title`),
@@ -120,7 +119,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-slate-50">
       {/* ---------- Hero ---------- */}
       <section
-        className="relative isolate border-b border-sky-200 bg-sky-200 bg-no-repeat"
+        className="relative isolate border-b border-sky-200 bg-primarySky bg-no-repeat"
         style={{
           backgroundImage: "url('/Images/Hero.png')",
           backgroundPosition: 'center center',
@@ -129,12 +128,6 @@ export default function LandingPage() {
       >
         <Navbar />
         <div className="hero-container container-app relative flex min-h-[720px] flex-col items-center pt-12 text-center sm:min-h-[790px] lg:min-h-[66.67vw] lg:pt-16">
-      <Navbar />
-
-      {/* ---------- Hero ---------- */}
-      <section className="relative isolate overflow-hidden border-b border-sky-200 bg-gradient-to-b from-sky-200 via-sky-100 to-white">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-white/70 to-transparent" />
-        <div className="container-app relative flex min-h-[720px] flex-col items-center pt-12 text-center sm:min-h-[790px] lg:min-h-[calc(66.67vw+360px)] lg:pt-16">
           <div className="relative z-10 flex w-full flex-col items-center">
               <span className="mb-5 inline-flex animate-pop-in items-center rounded-full border border-white/70 bg-white/55 px-4 py-1.5 text-sm font-medium text-sky-950 shadow-sm backdrop-blur">
                 {t('landing.badge')}
@@ -226,67 +219,6 @@ export default function LandingPage() {
             </Link>
           </div>
 
-          <img
-            src="/Images/Hero_Anime.png"
-            alt="A cheerful group of students ready to begin their university admission journey"
-            className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-screen max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%)]"
-          />
-        </div>
-      </section>
-
-      {/* ---------- Motivational quote marquee ---------- */}
-      <QuoteMarquee
-        quotes={quotes}
-        label={t('landing.quotesLabel', {
-          defaultValue: 'Motivational quotes for admission candidates',
-        })}
-      />
-
-      {/* ---------- How it works (6 steps) ---------- */}
-      <section id="how-it-works" className="relative isolate overflow-hidden scroll-mt-20">
-        {/* photo in a faded sepia tone (no overlay); the headline and cards sit on top */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-cover bg-[position:center_35%] bg-no-repeat"
-          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
-        />
-
-        {/* two crops of this section's own photo, tucked into the corners (z-0), behind the cards */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-2 right-0 z-0 hidden h-[261px] w-[480px] bg-[length:922px_auto] bg-[position:-127px_-127px] bg-no-repeat [mask-image:linear-gradient(to_bottom,black_55%,transparent),linear-gradient(to_left,black_60%,transparent)] [mask-composite:intersect] lg:block"
-          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-2 left-0 z-0 hidden h-[210px] w-[420px] bg-[length:1200px_auto] bg-[position:-270px_-500px] bg-no-repeat [mask-image:linear-gradient(to_top,black_55%,transparent),linear-gradient(to_right,black_60%,transparent)] [mask-composite:intersect] lg:block"
-          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
-        />
-
-        <div className="container-app relative z-10 py-20">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-medium text-brand-900 sm:text-4xl">
-              {t('landing.howTitle')}
-            </h2>
-            <p className="mt-3 text-brand-900/90">{t('landing.howSubtitle')}</p>
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((s, i) => (
-              <Reveal key={i} delay={i * 70}>
-                <Card className="group relative h-full border-slate-200 bg-white/90 p-6 transition-colors duration-200 hover:bg-white">
-                  <span className="absolute right-5 top-4 font-display text-3xl text-slate-300 transition-colors group-hover:text-accent-600">
-                    {i + 1}
-                  </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
-                    <s.icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 text-sm font-semibold text-slate-800">{s.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.desc}</p>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
