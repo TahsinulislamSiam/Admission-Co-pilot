@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, Link } from 'react-router-dom'
 import {
-  LayoutDashboard,
   FileStack,
   TrendingUp,
   Trophy,
@@ -10,8 +9,11 @@ import {
   Sparkles,
   MessagesSquare,
   Landmark,
+  GraduationCap,
   Building2,
   UserRound,
+  LifeBuoy,
+  Newspaper,
 } from 'lucide-react'
 import {
   LineChart,
@@ -31,19 +33,22 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { Skeleton, SkeletonList } from '@/components/ui/Skeleton'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/common/EmptyState'
 import { useLocale } from '@/hooks/useLocale'
 import { formatDate } from '@/lib/utils'
 import { ROUTES, route } from '@/routes/constants'
 import { MISTAKE_TYPE_COLORS, MISTAKE_TYPES } from '@/lib/constants'
 import { useAuthStore } from '@/store/authStore'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { useUnreadMail } from '@/features/mail/hooks/useMail'
 
 const quickLinks = [
   { to: ROUTES.assistant, icon: MessagesSquare, key: 'nav.assistant' },
   { to: ROUTES.recommendations, icon: Sparkles, key: 'nav.recommendations' },
   { to: ROUTES.publicUniversities, icon: Landmark, key: 'nav.publicUniversities' },
   { to: ROUTES.privateUniversities, icon: Building2, key: 'nav.privateUniversities' },
+  { to: ROUTES.professors, icon: GraduationCap, key: 'nav.professors' },
+  { to: ROUTES.newspaper, icon: Newspaper, key: 'nav.newspaper' },
+  { to: ROUTES.mail, icon: LifeBuoy, key: 'nav.mail' },
   { to: ROUTES.profile, icon: UserRound, key: 'nav.profile' },
 ]
 
@@ -55,6 +60,7 @@ const quickLinks = [
 export default function DashboardPage() {
   useDocumentTitle('nav.dashboard')
   const { t } = useTranslation()
+  const { data: unreadMail = 0 } = useUnreadMail()
   const { lang } = useLocale()
   const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
@@ -75,29 +81,30 @@ export default function DashboardPage() {
       {/* header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
-            <LayoutDashboard className="h-5 w-5 text-brand-600" />
-            {t('dashboard.welcome', { name: user?.name || '' })}
+          <h1 className="text-2xl font-medium text-slate-900">
+            {t('dashboard.welcome', { name: (user?.name || '').split(' ')[0] })}
           </h1>
           <p className="mt-1 text-sm text-slate-500">{t('dashboard.subtitle')}</p>
         </div>
       </div>
 
       {noData ? (
-        <Card>
-          <EmptyState
-            icon={FileStack}
-            title={t('dashboard.noData')}
-            description={t('dashboard.noDataDesc')}
-            action={
-              <Link to={ROUTES.tests}>
+        <Card className="overflow-hidden">
+          <div className="grid items-center gap-8 p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
+            <div>
+              <h2 className="text-2xl font-medium leading-snug text-slate-900">{t('dashboard.noData')}</h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-500">
+                {t('dashboard.noDataDesc')}
+              </p>
+              <Link to={ROUTES.tests} className="mt-6 inline-block">
                 <Button>
-                  <PlayCircle className="h-4 w-4" />
                   {t('dashboard.takeFirstTest')}
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-            }
-          />
+            </div>
+            <EmptyChartSketch label={t('dashboard.emptyChartHint')} />
+          </div>
         </Card>
       ) : (
         <>
@@ -111,9 +118,8 @@ export default function DashboardPage() {
             ].map((s, i) => (
               <Card key={i}>
                 <CardContent className="py-4">
-                  <s.icon className={`h-5 w-5 ${s.tone}`} />
-                  <p className="mt-2 text-2xl font-extrabold text-slate-800">{s.value}</p>
-                  <p className="text-xs text-slate-400">{s.label}</p>
+                  <p className="text-xs text-slate-500">{s.label}</p>
+                  <p className="mt-1 text-3xl font-medium tabular-nums text-slate-900">{s.value}</p>
                 </CardContent>
               </Card>
             ))}
@@ -132,19 +138,19 @@ export default function DashboardPage() {
                     <XAxis
                       dataKey="label"
                       tickFormatter={(v, i) => `${i + 1}`}
-                      tick={{ fontSize: 11, fill: '#94a3b8' }}
+                      tick={{ fontSize: 11, fill: '#8A9279' }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: '#94a3b8' }}
+                      tick={{ fontSize: 11, fill: '#8A9279' }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <Tooltip
-                      cursor={{ stroke: '#10b981', strokeDasharray: '4 4' }}
-                      contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13 }}
+                      cursor={{ stroke: '#7F8C6A', strokeDasharray: '4 4' }}
+                      contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
                       formatter={(value) => [`${value}%`, t('dashboard.score')]}
                       labelFormatter={(v, payload) => {
                         const p = payload?.[0]?.payload
@@ -154,9 +160,9 @@ export default function DashboardPage() {
                     <Line
                       type="monotone"
                       dataKey="percentage"
-                      stroke="#059669"
+                      stroke="#1E3B2F"
                       strokeWidth={2.5}
-                      dot={{ r: 4, fill: '#059669' }}
+                      dot={{ r: 4, fill: '#1E3B2F' }}
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>
@@ -175,7 +181,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 {analytics.weakTopics.length === 0 ? (
-                  <p className="py-10 text-center text-sm text-slate-400">🎉 {t('analysis.correctBadge')} 100%</p>
+                  <p className="py-10 text-center text-sm text-slate-400">{t('analysis.correctBadge')} 100%</p>
                 ) : (
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
@@ -189,16 +195,16 @@ export default function DashboardPage() {
                           type="category"
                           dataKey="topicLabel"
                           width={130}
-                          tick={{ fontSize: 11, fill: '#475569' }}
+                          tick={{ fontSize: 11, fill: '#4B5A46' }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <Tooltip
                           cursor={{ fill: 'rgba(16,185,129,0.06)' }}
-                          contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13 }}
+                          contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
                           formatter={(v) => [v, t('dashboard.wrongCount')]}
                         />
-                        <Bar dataKey="wrong" radius={[0, 8, 8, 0]} fill="#e11d48" barSize={18} />
+                        <Bar dataKey="wrong" radius={[0, 8, 8, 0]} fill="#B85C47" barSize={18} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -220,7 +226,7 @@ export default function DashboardPage() {
                         <Pie
                           data={MISTAKE_TYPES.map((mt) => ({
                             name: t(`analysis.mistakeTypes.${mt}`),
-                            value: analytics.mistakeCounts[mt] || 0,
+                            value: analytics.mistakeCounts?.[mt] || 0,
                             key: mt,
                           }))}
                           dataKey="value"
@@ -234,7 +240,7 @@ export default function DashboardPage() {
                           ))}
                         </Pie>
                         <Tooltip
-                          contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13 }}
+                          contentStyle={{ borderRadius: 12, border: '1px solid #DED7C4', fontSize: 13 }}
                         />
                       </PieChart>
                     </ResponsiveContainer>
@@ -247,7 +253,7 @@ export default function DashboardPage() {
                           style={{ background: MISTAKE_TYPE_COLORS[mt] }}
                         />
                         <span className="flex-1 text-slate-600">{t(`analysis.mistakeTypes.${mt}`)}</span>
-                        <span className="font-bold text-slate-800">
+                        <span className="font-semibold text-slate-800">
                           {analytics.mistakeCounts[mt] || 0}
                         </span>
                       </div>
@@ -303,6 +309,11 @@ export default function DashboardPage() {
                   >
                     <Icon className="h-4 w-4 text-brand-600" />
                     {t(key)}
+                    {key === 'nav.mail' && unreadMail > 0 && (
+                      <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        {unreadMail}
+                      </span>
+                    )}
                     <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
                   </Link>
                 ))}
@@ -337,6 +348,29 @@ export default function DashboardPage() {
           </Card>
         </>
       )}
+    </div>
+  )
+}
+
+/** A faint, hand-drawn style outline of the score chart this page will show. */
+function EmptyChartSketch({ label }) {
+  return (
+    <div className="relative h-44 rounded-xl border border-dashed border-slate-300 bg-slate-50/70">
+      <svg viewBox="0 0 320 160" className="absolute inset-0 h-full w-full" aria-hidden>
+        {[40, 80, 120].map((y) => (
+          <line key={y} x1="16" x2="304" y1={y} y2={y} stroke="#DED7C4" strokeWidth="1" />
+        ))}
+        <path
+          d="M16 118 C 60 108, 84 124, 120 96 S 190 70, 224 78 S 280 44, 304 34"
+          fill="none"
+          stroke="#A3AE8E"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="2 7"
+        />
+        <circle cx="304" cy="34" r="4" fill="#1E3B2F" />
+      </svg>
+      <p className="absolute bottom-3 left-4 text-xs text-slate-400">{label}</p>
     </div>
   )
 }
@@ -382,7 +416,7 @@ function suggestedTests(analytics) {
   ]
 
   for (const s of suggestions) {
-    s.mistakes = (analytics.weakTopics || []).filter(
+    s.mistakes = (analytics.weakTopics ?? []).filter(
       (wt) => s.topicKeys.includes(wt.topic) || s.topicKeys.includes(wt.topicLabel)
     ).length
   }

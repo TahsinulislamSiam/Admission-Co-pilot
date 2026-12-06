@@ -1,17 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  Sparkles,
+  Compass,
   MessagesSquare,
   ShieldCheck,
-  Target,
   FileStack,
   BarChart3,
   Scale,
   GraduationCap,
-  Bot,
-  Send,
-  Link2,
   ArrowRight,
 } from 'lucide-react'
 import { Navbar, Footer } from '@/components/layout/Navbar'
@@ -37,12 +33,58 @@ function Reveal({ as: Tag = 'div', delay = 0, className, children, ...rest }) {
   )
 }
 
-const STEP_ICONS = [GraduationCap, Target, Sparkles, Scale, MessagesSquare, FileStack, BarChart3]
+/** One pass of the quote list; rendered twice to make the loop seamless. */
+function QuoteRow({ quotes, duplicate = false }) {
+  return (
+    <ul className="flex shrink-0 items-center" aria-hidden={duplicate ? 'true' : undefined}>
+      {quotes.map((quote, i) => (
+        <li key={`${duplicate ? 'b' : 'a'}-${i}`} className="flex items-center whitespace-nowrap">
+          <span className="mx-6 h-1 w-1 shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
+          <span className="text-sm font-medium text-brand-50/90">{quote}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * Endless horizontal quote band.
+ *
+ * The track holds the list twice and slides by exactly -50%, so the second copy
+ * lands where the first started and the loop never jumps. Pauses while hovered
+ * and stays completely still for `prefers-reduced-motion` visitors.
+ */
+function QuoteMarquee({ quotes, label }) {
+  if (!quotes.length) return null
+  return (
+    <section
+      className="group relative overflow-hidden border-y border-brand-900/40 bg-brand-600 py-3.5"
+      aria-label={label}
+    >
+      {/* edge fades so quotes slide in/out instead of being cut off */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-600 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-600 to-transparent"
+      />
+
+      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:px-4">
+        <QuoteRow quotes={quotes} />
+        <QuoteRow quotes={quotes} duplicate />
+      </div>
+    </section>
+  )
+}
+
+const STEP_ICONS = [GraduationCap, Compass, Scale, MessagesSquare, FileStack, BarChart3]
 
 const FEATURE_ICONS = {
   chat: MessagesSquare,
   verified: ShieldCheck,
-  recommend: Sparkles,
+  recommend: Compass,
   tests: FileStack,
   analysis: BarChart3,
   compare: Scale,
@@ -53,7 +95,12 @@ export default function LandingPage() {
   useDocumentTitle('nav.home')
   const { t } = useTranslation()
 
-  const steps = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'].map((k, i) => ({
+  // Motivational lines for the marquee band (one list per language).
+  const marqueeQuotes = t('landing.quotes', { returnObjects: true })
+  const quotes = Array.isArray(marqueeQuotes) ? marqueeQuotes : []
+
+  // Live figures — nothing here is hardcoded, the counts come from the API.
+  const steps = ['s1', 's3', 's4', 's5', 's6', 's7'].map((k, i) => ({
     icon: STEP_ICONS[i],
     title: t(`landing.steps.${k}.title`),
     desc: t(`landing.steps.${k}.desc`),
@@ -69,128 +116,124 @@ export default function LandingPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50">
       <Navbar />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
-        {/* soft drifting blobs */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -left-24 -top-24 h-72 w-72 animate-drift-x rounded-full bg-brand-200/40 blur-3xl" />
-          <div className="absolute -right-16 top-10 h-80 w-80 animate-drift-y rounded-full bg-accent-200/40 blur-3xl" />
-        </div>
-
-        <div className="container-app relative grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <span className="mb-5 inline-flex animate-pop-in items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t('landing.badge')}
-            </span>
-            <h1 className="animate-fade-in-up text-3xl font-normal leading-tight text-brand-900 [animation-delay:80ms] sm:text-4xl lg:text-[2.75rem]">
-              {t('landing.heroTitle')}
-            </h1>
-            <p className="mt-5 max-w-xl animate-fade-in-up text-base leading-relaxed text-slate-600 [animation-delay:180ms]">
-              {t('landing.heroSubtitle')}
-            </p>
-            <div className="mt-8 flex animate-fade-in-up flex-wrap gap-3 [animation-delay:280ms]">
-              <Link to={ROUTES.register}>
-                <Button size="lg">{t('landing.ctaPrimary')}</Button>
-              </Link>
-              <Link to={ROUTES.login}>
-                <Button size="lg" variant="outline">
-                  {t('landing.ctaSecondary')}
-                </Button>
-              </Link>
-            </div>
-
-            {/* stats strip */}
-            <div className="mt-10 grid max-w-md grid-cols-3 gap-4">
-              {[
-                { v: t('landing.statsUniversitiesValue'), l: t('landing.statsUniversities') },
-                { v: t('landing.statsQuestionsValue'), l: t('landing.statsQuestions') },
-                { v: t('landing.statsSupportValue'), l: t('landing.statsSupport') },
-              ].map((s, i) => (
-                <div
-                  key={i}
-                  className="animate-pop-in rounded-xl border border-slate-200 bg-white p-4 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-card-hover"
-                  style={{ animationDelay: `${380 + i * 90}ms` }}
-                >
-                  <p className="text-xl font-extrabold text-brand-700">{s.v}</p>
-                  <p className="mt-1 text-xs text-slate-500">{s.l}</p>
-                </div>
-              ))}
-            </div>
+      <section className="relative isolate overflow-hidden border-b border-sky-200 bg-gradient-to-b from-sky-200 via-sky-100 to-white">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-white/70 to-transparent" />
+        <div className="container-app relative flex min-h-[720px] flex-col items-center pt-12 text-center sm:min-h-[790px] lg:min-h-[calc(66.67vw+360px)] lg:pt-16">
+          <div className="relative z-10 flex w-full flex-col items-center">
+              <span className="mb-5 inline-flex animate-pop-in items-center rounded-full border border-white/70 bg-white/55 px-4 py-1.5 text-sm font-medium text-sky-950 shadow-sm backdrop-blur">
+                {t('landing.badge')}
+              </span>
+              <h1 className="max-w-4xl animate-fade-in-up font-display text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 [animation-delay:80ms] sm:text-5xl lg:text-6xl">
+                {t('landing.heroTitle')}
+              </h1>
+              <p className="mt-5 max-w-2xl animate-fade-in-up text-base leading-relaxed text-slate-700 [animation-delay:180ms] sm:text-lg">
+                {t('landing.heroSubtitle')}
+              </p>
+              <div className="mt-7 flex animate-fade-in-up flex-wrap justify-center gap-3 [animation-delay:280ms]">
+                <Link to={ROUTES.register}>
+                  <Button size="lg" className="rounded-full bg-slate-950 px-7 text-white shadow-lg hover:bg-slate-800">{t('landing.ctaPrimary')}</Button>
+                </Link>
+                <Link to={ROUTES.login}>
+                  <Button size="lg" variant="ghost" className="rounded-full border border-slate-900/15 bg-white/65 px-7 text-slate-900 hover:bg-white">
+                    {t('landing.ctaSecondary')}
+                  </Button>
+                </Link>
+                <Link to={ROUTES.adminLogin}>
+                  <Button size="lg" variant="ghost" className="rounded-full border border-slate-900/15 bg-white/65 text-slate-900 hover:bg-white">
+                    <ShieldCheck className="h-4 w-4" />
+                    {t('landing.adminLogin')}
+                  </Button>
+                </Link>
+              </div>
           </div>
 
-          {/* Mock chat card */}
-          <div className="relative hidden animate-fade-in-up [animation-delay:220ms] lg:block">
-            <div className="animate-float rounded-2xl border border-slate-200 bg-white p-5 shadow-card-hover">
-              <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-                  <Bot className="h-4 w-4" />
-                </span>
-                <p className="text-sm font-semibold text-slate-800">{t('landing.heroCardTitle')}</p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 px-4 py-2.5 text-sm text-white">
-                  {t('landing.heroCardQ')}
-                </div>
-                <div className="max-w-[92%] rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-700">
-                  {t('landing.heroCardA')}
-                  <div className="mt-2 flex items-center gap-1.5 text-xs font-medium text-brand-700">
-                    <Link2 className="h-3 w-3" />
-                    {t('landing.heroCardSource')}
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-3" style={{ width: 'fit-content' }}>
-                  <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400" />
-                  <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400 [animation-delay:150ms]" />
-                  <span className="h-2 w-2 animate-typing-dot rounded-full bg-slate-400 [animation-delay:300ms]" />
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5">
-                <span className="flex-1 text-sm text-slate-400">{t('assistant.placeholder')}</span>
-                <Send className="h-4 w-4 text-brand-600" />
-              </div>
-            </div>
-          </div>
+          <img
+            src="/Images/Hero_Anime.png"
+            alt="A cheerful group of students ready to begin their university admission journey"
+            className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-screen max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%)]"
+          />
         </div>
       </section>
 
-      {/* ---------- How it works (7 steps) ---------- */}
-      <section id="how-it-works" className="container-app py-20 scroll-mt-20">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            {t('landing.howTitle')}
-          </h2>
-          <p className="mt-3 text-slate-500">{t('landing.howSubtitle')}</p>
-        </Reveal>
+      {/* ---------- Motivational quote marquee ---------- */}
+      <QuoteMarquee
+        quotes={quotes}
+        label={t('landing.quotesLabel', {
+          defaultValue: 'Motivational quotes for admission candidates',
+        })}
+      />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <Reveal key={i} delay={i * 70}>
-              <Card className="group relative h-full p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover">
-                <span className="absolute right-4 top-4 text-3xl font-black text-slate-100 transition-colors group-hover:text-brand-100">
-                  {i + 1}
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-transform duration-200 group-hover:scale-110">
-                  <s.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-sm font-semibold text-slate-800">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{s.desc}</p>
-              </Card>
-            </Reveal>
-          ))}
+      {/* ---------- How it works (6 steps) ---------- */}
+      <section id="how-it-works" className="relative isolate overflow-hidden scroll-mt-20">
+        {/* photo in a faded sepia tone (no overlay); the headline and cards sit on top */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-cover bg-[position:center_35%] bg-no-repeat"
+          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
+        />
+
+        {/* two crops of this section's own photo, tucked into the corners (z-0), behind the cards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-2 right-0 z-0 hidden h-[261px] w-[480px] bg-[length:922px_auto] bg-[position:-127px_-127px] bg-no-repeat [mask-image:linear-gradient(to_bottom,black_55%,transparent),linear-gradient(to_left,black_60%,transparent)] [mask-composite:intersect] lg:block"
+          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-2 left-0 z-0 hidden h-[210px] w-[420px] bg-[length:1200px_auto] bg-[position:-270px_-500px] bg-no-repeat [mask-image:linear-gradient(to_top,black_55%,transparent),linear-gradient(to_right,black_60%,transparent)] [mask-composite:intersect] lg:block"
+          style={{ backgroundImage: "url('/Images/landing-steps.webp')" }}
+        />
+
+        <div className="container-app relative z-10 py-20">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl font-medium text-brand-900 sm:text-4xl">
+              {t('landing.howTitle')}
+            </h2>
+            <p className="mt-3 text-brand-900/90">{t('landing.howSubtitle')}</p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {steps.map((s, i) => (
+              <Reveal key={i} delay={i * 70}>
+                <Card className="group relative h-full border-slate-200 bg-white/90 p-6 transition-colors duration-200 hover:bg-white">
+                  <span className="absolute right-5 top-4 font-display text-3xl text-slate-300 transition-colors group-hover:text-accent-600">
+                    {i + 1}
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-semibold text-slate-800">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.desc}</p>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ---------- Features ---------- */}
-      <section id="features" className="bg-slate-50 py-20 scroll-mt-20">
-        <div className="container-app">
+      <section
+        id="features"
+        className="relative isolate overflow-hidden border-y border-slate-200 bg-slate-100 py-20 scroll-mt-20"
+      >
+        {/* books tucked into two corners, behind the cards (z-0); both are crops of one photo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-6 right-0 z-0 hidden h-[600px] w-[360px] bg-[length:1056px_auto] bg-[position:-696px_-29px] bg-no-repeat mix-blend-multiply [mask-image:linear-gradient(to_bottom,black_55%,transparent),linear-gradient(to_left,black_70%,transparent)] [mask-composite:intersect] lg:block"
+          style={{ backgroundImage: "url('/Images/auth-bg.webp')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-2 left-0 z-0 hidden h-[290px] w-[590px] bg-[length:1210px_auto] bg-[position:-44px_-429px] bg-no-repeat mix-blend-multiply [mask-image:linear-gradient(to_top,black_55%,transparent),linear-gradient(to_right,black_70%,transparent)] [mask-composite:intersect] lg:block"
+          style={{ backgroundImage: "url('/Images/auth-bg.webp')" }}
+        />
+        <div className="container-app relative z-10">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h2 className="font-display text-3xl font-medium text-slate-900 sm:text-4xl">
               {t('landing.featuresTitle')}
             </h2>
             <p className="mt-3 text-slate-500">{t('landing.featuresSubtitle')}</p>
@@ -198,8 +241,8 @@ export default function LandingPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ key, icon: Icon }, i) => (
               <Reveal key={key} delay={i * 70}>
-                <Card className="group h-full p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white transition-transform duration-200 group-hover:rotate-6 group-hover:scale-110">
+                <Card className="group h-full p-6 transition-colors duration-200 hover:border-brand-300">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-600 text-white">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-semibold text-slate-800">
@@ -217,15 +260,8 @@ export default function LandingPage() {
 
       {/* ---------- CTA ---------- */}
       <section className="container-app py-20">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-brand-800 px-8 py-14 text-center sm:px-14">
-          <div
-            className="pointer-events-none absolute inset-0 animate-drift-x opacity-20"
-            style={{
-              background:
-                'radial-gradient(circle at 20% 20%, #34d399 0, transparent 40%), radial-gradient(circle at 80% 80%, #fbbf24 0, transparent 40%)',
-            }}
-          />
-          <h2 className="relative text-2xl font-extrabold text-white sm:text-3xl">
+        <Reveal className="relative overflow-hidden rounded-2xl bg-brand-600 px-8 py-14 text-center sm:px-14">
+          <h2 className="relative font-display text-3xl font-medium text-white sm:text-4xl">
             {t('landing.ctaTitle')}
           </h2>
           <p className="relative mx-auto mt-3 max-w-xl text-brand-100">{t('landing.ctaDesc')}</p>
