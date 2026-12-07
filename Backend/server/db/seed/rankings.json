@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Bangladesh university rankings (public and private lists)",
     "country": "Bangladesh",
-    "methodology": "nationalRank is the position inside its own category list. Both lists come from the datasets the app already ships (src/mocks/seed/public.json, private.json) and are practical shortlists, not an official UGC or QS ranking.",
+    "methodology": "nationalRank is the position inside its own category list. Both lists come from the datasets the app already ships (Shared/seed/public.json, private.json) and are practical shortlists, not an official UGC or QS ranking.",
     "created_on": "2026-11-28"
   },
   "rankings": [

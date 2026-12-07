@@ -134,7 +134,7 @@ export const messages = pgTable(
 )
 
 /**
- * University faculty contacts (from professor.json). Denormalised on purpose —
+ * University faculty contacts (from Backend/data/professor.json). Denormalised on purpose —
  * one row per professor repeating the university fields — because the student
  * view only groups by university and the admin form edits a whole row at once.
  */

@@ -1,5 +1,8 @@
 import '@testing-library/jest-dom/vitest'
 
+// jsdom defines scrollTo but reports it as unimplemented; replace it for tests.
+window.scrollTo = () => {}
+
 // Silence act() warnings from ResizeObserver used by Recharts in jsdom
 global.ResizeObserver = global.ResizeObserver || class {
   observe() {}

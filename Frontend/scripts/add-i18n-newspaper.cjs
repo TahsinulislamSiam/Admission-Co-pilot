@@ -1,6 +1,6 @@
 /**
  * Adds the newspaper-section copy to both locales (idempotent).
- *   node scripts/add-i18n-newspaper.cjs
+ *   node Backend/scripts/add-i18n-newspaper.cjs
  */
 const fs = require('node:fs')
 const path = require('node:path')

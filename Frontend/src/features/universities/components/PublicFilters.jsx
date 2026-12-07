@@ -76,7 +76,7 @@ export function PublicFilters({ universities, onFilter }) {
   //
   // This MUST be an effect: calling onFilter() during render (e.g. inside
   // useMemo) sets parent state, which re-renders this component, which filters
-  // again and calls onFilter again — an infinite render loop that froze the
+  // again and calls onFilter again â€” an infinite render loop that froze the
   // public-university page.
   useEffect(() => {
     onFilter(results)
@@ -193,7 +193,7 @@ export function PublicFilters({ universities, onFilter }) {
           <Input
             type="number"
             min="0"
-            placeholder="৳450"
+            placeholder="à§³450"
             value={maxFee}
             onChange={(e) => setMaxFee(e.target.value)}
           />

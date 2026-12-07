@@ -10,8 +10,9 @@ import { readFileSync } from 'node:fs'
 import { globSync } from 'node:fs'
 import { readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = process.cwd()
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const walk = (dir, out = []) => {
   for (const entry of readdirSync(dir)) {
     const p = path.join(dir, entry)
@@ -21,16 +22,16 @@ const walk = (dir, out = []) => {
   return out
 }
 
-const files = walk(path.join(root, 'src'))
+const files = walk(path.join(root, 'Frontend/src'))
 const read = (p) => readFileSync(p, 'utf8')
 const rel = (p) => path.relative(root, p).replace(/\\/g, '/')
 
 // ---------------------------------------------------------------- routes
-const constants = read(path.join(root, 'src/routes/constants.js'))
+const constants = read(path.join(root, 'Frontend/src/routes/constants.js'))
 const routes = {}
 for (const m of constants.matchAll(/^\s{2}(\w+):\s*'([^']+)'/gm)) routes[m[1]] = m[2]
 
-const routerSrc = read(path.join(root, 'src/app/router.jsx'))
+const routerSrc = read(path.join(root, 'Frontend/src/app/router.jsx'))
 const registered = new Set(
   [...routerSrc.matchAll(/path:\s*'([^']+)'/g)].map((m) => m[1].replace(/^\//, ''))
 )

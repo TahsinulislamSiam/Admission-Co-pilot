@@ -37,9 +37,16 @@ describe('gpaSchema (FR-1: 0–5, two decimals)', () => {
     expect(r.error.issues[0].message).toBe('gpaRange')
   })
 
-  it('rejects garbage input', () => {
+  it('rejects garbage input with the existing field error key', () => {
     const r = gpaSchema.safeParse('abc')
     expect(r.success).toBe(false)
+    expect(r.error.issues[0].message).toBe('gpaRequired')
+  })
+
+  it('rejects precision beyond two decimal places', () => {
+    const r = gpaSchema.safeParse('3.751')
+    expect(r.success).toBe(false)
+    expect(r.error.issues[0].message).toBe('gpaRange')
   })
 })
 
@@ -106,6 +113,7 @@ describe('profileSchema', () => {
   it('rejects an invalid group', () => {
     const r = profileSchema.safeParse({ ...valid, group: 'vocational' })
     expect(r.success).toBe(false)
+    expect(r.error.issues[0].message).toBe('groupRequired')
   })
 
   it('rejects a negative budget', () => {

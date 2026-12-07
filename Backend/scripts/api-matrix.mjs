@@ -2,7 +2,7 @@
  * API matrix: calls every route with each role and prints status codes, so a
  * broken/missing endpoint shows up as a 404/500 instead of a silent UI failure.
  *
- *   node server/index.js &   then   node scripts/api-matrix.mjs [baseUrl]
+ *   node Backend/server/index.js &   then   node scripts/api-matrix.mjs [baseUrl]
  */
 const BASE = process.argv[2] || 'http://localhost:8787'
 

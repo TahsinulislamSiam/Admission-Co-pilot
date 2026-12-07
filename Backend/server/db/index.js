@@ -1,5 +1,5 @@
 /** Neon Postgres connection (serverless driver over a WebSocket pool). */
-import 'dotenv/config'
+import '../../config/loadEnv.js'
 import { Pool, neonConfig } from '@neondatabase/serverless'
 import { drizzle } from 'drizzle-orm/neon-serverless'
 import ws from 'ws'

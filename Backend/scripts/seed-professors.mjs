@@ -1,9 +1,9 @@
 /**
- * Seed `professors` from server/db/seed/professors.json (repaired from the
- * truncated professor.json). Idempotent: rows are matched on
+ * Seed `professors` from Backend/server/db/seed/professors.json (repaired from the
+ * truncated Backend/data/professor.json). Idempotent: rows are matched on
  * (university, name) and skipped when already present.
  *
- *   node scripts/seed-professors.mjs
+ *   node Backend/scripts/seed-professors.mjs
  */
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'

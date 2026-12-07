@@ -1,8 +1,8 @@
 /**
- * Seed `rankings` from server/db/seed/rankings.json. Idempotent: rows are
+ * Seed `rankings` from Backend/server/db/seed/rankings.json. Idempotent: rows are
  * matched on (university, category, year) and skipped when already present.
  *
- *   node scripts/seed-rankings.mjs
+ *   node Backend/scripts/seed-rankings.mjs
  */
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'

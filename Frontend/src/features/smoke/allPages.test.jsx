@@ -38,10 +38,10 @@ const student = {
 
 const uni = {
   id: 'du',
-  name: { en: 'University of Dhaka', bn: 'ঢাকা বিশ্ববিদ্যালয়' },
-  shortName: { en: 'DU', bn: 'ঢাবি' },
+  name: { en: 'University of Dhaka', bn: 'à¦¢à¦¾à¦•à¦¾ à¦¬à¦¿à¦¶à§à¦¬à¦¬à¦¿à¦¦à§à¦¯à¦¾à¦²à¦¯à¦¼' },
+  shortName: { en: 'DU', bn: 'à¦¢à¦¾à¦¬à¦¿' },
   type: 'public',
-  city: { en: 'Dhaka', bn: 'ঢাকা' },
+  city: { en: 'Dhaka', bn: 'à¦¢à¦¾à¦•à¦¾' },
   established: 1921,
   ranking: { national: 1, world: 800 },
   subjects: ['science'],
@@ -117,7 +117,7 @@ const byPath = (url) => {
         type: 'private',
         departments: [
           {
-            name: { en: 'Computer Science', bn: 'কম্পিউটার সায়েন্স' },
+            name: { en: 'Computer Science', bn: 'à¦•à¦®à§à¦ªà¦¿à¦‰à¦Ÿà¦¾à¦° à¦¸à¦¾à¦¯à¦¼à§‡à¦¨à§à¦¸' },
             seats: 60,
             tuition: 150000,
             admissionTest: 'Written',
@@ -135,7 +135,7 @@ const byPath = (url) => {
     return [
       {
         id: 'prothom-alo',
-        name: { en: 'Prothom Alo', bn: 'প্রথম আলো' },
+        name: { en: 'Prothom Alo', bn: 'à¦ªà§à¦°à¦¥à¦® à¦†à¦²à§‹' },
         url: 'https://www.prothomalo.com',
         accent: '#e11d48',
         thumbnail: 'https://example.com/pa.jpg',
@@ -144,7 +144,7 @@ const byPath = (url) => {
       },
       {
         id: 'daily-star',
-        name: { en: 'The Daily Star', bn: 'দ্য ডেইলি স্টার' },
+        name: { en: 'The Daily Star', bn: 'à¦¦à§à¦¯ à¦¡à§‡à¦‡à¦²à¦¿ à¦¸à§à¦Ÿà¦¾à¦°' },
         url: 'https://www.thedailystar.net',
         accent: '#0f766e',
         thumbnail: null,
@@ -161,12 +161,12 @@ const byPath = (url) => {
       items: [
         {
           id: 'n1',
-          title: 'জাতীয় সংবাদের শিরোনাম',
+          title: 'à¦œà¦¾à¦¤à§€à¦¯à¦¼ à¦¸à¦‚à¦¬à¦¾à¦¦à§‡à¦° à¦¶à¦¿à¦°à§‹à¦¨à¦¾à¦®',
           url: 'https://www.prothomalo.com/a',
-          summary: 'সংক্ষিপ্ত বিবরণ',
+          summary: 'à¦¸à¦‚à¦•à§à¦·à¦¿à¦ªà§à¦¤ à¦¬à¦¿à¦¬à¦°à¦£',
           image: null,
           publishedAt: new Date(Date.now() - 3600e3).toISOString(),
-          source: { id: 'prothom-alo', name: { en: 'Prothom Alo', bn: 'প্রথম আলো' }, scope: 'national' },
+          source: { id: 'prothom-alo', name: { en: 'Prothom Alo', bn: 'à¦ªà§à¦°à¦¥à¦® à¦†à¦²à§‹' }, scope: 'national' },
         },
         {
           id: 'n2',
@@ -175,7 +175,7 @@ const byPath = (url) => {
           summary: 'Short summary',
           image: 'https://example.com/b.jpg',
           publishedAt: new Date(Date.now() - 7200e3).toISOString(),
-          source: { id: 'bbc-world', name: { en: 'BBC World', bn: 'বিবিসি' }, scope: 'international' },
+          source: { id: 'bbc-world', name: { en: 'BBC World', bn: 'à¦¬à¦¿à¦¬à¦¿à¦¸à¦¿' }, scope: 'international' },
         },
       ],
     }
@@ -313,7 +313,7 @@ const PAGES = [
   ['NotFoundPage', NotFoundPage, '/nope'],
 ]
 
-// buttons that mutate or navigate away — clicked separately in their own tests
+// buttons that mutate or navigate away â€” clicked separately in their own tests
 const SKIP = /delete|remove|remove user|remove video|remove professor|save|send|submit|log ?out|sign ?out|download|reset|approve|reject|upload/i
 
 const renderAt = (Page, path) => {

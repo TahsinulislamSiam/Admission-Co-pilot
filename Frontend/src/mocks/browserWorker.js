@@ -5,7 +5,7 @@ import { handlers } from './handlers'
 const LIVE_ASSISTANT = import.meta.env.VITE_ASSISTANT_MODE === 'live'
 
 /**
- * In live mode the assistant chat must reach the Node proxy in server/, so the
+ * In live mode the assistant chat must reach the Node proxy in Backend/server/, so the
  * mock handlers for those paths are dropped. All other endpoints stay mocked.
  */
 const USE_DB = import.meta.env.VITE_USE_DB === 'true'

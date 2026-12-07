@@ -9,7 +9,7 @@
     "dev:gemini": "node server/gemini.js",
     "check": "node --check server/index.js && node --check server/gemini.js && node --check server/routes/api.js && node --check server/assistant.js && node --check server/db.js && node --check server/db/index.js && node --check server/db/schema.js",
     "test": "vitest run",
-    "lint": "eslint server scripts --ext .js,.mjs",
+    "lint": "eslint \"server/**/*.{js,mjs}\" \"scripts/**/*.{js,mjs}\"",
     "db:check": "node scripts/db-check.js",
     "db:tables": "node scripts/db-tables.mjs",
     "db:view": "node scripts/db-view.js",

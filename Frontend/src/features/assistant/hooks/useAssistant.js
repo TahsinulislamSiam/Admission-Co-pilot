@@ -31,7 +31,7 @@ const asText = (value, lang) => {
  * in-session chat history. The service enforces the NFR-1 10s timeout.
  *
  * In live mode (VITE_ASSISTANT_MODE=live) the reply is streamed token by token
- * from the proxy in server/; otherwise the mock returns one complete answer.
+ * from the proxy in Backend/server/; otherwise the mock returns one complete answer.
  */
 export function useAssistant() {
   const { t } = useTranslation()

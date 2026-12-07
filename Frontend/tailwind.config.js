@@ -1,6 +1,11 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const frontendDir = path.dirname(fileURLToPath(import.meta.url))
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [path.join(frontendDir, 'index.html'), path.join(frontendDir, 'src/**/*.{js,jsx}')],
   theme: {
     extend: {
       // Shared role-based palette used by every page and component.

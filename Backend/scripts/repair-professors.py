@@ -1,18 +1,19 @@
 """
 Repair the truncated professor.json into a canonical seed file.
 
-professor.json is a fragment: it opens inside Imperial's faculty list and is cut
+Backend/data/professor.json is a fragment: it opens inside Imperial's faculty list and is cut
 off mid-entry near the end, so it cannot be parsed as JSON. This script extracts
 every complete faculty object by brace counting, attributes each to the nearest
 preceding "university" header (or to the email domain for the leading Imperial
-entries, whose header is missing), and writes server/db/seed/professors.json.
+entries, whose header is missing), and writes Backend/server/db/seed/professors.json.
 """
 import json
 import re
 from pathlib import Path
 
-SRC = Path("professor.json")
-OUT = Path("server/db/seed/professors.json")
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "Backend" / "data" / "professor.json"
+OUT = ROOT / "Backend" / "server" / "db" / "seed" / "professors.json"
 
 text = SRC.read_text(encoding="utf-8")
 

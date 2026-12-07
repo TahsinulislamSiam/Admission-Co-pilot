@@ -10,7 +10,7 @@
  *   import { query, healthCheck, close } from './db.js'
  *   await query('select 1 as ok')
  */
-import 'dotenv/config'
+import '../config/loadEnv.js'
 import pg from 'pg'
 
 const { Pool } = pg

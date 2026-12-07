@@ -13,10 +13,7 @@
  *   - The dataset has no credits, seats, deadlines or waiver rules, so those
  *     fields are intentionally absent (the UI shows "—" for them).
  */
-// Import attribute syntax is required by Node (the assistant server imports
-// this module) and supported by Vite. ESLint's parser cannot read it yet, so
-// the next line is disabled for the linter only.
-// eslint-disable-next-line
+// Import attributes are supported by Node, Vite and the repository ESLint parser.
 import raw from './private.json' with { type: 'json' }
 
 const bdt = (n) => (typeof n === 'number' ? n : null)
