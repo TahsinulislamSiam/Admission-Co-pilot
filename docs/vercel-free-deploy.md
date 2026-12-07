@@ -190,3 +190,34 @@ On Hobby the domain must be yours; add it as a project domain, not a team domain
 - the assistant route is the only expensive path — keep `ASSISTANT_RATE_LIMIT` (default 20/min
   per IP) in place;
 - logs are kept 1 hour on Hobby, so screenshot errors while they are live.
+
+---
+
+## 8. Two fixes that were required after the first successful deploy
+
+The first deploy went live but `/api/*` was broken. Both fixes are in `vercel.json`
+(local, uncommitted at the time of writing):
+
+1. **The SPA catch-all rewrite swallowed the API.** `{"source": "/(.*)"}` matches
+   `/api/health` too, so it returned `index.html` instead of JSON. Fixed with a
+   negative lookahead:
+   `{"source": "/((?!api/).*)", "destination": "/index.html"}`
+
+2. **Vercel only routed one path segment to the catch-all function.** The function
+   deployed as `api/[...path]` served `/api/health` but returned Vercel's own 404 for
+   `/api/db/health`. Vercel's docs require an explicit splat rewrite, so this rule is
+   now first in the array:
+   `{"source": "/api/:path*", "destination": "/api/[...path]"}`
+
+Final `vercel.json` rewrites block:
+
+```json
+"rewrites": [
+  { "source": "/api/:path*", "destination": "/api/[...path]" },
+  { "source": "/((?!api/).*)", "destination": "/index.html" }
+]
+```
+
+Note: `vercel link` also rewrote `installCommand`/`buildCommand` in `vercel.json` and
+added `$schema`. Both work, but commit the file yourself if you ever deploy from Git,
+otherwise the next Git-driven build will not have these fixes.
