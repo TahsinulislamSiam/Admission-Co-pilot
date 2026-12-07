@@ -4,19 +4,19 @@ The assistant has two modes. **Mock is the default** and needs no key.
 
 | Mode | `VITE_ASSISTANT_MODE` | Answers from | Needs key |
 | --- | --- | --- | --- |
-| Mock | `mock` (default) | Curated knowledge base in `src/mocks/seed/assistant.js` | No |
+| Mock | `mock` (default) | Curated knowledge base in `Shared/seed/assistant.js` | No |
 | Live | `live` | Google Gemini, grounded in that same knowledge base | Yes |
 
 ## Why there is a server
 
 Browsers cannot hold an API key. Any `VITE_*` variable is inlined into the
 public JS bundle, so `VITE_GEMINI_API_KEY` would be readable by every visitor.
-`server/` is a small Express proxy that owns the key and is the only process
+`Backend/server/` is a small Express proxy that owns the key and is the only process
 that talks to Gemini. It also keeps the product's honesty rule: it injects the
 verified records into the prompt and only accepts official source links.
 
 ```
-browser ──POST /api/assistant/chat──▶ vite proxy ──▶ server/index.js ──▶ generativelanguage.googleapis.com
+browser ──POST /api/assistant/chat──▶ vite proxy ──▶ Backend/server/index.js ──▶ generativelanguage.googleapis.com
          (no key)                                    (holds GEMINI_API_KEY)
 ```
 
@@ -94,7 +94,7 @@ line with the reason, and the JSON carries `"degraded": true`.
 
 ## Behaviour in live mode
 
-- **Grounding** — `server/prompt.js` injects the knowledge base and forbids
+- **Grounding** — `Backend/server/prompt.js` injects the knowledge base and forbids
   inventing deadlines, fees, seat counts or eligibility rules.
 - **Model fallback** — if the first model in `GEMINI_MODEL` is overloaded or
   retired, the next one in the list is tried; transient `5xx` errors get one
@@ -109,7 +109,7 @@ line with the reason, and the JSON carries `"degraded": true`.
 - **Sources** — record ids the model used are mapped back to their official
   URLs, so a hallucinated link never becomes a clickable chip.
 - **Rate limit** — per-IP token bucket protecting your Gemini quota.
-- **MSW** — `src/mocks/browserWorker.js` drops the assistant handlers in live
+- **MSW** — `Frontend/src/mocks/browserWorker.js` drops the assistant handlers in live
   mode so the proxy is actually reached.
 
 ## Deploying beyond localhost
