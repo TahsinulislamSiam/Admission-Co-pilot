@@ -1,4 +1,3 @@
-
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
@@ -25,6 +24,8 @@ export default defineConfig(({ mode }) => {
           '/api/mail',
           '/api/professors',
           '/api/admin/professors',
+          '/api/rankings',
+          '/api/admin/rankings',
           '/api/news',
         ].map((p) => [
           p,

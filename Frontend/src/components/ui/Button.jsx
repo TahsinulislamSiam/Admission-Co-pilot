@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800',
+        default: 'bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-950',
         secondary: 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200',
         outline: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
         ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
         danger: 'bg-rose-600 text-white hover:bg-rose-700',
-        accent: 'bg-accent-500 text-brand-900 hover:bg-accent-400',
+        accent: 'bg-brand-300 text-brand-900 hover:bg-brand-200',
         link: 'text-brand-700 underline-offset-4 hover:underline',
       },
       size: {

@@ -49,7 +49,6 @@
     "profile": "Profile",
     "assistant": "AI Assistant",
     "recommendations": "Recommendations",
-    "platform": "Platform",
     "mockTests": "Mock Tests",
     "publicUniversities": "Public Universities",
     "privateUniversities": "Private Universities",
@@ -64,7 +63,9 @@
     "videos": "Video Lessons",
     "mail": "Support",
     "professors": "Faculty Directory",
-    "newspaper": "Newspaper"
+    "newspaper": "Newspaper",
+    "rankings": "Rankings",
+    "platform": "Platform"
   },
   "landing": {
     "badge": "AI-powered admission guidance",
@@ -423,23 +424,6 @@
     "publicTag": "Public",
     "privateTag": "Private"
   },
-  "platform": {
-    "title": "Platform",
-    "subtitle": "Coaching and admission platforms in Bangladesh, with their focus areas, locations and official links",
-    "noticeTitle": "About this list",
-    "searchPlaceholder": "Search a platform, focus or area",
-    "count": "{{shown}} of {{total}} platforms",
-    "allFocus": "All",
-    "emptyTitle": "No platform matches",
-    "emptyDesc": "Try another keyword or clear the focus filter.",
-    "notVerified": "Rate not verified",
-    "sampleRate": "Sample",
-    "officialSite": "Official platform",
-    "searchOfficial": "Find official site",
-    "source": "Source",
-    "claimedResults": "Published claims (not a rate)",
-    "datasetMeta": "Research dataset created {{date}}. Verify details with the platform before relying on them."
-  },
   "tests": {
     "title": "Mock Tests",
     "subtitle": "Real exam experience — timer, palette and negative marking included",
@@ -577,7 +561,8 @@
       "users": "Users",
       "videos": "Videos",
       "mail": "Mail",
-      "professors": "Professors"
+      "professors": "Professors",
+      "rankings": "Rankings"
     },
     "overview": {
       "title": "Overview",
@@ -793,6 +778,46 @@
         "nameAndUniversityRequired": "Professor name and university are required.",
         "serverError": "Could not save the professor. Try again."
       }
+    },
+    "rankings": {
+      "title": "University Rankings",
+      "subtitle": "Add, edit and remove national university positions. Students see them in the Rankings page.",
+      "addHeading": "Add a ranking",
+      "editHeading": "Edit ranking",
+      "cancelEdit": "Cancel",
+      "add": "Add ranking",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "added": "Ranking added",
+      "updated": "Ranking updated",
+      "removed": "Removed {{name}}",
+      "edit": "Edit",
+      "remove": "Remove",
+      "openSource": "Source",
+      "university": "University",
+      "universityPlaceholder": "Bangladesh University of Engineering and Technology",
+      "shortName": "Short name",
+      "category": "Category",
+      "position": "Position in its list",
+      "worldRank": "World rank (optional)",
+      "score": "Score /100 (optional)",
+      "city": "Location",
+      "year": "Edition year",
+      "source": "Source name",
+      "sourcePlaceholder": "QS World University Rankings",
+      "sourceUrl": "Source link",
+      "notes": "Notes",
+      "notesPlaceholder": "What the position is based on",
+      "rankHint": "Rank 1 is the top of its own list. Leave the world rank and score empty when no published number exists.",
+      "listHeading_one": "{{count}} ranking row",
+      "listHeading_other": "{{count}} ranking rows",
+      "emptyTitle": "No ranking rows yet",
+      "emptyBody": "Add the first university position with the form above.",
+      "errors": {
+        "universityRequired": "University name is required",
+        "rankRequired": "A position of 1 or higher is required",
+        "serverError": "Could not save. Check the database connection and try again."
+      }
     }
   },
   "subjects": {
@@ -857,6 +882,34 @@
     "emptyTitle": "No professors yet",
     "emptyBody": "An admin has not added faculty for these universities yet."
   },
+  "rankings": {
+    "title": "University Rankings",
+    "subtitle": "Where Bangladeshi universities stand, category by category, with the source behind every position",
+    "noticeTitle": "How to read this list",
+    "noticeBody": "Public and private universities are ranked separately. Rank 1 is the top of its own list. Admins type each position in from a published source — the app never estimates a rank.",
+    "year": "Edition {{year}}",
+    "emptyTitle": "No rankings published yet",
+    "emptyBody": "An admin has not added any ranking rows. Positions appear here as soon as they do.",
+    "noShortName": "No short name",
+    "worldRank": "World #{{rank}}",
+    "notPublished": "Not published",
+    "footer_one": "{{count}} university ranked",
+    "footer_other": "{{count}} universities ranked",
+    "category": {
+      "all": "All",
+      "public": "Public",
+      "private": "Private"
+    },
+    "columns": {
+      "rank": "Rank",
+      "university": "University",
+      "type": "Type",
+      "city": "Location",
+      "world": "World rank",
+      "score": "Score",
+      "source": "Source"
+    }
+  },
   "newspaper": {
     "title": "Newspaper",
     "subtitle": "National and international headlines, refreshed automatically from each paper's feed",
@@ -874,5 +927,22 @@
     "errorTitle": "Could not load the news",
     "errorBody": "Check the connection and hit refresh.",
     "disclaimer": "Headlines come straight from each publisher's feed — open the source site to read the full report."
+  },
+  "platform": {
+    "title": "Platform",
+    "subtitle": "Coaching and admission platforms in Bangladesh, with their focus areas, locations and official links",
+    "noticeTitle": "About this list",
+    "searchPlaceholder": "Search a platform, focus or area",
+    "count": "{{shown}} of {{total}} platforms",
+    "allFocus": "All",
+    "emptyTitle": "No platform matches",
+    "emptyDesc": "Try another keyword or clear the focus filter.",
+    "notVerified": "Rate not verified",
+    "sampleRate": "Sample",
+    "officialSite": "Official platform",
+    "searchOfficial": "Find official site",
+    "source": "Source",
+    "claimedResults": "Published claims (not a rate)",
+    "datasetMeta": "Research dataset created {{date}}. Verify details with the platform before relying on them."
   }
 }

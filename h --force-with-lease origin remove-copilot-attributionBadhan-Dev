@@ -1,0 +1,25 @@
+*   [33m10c8f6d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mremove-copilot-attribution[m[33m)[m Merge branch 'main' into Badhan-Dev
+[31m|[m[32m\[m  
+[31m|[m [32m|[m * [33mf56e996[m[33m ([m[1;32mbackup/before-copilot-fix[m[33m)[m Merge branch 'main' into Badhan-Dev
+[31m|[m [32m|[m[31m/[m[32m|[m 
+[31m|[m[31m/[m[32m|[m[32m/[m  
+[31m|[m [32m|[m * [33m4ceb13b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #26 from TahsinulislamSiam/Badhan-Dev
+[31m|[m [32m|[m[32m/[m[36m|[m 
+[31m|[m [32m|[m * [33m787f7de[m[33m ([m[1;31morigin/Badhan-Dev[m[33m, [m[1;32mbackup/Badhan-Dev-before-copilot[m[33m)[m Merge branch 'main' into Badhan-Dev
+[31m|[m [32m|[m[31m/[m[32m|[m 
+[31m|[m[31m/[m[32m|[m[32m/[m  
+[31m|[m * [33md8b2c16[m[33m ([m[1;32mmain[m[33m)[m Hero section UI
+[31m|[m *   [33madc28c2[m Merge pull request #25 from TahsinulislamSiam/Siam-dev
+[31m|[m [1;33m|[m[1;34m\[m  
+[31m|[m [1;33m|[m * [33m037a7f2[m[33m ([m[1;31morigin/Siam-dev[m[33m)[m update the live data sections
+[31m|[m * [1;34m|[m [33m8f44bc9[m Merge pull request #24 from TahsinulislamSiam/Siam-dev
+[31m|[m [1;35m|[m[1;34m\[m[1;34m|[m 
+[31m|[m [1;35m|[m * [33m9799c85[m remove platform
+[31m|[m * [1;36m|[m [33m414aa11[m Merge pull request #23 from TahsinulislamSiam/Siam-dev
+[31m|[m [31m|[m[1;36m\[m[1;36m|[m 
+[31m|[m [31m|[m *   [33m0224784[m Merge origin/main into Siam-dev: resolve 13 conflicted files, keep main's newer UI redesign
+[31m|[m [31m|[m [33m|[m[31m\[m  
+[31m|[m [31m|[m [33m|[m[31m/[m  
+[31m|[m [31m|[m[31m/[m[33m|[m   
+[31m|[m * [33m|[m   [33mcdc0b84[m Merge pull request #22 from TahsinulislamSiam/Mahedi-Dev
+[31m|[m [35m|[m[36m\[m [33m\[m  

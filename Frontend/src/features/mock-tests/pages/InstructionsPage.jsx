@@ -72,7 +72,7 @@ export default function InstructionsPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-5xl">
       <Link
         to={ROUTES.tests}
         className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-700"
@@ -81,10 +81,12 @@ export default function InstructionsPage() {
         {t('analysis.backToTests')}
       </Link>
 
-      <Card>
+      <Card className="shadow-md shadow-slate-900/5">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ClipboardList className="h-5 w-5 text-brand-600" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white">
+              <ClipboardList className="h-5 w-5" />
+            </span>
             {t('tests.instructionsTitle')}
           </CardTitle>
           <p className="mt-1 text-sm text-slate-500">{t('tests.instructionsSubtitle')}</p>
@@ -96,19 +98,19 @@ export default function InstructionsPage() {
 
           {/* quick stats */}
           <div className="mb-6 grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-lg bg-slate-50 px-3 py-3">
+            <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 shadow-sm">
               <BookOpenCheck className="mx-auto h-5 w-5 text-brand-600" />
               <p className="mt-1 text-lg font-semibold text-slate-800">{test.questionIds.length}</p>
               <p className="text-xs text-slate-400">{t('tests.questions')}</p>
             </div>
-            <div className="rounded-lg bg-slate-50 px-3 py-3">
+            <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 shadow-sm">
               <Timer className="mx-auto h-5 w-5 text-brand-600" />
               <p className="mt-1 text-lg font-semibold text-slate-800">
                 {Math.round(test.durationSec / 60)}
               </p>
               <p className="text-xs text-slate-400">{t('tests.minutes')}</p>
             </div>
-            <div className="rounded-lg bg-slate-50 px-3 py-3">
+            <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 shadow-sm">
               <Percent className="mx-auto h-5 w-5 text-brand-600" />
               <p className="mt-1 text-lg font-semibold text-rose-600">0.25</p>
               <p className="text-xs text-slate-400">{t('tests.negativeMarking')}</p>

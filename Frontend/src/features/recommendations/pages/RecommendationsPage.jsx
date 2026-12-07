@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Sparkles, SearchX, UserRoundCog } from 'lucide-react'
+import { Sparkles, SearchX, UserRoundCog, GraduationCap, Wallet } from 'lucide-react'
 import { useRecommendations } from '../hooks/useRecommendations'
 import { RecommendationCard, RecommendationFilters } from '../components/RecommendationCard'
 import { Card } from '@/components/ui/Card'
@@ -57,7 +57,7 @@ export default function RecommendationsPage() {
 
   if (incomplete || (!profile?.hscGpa && !isLoading)) {
     return (
-      <Card>
+      <Card className="shadow-md shadow-slate-900/5">
         <EmptyState
           icon={UserRoundCog}
           title={t('recommendations.profileIncomplete')}
@@ -75,24 +75,49 @@ export default function RecommendationsPage() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
-          <Sparkles className="h-5 w-5 text-brand-600" />
-          {t('recommendations.title')}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">{t('recommendations.subtitle')}</p>
+    <div className="mx-auto max-w-7xl space-y-6">
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+          <Sparkles className="h-6 w-6" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold text-slate-900">{t('recommendations.title')}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t('recommendations.subtitle')}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[
+          { icon: Sparkles, label: t('common.resultsCount', { count: visible.length }), value: visible.length, tone: 'bg-sky-100 text-sky-800' },
+          { icon: GraduationCap, label: t('profile.hscGpa'), value: profile?.hscGpa?.toFixed(2) ?? '—', tone: 'bg-brand-50 text-brand-700' },
+          { icon: Wallet, label: t('profile.budget'), value: profile?.budget != null ? `৳${profile.budget.toLocaleString('en-IN')}` : '—', tone: 'bg-accent-100 text-accent-800' },
+        ].map(({ icon: Icon, label, value, tone }, i) => (
+          <Card key={i} className="shadow-md shadow-slate-900/5">
+            <div className="flex items-center gap-4 p-5">
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs text-slate-500">{label}</p>
+                <p className="mt-0.5 truncate text-xl font-semibold tabular-nums text-slate-900">{value}</p>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
         {/* profile summary chip */}
-        <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800">
+        <div className="inline-flex flex-wrap items-center gap-2 text-sm font-medium text-slate-700">
           {t('recommendations.basedOnProfile')}:
-          <span className="rounded bg-white px-1.5 py-0.5">
+          <span className="rounded-lg bg-sky-50 px-2.5 py-1 text-xs text-sky-800">
             HSC {profile?.hscGpa?.toFixed(2)} · SSC {profile?.sscGpa?.toFixed(2)}
           </span>
-          <span className="rounded bg-white px-1.5 py-0.5">
+          <span className="rounded-lg bg-brand-50 px-2.5 py-1 text-xs text-brand-800">
             {t(`profile.groups.${profile?.group}`)}
           </span>
           {profile?.budget != null && (
-            <span className="rounded bg-white px-1.5 py-0.5">
+            <span className="rounded-lg bg-accent-50 px-2.5 py-1 text-xs text-slate-800">
               {t('profile.budget')}: ৳{profile.budget.toLocaleString('en-IN')}
             </span>
           )}
@@ -104,7 +129,7 @@ export default function RecommendationsPage() {
       {isLoading ? (
         <SkeletonList count={4} className="h-64" />
       ) : visible.length === 0 ? (
-        <Card>
+        <Card className="shadow-md shadow-slate-900/5">
           <EmptyState
             icon={SearchX}
             title={t('recommendations.noResults')}

@@ -10,6 +10,7 @@ import {
   Users,
   Youtube,
   Mail,
+  Trophy,
   LogOut,
   ArrowLeft,
 } from 'lucide-react'
@@ -26,6 +27,7 @@ const adminNav = [
   { to: ROUTES.adminRecords, icon: Database, key: 'admin.nav.universities' },
   { to: ROUTES.adminQuestions, icon: ClipboardCheck, key: 'admin.nav.questions' },
   { to: ROUTES.adminProfessors, icon: GraduationCap, key: 'admin.nav.professors' },
+  { to: ROUTES.adminRankings, icon: Trophy, key: 'admin.nav.rankings' },
   { to: ROUTES.adminUsers, icon: Users, key: 'admin.nav.users' },
   { to: ROUTES.adminVideos, icon: Youtube, key: 'admin.nav.videos' },
   { to: ROUTES.adminMail, icon: Mail, key: 'admin.nav.mail' },

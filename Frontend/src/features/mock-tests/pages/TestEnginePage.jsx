@@ -132,7 +132,7 @@ export default function TestEnginePage() {
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-slate-50">
       {/* ---------- top bar ---------- */}
-      <header className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4">
+      <header className="relative z-10 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-sm">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-slate-800">{loc(testTitle)}</p>
           <p className="text-xs text-slate-400">
@@ -173,7 +173,7 @@ export default function TestEnginePage() {
               {t('tests.engine.question', { current: currentIndex + 1, total: questions.length })}
             </p>
 
-            <Card>
+            <Card className="shadow-md shadow-slate-900/5">
               <CardContent className="py-6">
                 {/* question text */}
                 <h2 className="text-lg font-semibold leading-relaxed text-slate-900">
@@ -248,7 +248,7 @@ export default function TestEnginePage() {
         </main>
 
         {/* ---------- palette sidebar ---------- */}
-        <aside className="w-full shrink-0 border-t border-slate-200 bg-white p-4 lg:w-72 lg:border-l lg:border-t-0 lg:overflow-y-auto lg:scrollbar-slim">
+        <aside className="w-full shrink-0 border-t border-slate-200 bg-white p-4 shadow-inner lg:w-72 lg:border-l lg:border-t-0 lg:overflow-y-auto lg:scrollbar-slim">
           <p className="mb-3 text-sm font-semibold text-slate-700">{t('tests.engine.palette')}</p>
 
           <div className="grid grid-cols-6 gap-2 lg:grid-cols-5">

@@ -22,6 +22,13 @@
       "when": 1795447927752,
       "tag": "0002_professors",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795520000000,
+      "tag": "0003_rankings",
+      "breakpoints": true
     }
   ]
 }
