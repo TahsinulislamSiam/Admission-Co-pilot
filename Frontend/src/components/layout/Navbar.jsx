@@ -8,9 +8,11 @@ import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
-/** Language toggle styling for the dark forest header. */
+/** Language toggle styling for dark auth headers and the public white pill. */
 const LANG_ON_DARK =
   'border-white/25 bg-transparent text-white hover:border-accent-500 hover:text-accent-300'
+const LANG_ON_LIGHT =
+  'border-slate-200 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-950'
 
 /** Top navbar for public pages (landing / auth). */
 export function Navbar() {
@@ -19,27 +21,27 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-600">
-      <div className="container-app flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-40 bg-transparent px-4 pt-3 sm:px-6 lg:px-8">
+      <div className="container-app flex h-14 items-center justify-between rounded-full border border-white/80 bg-white/90 shadow-lg shadow-sky-900/10 backdrop-blur">
         <Link to={ROUTES.landing} className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-500 text-brand-900">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-white">
             <GraduationCap className="h-5 w-5" />
           </span>
-          <span className="font-display text-xl font-semibold text-white">{t('common.appName')}</span>
+          <span className="font-display text-xl font-semibold text-slate-950">{t('common.appName')}</span>
         </Link>
 
         {/* desktop */}
         <nav className="hidden items-center gap-6 md:flex">
-          <a href="#how-it-works" className="relative py-1 text-sm font-medium text-white/80 transition-colors hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent-500 after:transition-transform hover:after:scale-x-100">
+          <a href="#how-it-works" className="relative py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-slate-950 after:transition-transform hover:after:scale-x-100">
             {t('landing.howTitle')}
           </a>
-          <a href="#features" className="relative py-1 text-sm font-medium text-white/80 transition-colors hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent-500 after:transition-transform hover:after:scale-x-100">
+          <a href="#features" className="relative py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-slate-950 after:transition-transform hover:after:scale-x-100">
             {t('landing.featuresTitle')}
           </a>
-          <LanguageSwitcher className={LANG_ON_DARK} />
+          <LanguageSwitcher className={LANG_ON_LIGHT} />
           {isAuthenticated ? (
             <Link to={ROUTES.dashboard}>
-              <Button variant="accent" size="sm">
+              <Button variant="accent" size="sm" className="bg-sky-600 text-white hover:bg-sky-700">
                 {t('nav.dashboard')}
               </Button>
             </Link>
@@ -49,13 +51,13 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white/90 hover:bg-white/10 hover:text-white"
+                  className="text-slate-800 hover:bg-slate-100 hover:text-slate-950"
                 >
                   {t('nav.login')}
                 </Button>
               </Link>
               <Link to={ROUTES.register}>
-                <Button variant="accent" size="sm">
+                <Button variant="accent" size="sm" className="bg-sky-600 text-white hover:bg-sky-700">
                   {t('nav.getStarted')}
                 </Button>
               </Link>
@@ -65,10 +67,10 @@ export function Navbar() {
 
         {/* mobile */}
         <div className="flex items-center gap-2 md:hidden">
-          <LanguageSwitcher className={cn(LANG_ON_DARK, 'px-2')} />
+          <LanguageSwitcher className={cn(LANG_ON_LIGHT, 'px-2')} />
           <button
             onClick={() => setOpen(!open)}
-            className="rounded-lg p-2 text-white/90 hover:bg-white/10"
+            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-950"
             aria-label={t('nav.openMenu')}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -77,17 +79,17 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-brand-700 px-4 py-3 md:hidden">
+        <div className="absolute left-4 right-4 top-[4.25rem] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl md:hidden">
           <div className="flex flex-col gap-3">
-            <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm font-medium text-white/90">
+            <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm font-medium text-slate-700">
               {t('landing.howTitle')}
             </a>
-            <a href="#features" onClick={() => setOpen(false)} className="text-sm font-medium text-white/90">
+            <a href="#features" onClick={() => setOpen(false)} className="text-sm font-medium text-slate-700">
               {t('landing.featuresTitle')}
             </a>
             {isAuthenticated ? (
               <Link to={ROUTES.dashboard}>
-                <Button variant="accent" className="w-full" size="sm">
+                <Button variant="accent" className="w-full bg-sky-600 text-white hover:bg-sky-700" size="sm">
                   {t('nav.dashboard')}
                 </Button>
               </Link>
@@ -96,14 +98,14 @@ export function Navbar() {
                 <Link to={ROUTES.login} className="flex-1">
                   <Button
                     variant="ghost"
-                    className="w-full border border-white/25 text-white hover:bg-white/10 hover:text-white"
+                    className="w-full border border-slate-300 text-slate-800 hover:bg-slate-100 hover:text-slate-950"
                     size="sm"
                   >
                     {t('nav.login')}
                   </Button>
                 </Link>
                 <Link to={ROUTES.register} className="flex-1">
-                  <Button variant="accent" className="w-full" size="sm">
+                  <Button variant="accent" className="w-full bg-sky-600 text-white hover:bg-sky-700" size="sm">
                     {t('nav.getStarted')}
                   </Button>
                 </Link>

@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
     },
 
     server: {
-      fs: { allow: [path.resolve(__dirname, '../Shared')] },
+      fs: { allow: [__dirname, path.resolve(__dirname, '../Shared')] },
       port: 5173,
 
       // Assistant API proxy
