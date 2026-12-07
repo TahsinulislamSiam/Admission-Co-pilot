@@ -1,0 +1,39 @@
+{
+  "name": "@admission-co-pilot/backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "dev:gemini": "node server/gemini.js",
+    "check": "node --check server/index.js && node --check server/gemini.js && node --check server/routes/api.js && node --check server/assistant.js && node --check server/db.js && node --check server/db/index.js && node --check server/db/schema.js",
+    "test": "vitest run",
+    "lint": "eslint server scripts --ext .js,.mjs",
+    "db:check": "node scripts/db-check.js",
+    "db:tables": "node scripts/db-tables.mjs",
+    "db:view": "node scripts/db-view.js",
+    "db:seed": "node scripts/db-seed.js",
+    "db:seed:professors": "node scripts/seed-professors.mjs",
+    "db:generate": "drizzle-kit generate --config drizzle.config.js",
+    "db:migrate": "drizzle-kit migrate --config drizzle.config.js",
+    "api:matrix": "node scripts/api-matrix.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@neon/config": "^1.14.5",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "vitest": "^3.0.5"
+  }
+}

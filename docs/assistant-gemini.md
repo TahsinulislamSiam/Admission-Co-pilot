@@ -4,49 +4,60 @@ The assistant has two modes. **Mock is the default** and needs no key.
 
 | Mode | `VITE_ASSISTANT_MODE` | Answers from | Needs key |
 | --- | --- | --- | --- |
-| Mock | `mock` (default) | Curated knowledge base in `src/mocks/seed/assistant.js` | No |
+| Mock | `mock` (default) | Curated knowledge base in `Shared/fixtures/seed/assistant.js` | No |
 | Live | `live` | Google Gemini, grounded in that same knowledge base | Yes |
 
 ## Why there is a server
 
 Browsers cannot hold an API key. Any `VITE_*` variable is inlined into the
 public JS bundle, so `VITE_GEMINI_API_KEY` would be readable by every visitor.
-`server/` is a small Express proxy that owns the key and is the only process
+`Backend/server/` is a small Express proxy that owns the key and is the only process
 that talks to Gemini. It also keeps the product's honesty rule: it injects the
 verified records into the prompt and only accepts official source links.
 
 ```
-browser ──POST /api/assistant/chat──▶ vite proxy ──▶ server/index.js ──▶ generativelanguage.googleapis.com
+browser ──POST /api/assistant/chat──▶ vite proxy ──▶ Backend/server/index.js ──▶ generativelanguage.googleapis.com
          (no key)                                    (holds GEMINI_API_KEY)
 ```
 
 ## Setup
 
-1. Get a free key at <https://aistudio.google.com/apikey>, copy the env file and
-   add it:
+1. Get a free key at <https://aistudio.google.com/apikey>, copy the Backend env
+   example and add the key:
 
    ```bash
-   cp .env.example .env
+   cp Backend/.env.example Backend/.env
    ```
 
-   Then set in `.env`:
+   Then set `GEMINI_API_KEY` and `GEMINI_MODEL` in `Backend/.env`. In
+   `Frontend/.env`, set `VITE_ASSISTANT_MODE=live`:
 
    ```
-   GEMINI_API_KEY=AIza...
+   GEMINI_API_KEY=your-key
    GEMINI_MODEL=gemini-flash-lite-latest,gemini-3.5-flash
+   ```
+
+   ```
    VITE_ASSISTANT_MODE=live
    ```
 
 2. Run both processes:
 
    ```bash
-   npm run dev:all      # proxy on :8787 + vite on :5173
+   cd Frontend && npm run dev:all         # proxy on :8787 + vite on :5173
    ```
 
    Or separately, in two terminals:
 
    ```bash
-   npm run dev:server
+   # Backend terminal
+   cd Backend
+   npm run dev
+   ```
+
+   ```bash
+   # Frontend terminal
+   cd Frontend
    npm run dev
    ```
 
@@ -64,7 +75,7 @@ curl http://localhost:8787/api/db/health     # Postgres (Neon) status
 ```
 
 If `keyConfigured` is `false`, the chat endpoint answers from the curated
-records instead of the model. `npm run db:check` tests the database directly.
+records instead of the model. Run `npm run db:check` from Backend/ to test the database directly.
 
 ## Troubleshooting: "the assistant stopped working"
 
@@ -72,7 +83,7 @@ The only symptom the UI shows is an error card, so check the proxy first:
 
 | What you see | Cause | Fix |
 | --- | --- | --- |
-| `networkError`, nothing answers | Vite is running but the proxy on `:8787` is not | `npm run dev:all` (not `npm run dev` alone) |
+| `networkError`, nothing answers | Vite is running but the proxy on `:8787` is not | `cd Frontend && npm run dev:all` (not `npm run dev` alone) |
 | answers suddenly become short/Bangla curated text | Gemini quota (`429`) or key rejected; the proxy fell back to the knowledge base | check the console line `Gemini failed (quota/rate limit reached)` |
 | `assistantError` 502 | every model in `GEMINI_MODEL` failed | read `Gemini failed (…): …` in the proxy log, or test the key with `curl` |
 | amber "no verified record" card for a common question | model was unreachable **and** no local record matched | same as above |
@@ -94,7 +105,7 @@ line with the reason, and the JSON carries `"degraded": true`.
 
 ## Behaviour in live mode
 
-- **Grounding** — `server/prompt.js` injects the knowledge base and forbids
+- **Grounding** — `Backend/server/prompt.js` injects the knowledge base and forbids
   inventing deadlines, fees, seat counts or eligibility rules.
 - **Model fallback** — if the first model in `GEMINI_MODEL` is overloaded or
   retired, the next one in the list is tried; transient `5xx` errors get one
