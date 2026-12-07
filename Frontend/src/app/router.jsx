@@ -37,6 +37,7 @@ const NewspaperPage = lazy(() => import('@/features/news/pages/NewspaperPage'))
 const StudentMailPage = lazy(() => import('@/features/mail/pages/StudentMailPage'))
 const ProfessorsPage = lazy(() => import('@/features/professors/pages/ProfessorsPage'))
 const RankingsPage = lazy(() => import('@/features/rankings/pages/RankingsPage'))
+const PlatformPage = lazy(() => import('@/features/platform/pages/PlatformPage'))
 
 // --- admin pages (lazy) ---
 const AdminOverviewPage = lazy(() => import('@/features/admin/pages/AdminOverviewPage'))
@@ -97,6 +98,7 @@ export const router = createBrowserRouter([
           { path: 'private-universities/:id', element: lz(PrivateDetailPage) },
           { path: 'professors', element: lz(ProfessorsPage) },
           { path: 'rankings', element: lz(RankingsPage) },
+          { path: 'platform', element: lz(PlatformPage) },
           { path: 'compare', element: lz(ComparePage) },
           { path: 'assistant', element: lz(AssistantPage) },
           { path: 'recommendations', element: lz(RecommendationsPage) },

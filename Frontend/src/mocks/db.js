@@ -2,12 +2,12 @@
  * In-memory "database" for MSW handlers. Mutated by POST/PATCH/DELETE calls so
  * the whole app behaves like a real backend during development.
  */
-import { seedUsers } from '@admission-co-pilot/shared/seed/users.js'
-import { publicUniversities } from '@admission-co-pilot/shared/seed/publicUniversityData.js'
-import { privateUniversities } from '@admission-co-pilot/shared/seed/privateUniversities.js'
-import { questionReviews } from '@admission-co-pilot/shared/seed/questions.js'
-import { tests, attempts } from '@admission-co-pilot/shared/seed/tests.js'
-import { circulars } from '@admission-co-pilot/shared/seed/circulars.js'
+import { seedUsers } from '@shared/seed/users'
+import { publicUniversities } from '@shared/seed/publicUniversityData'
+import { privateUniversities } from '@shared/seed/privateUniversities'
+import { questionReviews } from '@shared/seed/questions'
+import { tests, attempts } from '@shared/seed/tests'
+import { circulars } from '@shared/seed/circulars'
 
 /**
  * localStorage key for the mock DB snapshot.

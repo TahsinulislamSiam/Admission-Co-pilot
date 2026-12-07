@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, __dirname, '');
+  const env = loadEnv(mode, process.cwd(), '');
 
   const assistantPort = env.ASSISTANT_PORT || '8787';
   const liveAssistant = env.VITE_ASSISTANT_MODE === 'live';
@@ -35,18 +35,17 @@ export default defineConfig(({ mode }) => {
     : {};
 
   return {
-    root: __dirname,
-    envDir: __dirname,
-    build: { outDir: path.resolve(__dirname, 'dist'), emptyOutDir: true },
     plugins: [react()],
 
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),
+        '@shared': path.resolve(__dirname, '../Shared/fixtures'),
       },
     },
 
     server: {
+      fs: { allow: [__dirname, path.resolve(__dirname, '../Shared')] },
       port: 5173,
 
       // Assistant API proxy
@@ -54,7 +53,7 @@ export default defineConfig(({ mode }) => {
         ...dbProxy,
         ...(liveAssistant
           ? {
-              // live mode: Gemini streaming proxy (Backend/server/index.js, `npm run dev:server`)
+              // live mode: API proxy (Backend/server/index.js, run `npm run dev` in Backend/)
               '/api/assistant': {
                 target: `http://localhost:${assistantPort}`,
                 changeOrigin: true,
@@ -64,7 +63,7 @@ export default defineConfig(({ mode }) => {
               '/api/health': `http://localhost:${assistantPort}`,
             }
           : {
-              // default: Gemini server (Backend/server/gemini.js, `npm run server`)
+              // default: Gemini server (Backend/server/gemini.js, `npm run dev:gemini`)
               '/api/assistant/chat': 'http://localhost:3001',
               // Postgres health (Backend/server/db.js) lives on the same API server.
               '/api/db': `http://localhost:${assistantPort}`,
@@ -75,8 +74,7 @@ export default defineConfig(({ mode }) => {
 
     test: {
       environment: 'jsdom',
-      include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}', '../Backend/server/**/*.{test,spec}.{js,jsx,ts,tsx}'],
-      setupFiles: [path.resolve(__dirname, 'vitest.setup.js')],
+      setupFiles: ['./vitest.setup.js'],
       globals: true,
       css: true,
       // heavy pages (charts, MSW round-trips) exceed 5s when all files run in parallel

@@ -8,7 +8,7 @@
  * The knowledge base is written with bilingual ({ bn, en }) text, which we
  * flatten into two readable blocks for the system prompt.
  */
-import { knowledgeBase } from '@admission-co-pilot/shared/seed/assistant.js'
+import { knowledgeBase } from '../../Shared/fixtures/seed/assistant.js'
 
 const sourceLabel = (label, lang) =>
   typeof label === 'string' ? label : label?.[lang] || label?.en || label?.bn || ''

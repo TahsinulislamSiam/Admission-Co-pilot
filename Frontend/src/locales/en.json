@@ -64,7 +64,8 @@
     "mail": "Support",
     "professors": "Faculty Directory",
     "newspaper": "Newspaper",
-    "rankings": "Rankings"
+    "rankings": "Rankings",
+    "platform": "Platform"
   },
   "landing": {
     "badge": "AI-powered admission guidance",
@@ -926,5 +927,22 @@
     "errorTitle": "Could not load the news",
     "errorBody": "Check the connection and hit refresh.",
     "disclaimer": "Headlines come straight from each publisher's feed — open the source site to read the full report."
+  },
+  "platform": {
+    "title": "Platform",
+    "subtitle": "Coaching and admission platforms in Bangladesh, with their focus areas, locations and official links",
+    "noticeTitle": "About this list",
+    "searchPlaceholder": "Search a platform, focus or area",
+    "count": "{{shown}} of {{total}} platforms",
+    "allFocus": "All",
+    "emptyTitle": "No platform matches",
+    "emptyDesc": "Try another keyword or clear the focus filter.",
+    "notVerified": "Rate not verified",
+    "sampleRate": "Sample",
+    "officialSite": "Official platform",
+    "searchOfficial": "Find official site",
+    "source": "Source",
+    "claimedResults": "Published claims (not a rate)",
+    "datasetMeta": "Research dataset created {{date}}. Verify details with the platform before relying on them."
   }
 }

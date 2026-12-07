@@ -1,17 +1,17 @@
 /**
  * Load the mock seed data into Neon. Idempotent (upserts), safe to re-run.
  *   npm run db:seed
- * Run with Node; seed imports use explicit workspace exports.
+ * Run via vite-node because the seed modules use extensionless imports.
  */
 import bcrypt from 'bcryptjs'
 import { sql } from 'drizzle-orm'
 import { db, schema } from '../server/db/index.js'
-import { seedUsers } from '@admission-co-pilot/shared/seed/users.js'
-import { publicUniversities } from '@admission-co-pilot/shared/seed/publicUniversityData.js'
-import { privateUniversities } from '@admission-co-pilot/shared/seed/privateUniversities.js'
-import { questionReviews } from '@admission-co-pilot/shared/seed/questions.js'
-import { tests, attempts } from '@admission-co-pilot/shared/seed/tests.js'
-import { circulars } from '@admission-co-pilot/shared/seed/circulars.js'
+import { seedUsers } from '../../Shared/fixtures/seed/users.js'
+import { publicUniversities } from '../../Shared/fixtures/seed/publicUniversityData.js'
+import { privateUniversities } from '../../Shared/fixtures/seed/privateUniversities.js'
+import { questionReviews } from '../../Shared/fixtures/seed/questions.js'
+import { tests, attempts } from '../../Shared/fixtures/seed/tests.js'
+import { circulars } from '../../Shared/fixtures/seed/circulars.js'
 
 if (!db) {
   console.error('DATABASE_URL is not set in .env')

@@ -14,7 +14,7 @@ import {
   Info,
 } from 'lucide-react'
 import { usePublicUniversity } from '../hooks/useUniversities'
-import { publicUniversitiesMeta } from '@admission-co-pilot/shared/seed/publicUniversityData.js'
+import { publicUniversitiesMeta } from '@shared/seed/publicUniversityData.js'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { PageLoader } from '@/components/common/Loader'

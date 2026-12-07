@@ -5,7 +5,7 @@
  * to the UI. When a real backend exists, this logic moves server-side and the
  * UI keeps consuming the same response shape.
  */
-import { tests as allTests } from '@admission-co-pilot/shared/seed/tests.js'
+import { tests as allTests } from '@shared/seed/tests'
 
 const allTestById = (id) => allTests.find((t) => t.id === id) || null
 

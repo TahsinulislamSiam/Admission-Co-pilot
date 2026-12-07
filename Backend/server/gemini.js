@@ -10,11 +10,11 @@
  *  3. Everything else is answered from general knowledge, marked as unverified.
  *  4. If OpenAI is unreachable -> keyword match on the knowledge base, else no_record.
  */
-import '../config/loadEnv.js'
+import 'dotenv/config'
 import express from 'express'
-import { knowledgeBase } from '@admission-co-pilot/shared/seed/assistant.js'
-import { publicUniversities } from '@admission-co-pilot/shared/seed/publicUniversities.js'
-import { privateUniversities } from '@admission-co-pilot/shared/seed/privateUniversities.js'
+import { knowledgeBase } from '../../Shared/fixtures/seed/assistant.js'
+import { publicUniversities } from '../../Shared/fixtures/seed/publicUniversities.js'
+import { privateUniversities } from '../../Shared/fixtures/seed/privateUniversities.js'
 
 const PORT = process.env.PORT || 3001
 const TIMEOUT_MS = 9000 // stay under the UI's 10s limit

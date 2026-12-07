@@ -2,13 +2,13 @@ import { z } from 'zod'
 
 /** FR-1 — GPA must be 0–5 with up to 2 decimals. */
 export const gpaSchema = z.coerce
-  .number({ error: 'gpaRequired' })
+  .number({ invalid_type_error: 'gpaRequired' })
   .min(0, 'gpaRange')
   .max(5, 'gpaRange')
-  .multipleOf(0.01, 'gpaRange')
+  .step(0.01, 'gpaRange')
 
 export const budgetSchema = z.coerce
-  .number({ error: 'budgetMin' })
+  .number({ invalid_type_error: 'budgetMin' })
   .min(0, 'budgetMin')
   .max(10000000, 'budgetMax')
 
@@ -45,7 +45,7 @@ export const profileSchema = z.object({
   phone: z.string().optional(),
   sscGpa: gpaSchema,
   hscGpa: gpaSchema,
-  group: z.enum(['science', 'commerce', 'arts'], { error: () => 'groupRequired' }),
+  group: z.enum(['science', 'commerce', 'arts'], { errorMap: () => ({ message: 'groupRequired' }) }),
   budget: budgetSchema,
   preferredSubjects: z.array(z.string()).default([]),
   preferredCities: z.array(z.string()).default([]),

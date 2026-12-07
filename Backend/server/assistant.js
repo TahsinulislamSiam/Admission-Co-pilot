@@ -14,7 +14,7 @@
  *   event: error   data: {"message": "..."}
  */
 import { buildSystemPrompt, knownSources } from './prompt.js'
-import { knowledgeBase } from '@admission-co-pilot/shared/seed/assistant.js'
+import { knowledgeBase } from '../../Shared/fixtures/seed/assistant.js'
 
 // GEMINI_MODEL may hold a comma-separated list ("a,b"): tried in order, so one
 // overloaded or retired model does not take the assistant down. A single name
@@ -163,7 +163,7 @@ const statusFor = (text) => (String(text).includes(NO_RECORD) ? 'no_record' : 'o
  * Degraded answer built from the local verified knowledge base.
  *
  * When Gemini is unreachable, out of quota (429) or the key stops working, the
- * assistant still answers from `Shared/seed/assistant.js` — the same records
+ * assistant still answers from `src/mocks/seed/assistant.js` — the same records
  * the mock backend uses — instead of failing the whole chat. Nothing is made up:
  * if no record matches, this returns null and the caller reports the real error.
  */

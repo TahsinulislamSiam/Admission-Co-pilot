@@ -3,8 +3,8 @@
  * Scores university-department pairs against the student profile and returns
  * the top 10 with match reasons, total cost and eligibility badges.
  */
-import { publicUniversities } from '@admission-co-pilot/shared/seed/publicUniversityData.js'
-import { privateUniversities } from '@admission-co-pilot/shared/seed/privateUniversities.js'
+import { publicUniversities } from '@shared/seed/publicUniversityData'
+import { privateUniversities } from '@shared/seed/privateUniversities'
 
 /**
  * @param {object} profile - { sscGpa, hscGpa, group, budget, preferredSubjects, preferredCities, needsHostel }

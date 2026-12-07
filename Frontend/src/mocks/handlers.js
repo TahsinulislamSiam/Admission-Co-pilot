@@ -6,9 +6,9 @@ import { http, HttpResponse, delay } from 'msw'
 import db, { createAttemptId, persistDb } from './db'
 import { buildResult, buildDashboardAnalytics } from './engine/analysis'
 import { buildRecommendations } from './engine/recommendations'
-import { knowledgeBase, suggestedQuestions } from '@admission-co-pilot/shared/seed/assistant.js'
+import { knowledgeBase, suggestedQuestions } from '@shared/seed/assistant'
 import { ASSISTANT_TIMEOUT_MS, STORAGE_KEYS } from '@/lib/constants'
-import { publicUser } from '@admission-co-pilot/shared/seed/users.js'
+import { publicUser } from '@shared/seed/users'
 
 /** Emails are matched case-insensitively and trimmed, like a real backend. */
 const normalizeEmail = (value) => String(value ?? '').trim().toLowerCase()
@@ -617,7 +617,7 @@ export const adminHandlers = [
 export const handlers = [
   ...authHandlers,
   ...universityHandlers,
-  // Chat is served by the real backend (Backend/server/index.js -> Gemini); only the
+  // Chat is served by the real backend (server/index.js -> Gemini); only the
   // suggestions endpoint stays mocked.
   ...assistantHandlers.filter((h) => h.info.path !== '/api/assistant/chat'),
   ...recommendationHandlers,

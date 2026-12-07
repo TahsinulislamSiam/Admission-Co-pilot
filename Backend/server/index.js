@@ -14,7 +14,7 @@
  * AI logic lives in ./assistant.js, the database in ./db.js — this file only
  * wires them to HTTP.
  */
-import '../config/loadEnv.js'
+import 'dotenv/config'
 import express from 'express'
 import { chatHandler, suggestionsHandler } from './assistant.js'
 import { healthCheck, isConfigured, close as closeDb } from './db.js'
@@ -126,7 +126,8 @@ app.use((err, _req, res, _next) => {
 
 export default app
 
-const server = process.env.VERCEL ? null : app.listen(PORT, (err) => {
+if (process.env.VERCEL !== '1') {
+const server = app.listen(PORT, (err) => {
   if (err) {
     console.error(
       err.code === 'EADDRINUSE'
@@ -145,7 +146,6 @@ const server = process.env.VERCEL ? null : app.listen(PORT, (err) => {
 })
 
 const shutdown = () => {
-  if (!server) return
   server.close(async () => {
     await closeDb().catch(() => {})
     process.exit(0)
@@ -153,3 +153,5 @@ const shutdown = () => {
 }
 process.on('SIGINT', shutdown)
 process.on('SIGTERM', shutdown)
+
+}

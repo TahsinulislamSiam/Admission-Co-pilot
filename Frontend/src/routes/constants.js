@@ -17,6 +17,7 @@ export const ROUTES = {
   privateUniversityDetail: '/app/private-universities/:id',
   professors: '/app/professors',
   rankings: '/app/rankings',
+  platform: '/app/platform',
   compare: '/app/compare',
   assistant: '/app/assistant',
   recommendations: '/app/recommendations',

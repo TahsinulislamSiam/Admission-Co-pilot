@@ -18,7 +18,7 @@ describe('mock db seed versioning', () => {
   })
 
   it('refreshes seeded tables but keeps registered users on a version bump', async () => {
-    const { privateUniversities } = await import('@admission-co-pilot/shared/seed/privateUniversities.js')
+    const { privateUniversities } = await import('@shared/seed/privateUniversities.js')
     const expected = privateUniversities.reduce((n, u) => n + u.departments.length, 0)
 
     // Simulate what an older build wrote: no __seedVersion, fewer departments,

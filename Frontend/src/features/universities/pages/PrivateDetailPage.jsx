@@ -9,7 +9,7 @@ import {
   Info,
 } from 'lucide-react'
 import { usePrivateUniversity } from '../hooks/useUniversities'
-import { privateUniversitiesMeta } from '@admission-co-pilot/shared/seed/privateUniversities.js'
+import { privateUniversitiesMeta } from '@shared/seed/privateUniversities.js'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { PageLoader } from '@/components/common/Loader'
