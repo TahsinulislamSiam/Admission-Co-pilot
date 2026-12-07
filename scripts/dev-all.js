@@ -45,5 +45,5 @@ function shutdown(signal) {
 process.on('SIGINT', () => shutdown('SIGINT'))
 process.on('SIGTERM', () => shutdown('SIGTERM'))
 
-run('server', 'node', ['server/index.js'], '36')
-run('vite', 'npx', ['vite'], '32')
+run('server', 'npm', ['run', 'dev', '--workspace', '@admission-co-pilot/backend'], '36')
+run('vite', 'npm', ['run', 'dev', '--workspace', '@admission-co-pilot/frontend'], '32')
