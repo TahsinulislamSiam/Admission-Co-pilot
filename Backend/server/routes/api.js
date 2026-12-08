@@ -43,7 +43,7 @@ async function loadUser(req) {
   return row?.user ?? null
 }
 
-const requireUser = (admin) => async (req, res, next) => {
+export const requireUser = (admin) => async (req, res, next) => {
   req.user = await loadUser(req)
   if (!req.user) return fail(res, 401, 'unauthorized')
   if (admin && req.user.role !== 'admin') return fail(res, 403, 'forbidden')

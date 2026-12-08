@@ -51,6 +51,8 @@ export default defineConfig(({ mode }) => {
       // Assistant API proxy
       proxy: {
         ...dbProxy,
+        // Question-bank mock tests (Backend/server/routes/mocktest.js)
+        '/api/mocktest': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
         // RAG question search: server-side proxy in Backend/server/rag.js
         '/api/rag': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
         ...(liveAssistant

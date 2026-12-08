@@ -96,6 +96,18 @@ const byPath = (url) => {
       lastScore: 55,
     }
   if (path.startsWith('/users/me/attempts')) return [attempt]
+  if (path.startsWith('/mocktest/attempts'))
+    return { stats: { tests: 0, attempts: 0, bestPercentage: null }, weakChapters: [], attempts: [] }
+  if (path.startsWith('/mocktest/catalog'))
+    return {
+      subjects: [
+        {
+          subject: 'Physics',
+          count: 2,
+          papers: [{ paper: 'Paper 1', count: 2, chapters: [{ chapter: 'Vectors', count: 2 }] }],
+        },
+      ],
+    }
   if (path.startsWith('/tests')) return [
     {
       id: 't1',

@@ -30,6 +30,8 @@ const RecommendationsPage = lazy(() =>
   import('@/features/recommendations/pages/RecommendationsPage')
 )
 const TestListPage = lazy(() => import('@/features/mock-tests/pages/TestListPage'))
+const TestTakePage = lazy(() => import('@/features/mock-tests/pages/TestTakePage'))
+const AttemptResultPage = lazy(() => import('@/features/mock-tests/pages/AttemptResultPage'))
 const InstructionsPage = lazy(() => import('@/features/mock-tests/pages/InstructionsPage'))
 const TestEnginePage = lazy(() => import('@/features/mock-tests/pages/TestEnginePage'))
 const ResultPage = lazy(() => import('@/features/analysis/pages/ResultPage'))
@@ -105,6 +107,8 @@ export const router = createBrowserRouter([
           { path: 'ask', element: lz(AskPage) },
           { path: 'recommendations', element: lz(RecommendationsPage) },
           { path: 'tests', element: lz(TestListPage) },
+          { path: 'tests/take', element: lz(TestTakePage) },
+          { path: 'tests/attempts/:id', element: lz(AttemptResultPage) },
           { path: 'videos', element: lz(VideoSectionPage) },
           { path: 'newspaper', element: lz(NewspaperPage) },
           { path: 'mail', element: lz(StudentMailPage) },

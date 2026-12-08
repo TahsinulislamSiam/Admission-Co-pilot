@@ -1,45 +1,40 @@
-import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import {
-  FileStack,
-  Clock,
-  ListChecks,
-  Percent,
-  Users,
-  Trophy,
-  ChevronRight,
-} from 'lucide-react'
-import { useTests, useMyAttempts } from '../hooks/useTests'
+import { useTranslation } from 'react-i18next'
+import { FileStack, ListChecks, Trophy, ChevronRight, Target, PlayCircle } from 'lucide-react'
+import { useMockAttempts } from '../hooks/useMocktest'
+import { TestSetup } from '../components/TestSetup'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { SkeletonList } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/common/EmptyState'
+import { useMockSessionStore } from '@/store/mockSessionStore'
 import { useLocale } from '@/hooks/useLocale'
-import { ROUTES, route } from '@/routes/constants'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { formatDate } from '@/lib/utils'
 
-const difficultyVariant = { easy: 'success', medium: 'warning', hard: 'danger' }
-
-/** FR-6 — mock test list with stats and last result. */
+/** Mock tests: real stats, test setup, weak chapters and attempt history. */
 export default function TestListPage() {
   useDocumentTitle('nav.mockTests')
   const { t } = useTranslation()
-  const { loc } = useLocale()
-  const { data: tests = [], isLoading } = useTests()
-  const { data: attempts = [] } = useMyAttempts()
+  const { lang } = useLocale()
+  const { data, isLoading, isError, refetch } = useMockAttempts()
+  const hasRunning = useMockSessionStore((s) => Boolean(s.session))
 
-  if (isLoading) return <SkeletonList count={4} className="h-28" />
+  const stats = data?.stats
+  const attempts = data?.attempts ?? []
+  const weak = data?.weakChapters ?? []
 
-  const lastAttemptFor = (testId) =>
-    [...attempts].reverse().find((a) => a.testId === testId)
-
-  const bestScoreFor = (testId) => {
-    const list = attempts.filter((a) => a.testId === testId)
-    return list.length ? Math.max(...list.map((a) => a.percentage)) : null
-  }
-
-  const bestOverall = attempts.length ? Math.max(...attempts.map((a) => a.percentage)) : null
+  const cards = [
+    { icon: FileStack, label: t('tests.title'), value: stats?.tests ?? 0, tone: 'bg-sky-100 text-sky-800' },
+    { icon: ListChecks, label: t('tests.attempts'), value: stats?.attempts ?? 0, tone: 'bg-brand-50 text-brand-700' },
+    {
+      icon: Trophy,
+      label: t('tests.bestScore'),
+      value: stats?.bestPercentage == null ? '—' : `${stats.bestPercentage}%`,
+      tone: 'bg-accent-100 text-accent-800',
+    },
+  ]
 
   return (
     <div className="space-y-6">
@@ -53,12 +48,20 @@ export default function TestListPage() {
         </div>
       </div>
 
+      {hasRunning && (
+        <Card className="border-amber-200 bg-amber-50">
+          <CardContent className="flex flex-wrap items-center gap-3 py-3 text-sm text-amber-900">
+            <PlayCircle className="h-5 w-5" aria-hidden />
+            <span className="flex-1">{t('mocktest.unfinished')}</span>
+            <Link to="/app/tests/take">
+              <Button size="sm">{t('tests.resume')}</Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          { icon: FileStack, label: t('tests.title'), value: tests.length, tone: 'bg-sky-100 text-sky-800' },
-          { icon: ListChecks, label: t('tests.attempts'), value: attempts.length, tone: 'bg-brand-50 text-brand-700' },
-          { icon: Trophy, label: t('tests.bestScore'), value: bestOverall == null ? '—' : `${bestOverall}%`, tone: 'bg-accent-100 text-accent-800' },
-        ].map(({ icon: Icon, label, value, tone }) => (
+        {cards.map(({ icon: Icon, label, value, tone }) => (
           <Card key={label} className="shadow-md shadow-slate-900/5">
             <CardContent className="flex items-center gap-4 py-4">
               <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
@@ -66,115 +69,86 @@ export default function TestListPage() {
               </span>
               <div>
                 <p className="text-xs text-slate-500">{label}</p>
-                <p className="mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
+                <p className="mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">{isLoading ? '…' : value}</p>
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
 
-      {tests.length === 0 ? (
+      <TestSetup />
+
+      {weak.length > 0 && (
         <Card className="shadow-md shadow-slate-900/5">
-          <EmptyState icon={FileStack} title={t('dashboard.noData')} description={t('dashboard.noDataDesc')} />
+          <CardContent className="space-y-3 py-5">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+              <Target className="h-5 w-5 text-rose-600" aria-hidden />
+              {t('mocktest.weakTitle')}
+            </h2>
+            <p className="text-sm text-slate-500">{t('mocktest.weakHint')}</p>
+            <ul className="divide-y divide-slate-100">
+              {weak.map((w) => (
+                <li key={`${w.subject}-${w.chapter}`} className="flex flex-wrap items-center gap-2 py-2 text-sm">
+                  <span className="min-w-0 flex-1 break-words font-medium text-slate-800">{w.chapter}</span>
+                  <Badge>{w.subject}</Badge>
+                  <span className="tabular-nums text-slate-500">
+                    {w.correct}/{w.total}
+                  </span>
+                  <Badge variant={w.accuracy < 40 ? 'danger' : 'warning'}>{w.accuracy}%</Badge>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
         </Card>
-      ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {tests.map((test) => {
-            const last = lastAttemptFor(test.id)
-            const best = bestScoreFor(test.id)
-            const count = attempts.filter((a) => a.testId === test.id).length
-            return (
-              <Card key={test.id} className="flex flex-col shadow-md shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
-                <CardContent className="flex flex-1 flex-col">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="text-base font-semibold text-slate-800">{loc(test.title)}</h3>
-                      <p className="mt-0.5 text-xs text-slate-500">{loc(test.subject)}</p>
-                    </div>
-                    <Badge variant={difficultyVariant[test.difficulty] ?? 'default'}>
-                      {test.difficulty
-                        ? t(
-                            `tests.difficulty${test.difficulty.charAt(0).toUpperCase()}${test.difficulty.slice(1)}`
-                          )
-                        : t('tests.difficultyMedium')}
-                    </Badge>
-                  </div>
-
-                  {/* stats */}
-                  <div className="mt-4 grid grid-cols-4 gap-2 rounded-lg bg-slate-50 px-3 py-2.5 text-center">
-                    <div>
-                      <ListChecks className="mx-auto h-4 w-4 text-brand-600" />
-                      <p className="mt-1 text-sm font-semibold text-slate-800">
-                        {test.questionIds?.length ?? test.questionCount ?? 0}
-                      </p>
-                      <p className="text-xs text-slate-400">{t('tests.questions')}</p>
-                    </div>
-                    <div>
-                      <Clock className="mx-auto h-4 w-4 text-brand-600" />
-                      <p className="mt-1 text-sm font-semibold text-slate-800">
-                        {Math.round(test.durationSec / 60)}
-                      </p>
-                      <p className="text-xs text-slate-400">{t('tests.minutes')}</p>
-                    </div>
-                    <div>
-                      <Percent className="mx-auto h-4 w-4 text-brand-600" />
-                      <p className="mt-1 text-sm font-semibold text-slate-800">0.25</p>
-                      <p className="text-xs text-slate-400">{t('tests.negativeMarking')}</p>
-                    </div>
-                    <div>
-                      <Users className="mx-auto h-4 w-4 text-brand-600" />
-                      <p className="mt-1 text-sm font-semibold text-slate-800">
-                        {(test.attemptsCount / 1000).toFixed(1)}k
-                      </p>
-                      <p className="text-xs text-slate-400">{t('tests.attempts')}</p>
-                    </div>
-                  </div>
-
-                  {/* last/best */}
-                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-                    <span>
-                      {t('tests.bestScore')}:{' '}
-                      <span className="font-semibold text-slate-700">
-                        {best != null ? `${best}%` : '—'}
-                      </span>
-                    </span>
-                    <span>
-                      {t('tests.attempts')}:{' '}
-                      <span className="font-semibold text-slate-700">{count}</span>
-                    </span>
-                  </div>
-
-                  {last && (
-                    <div className="mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-brand-50/50 px-3 py-2 text-xs">
-                      <Trophy className="h-3.5 w-3.5 text-accent-500" />
-                      <span className="text-slate-600">{t('tests.lastResult')}:</span>
-                      <span className="font-semibold text-brand-700">{last.percentage}%</span>
-                      <Link
-                        to={route(ROUTES.testResult, { attemptId: last.id })}
-                        className="ml-auto font-medium text-brand-700 hover:underline"
-                      >
-                        {t('tests.viewResult')}
-                      </Link>
-                    </div>
-                  )}
-
-                  <div className="mt-4 flex-1" />
-
-                  <Link to={route(ROUTES.testInstructions, { id: test.id })}>
-                    <Button
-                      className="w-full"
-                      variant={last ? 'secondary' : 'default'}
-                    >
-                      {t('tests.start')}
-                      <ChevronRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
       )}
+
+      <section aria-labelledby="history-h" className="space-y-3">
+        <h2 id="history-h" className="text-lg font-semibold text-slate-900">{t('mocktest.historyTitle')}</h2>
+        {isLoading ? (
+          <SkeletonList count={3} className="h-16" />
+        ) : isError ? (
+          <Card>
+            <CardContent className="flex flex-wrap items-center gap-3 text-sm text-rose-800" role="alert">
+              <span className="flex-1">{t('mocktest.errors.history')}</span>
+              <Button size="sm" variant="outline" onClick={() => refetch()}>{t('mocktest.retry')}</Button>
+            </CardContent>
+          </Card>
+        ) : attempts.length === 0 ? (
+          <Card className="shadow-md shadow-slate-900/5">
+            <EmptyState icon={FileStack} title={t('mocktest.emptyTitle')} description={t('mocktest.emptyDesc')} />
+          </Card>
+        ) : (
+          <ul className="space-y-2">
+            {attempts.map((a) => (
+              <li key={a.id}>
+                <Link
+                  to={`/app/tests/attempts/${a.id}`}
+                  className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-card transition hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-slate-900">
+                      {a.subject}
+                      {a.paper ? ` · ${a.paper}` : ''}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">
+                      {a.chapters.length ? a.chapters.join('، ') : t('mocktest.allChapters')}
+                    </p>
+                  </div>
+                  <Badge>{t(a.mode === 'exam' ? 'mocktest.exam' : 'mocktest.practice')}</Badge>
+                  <span className="text-xs text-slate-500">{formatDate(a.finishedAt, lang)}</span>
+                  <span className="text-sm tabular-nums text-slate-600">
+                    {a.correct}/{a.total}
+                  </span>
+                  <Badge variant={a.percentage >= 60 ? 'success' : a.percentage >= 40 ? 'warning' : 'danger'}>
+                    {a.percentage}%
+                  </Badge>
+                  <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   )
 }

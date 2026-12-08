@@ -4,7 +4,7 @@
  * already consumes stays in `data` (jsonb), so the API returns the same shapes
  * the MSW mocks did.
  */
-import { pgTable, text, boolean, timestamp, integer, jsonb, index } from 'drizzle-orm/pg-core'
+import { pgTable, text, boolean, timestamp, integer, real, jsonb, index } from 'drizzle-orm/pg-core'
 
 export const users = pgTable('users', {
   id: text('id').primaryKey(),
@@ -194,4 +194,38 @@ export const rankings = pgTable(
     index('rankings_university_idx').on(t.university),
     index('rankings_category_idx').on(t.category),
   ]
+)
+
+/**
+ * Finished question-bank practice/exam attempts. Only identifiers and results
+ * are stored: question text and solutions stay in the external question bank
+ * and are re-fetched by `document_id` when a past attempt is reviewed.
+ * `items` is [{ document_id, selected, status, chapter }].
+ */
+export const mockAttempts = pgTable(
+  'mock_attempts',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    subject: text('subject').notNull(),
+    paper: text('paper'),
+    chapters: jsonb('chapters').notNull(), // [] = all chapters
+    mode: text('mode').notNull(), // 'practice' | 'exam'
+    questionCount: integer('question_count').notNull(),
+    negativeMark: real('negative_mark').notNull().default(0),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }).notNull().defaultNow(),
+    durationSec: integer('duration_sec').notNull().default(0),
+    total: integer('total').notNull(),
+    correct: integer('correct').notNull(),
+    wrong: integer('wrong').notNull(),
+    skipped: integer('skipped').notNull(),
+    score: real('score').notNull(),
+    maxScore: real('max_score').notNull(),
+    percentage: real('percentage').notNull(),
+    items: jsonb('items').notNull(),
+  },
+  (t) => [index('mock_attempts_user_idx').on(t.userId, t.finishedAt)]
 )

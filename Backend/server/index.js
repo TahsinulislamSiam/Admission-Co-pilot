@@ -9,6 +9,7 @@
  *   GET  /api/assistant/health     assistant status (kept for older clients)
  *   GET  /api/assistant/suggestions  starter questions
  *   POST /api/assistant/chat       ask the assistant (JSON or SSE when stream)
+ *   /api/mocktest/*                question-bank mock tests (routes/mocktest.js)
  *   POST /api/rag                  question search via the external RAG API (./rag.js)
  *   GET  /api/db/health            Postgres connectivity check
  *
@@ -20,7 +21,8 @@ import express from 'express'
 import { chatHandler, suggestionsHandler } from './assistant.js'
 import { healthCheck, isConfigured, close as closeDb } from './db.js'
 import { hasDatabase } from './db/index.js'
-import apiRouter from './routes/api.js'
+import apiRouter, { requireUser } from './routes/api.js'
+import { createMocktestRouter } from './routes/mocktest.js'
 import { ragHandler } from './rag.js'
 
 const PORT = Number(process.env.ASSISTANT_PORT || process.env.PORT || 8787)
@@ -52,24 +54,30 @@ app.use((req, res, next) => {
 
 // --- simple per-IP rate limit, enough to stop runaway chat loops ---
 const WINDOW_MS = 60_000
-const MAX_PER_WINDOW = Number(process.env.ASSISTANT_RATE_LIMIT) || 20
-const hits = new Map()
 
-function rateLimit(req, res, next) {
-  const key = req.ip || 'unknown'
-  const now = Date.now()
-  const entry = hits.get(key)
-  if (!entry || entry.resetAt <= now) {
-    hits.set(key, { count: 1, resetAt: now + WINDOW_MS })
+/** Per-IP fixed-window limiter; each limiter keeps its own counters. */
+function makeRateLimit(max) {
+  const hits = new Map()
+  return (req, res, next) => {
+    const key = req.ip || 'unknown'
+    const now = Date.now()
+    const entry = hits.get(key)
+    if (!entry || entry.resetAt <= now) {
+      hits.set(key, { count: 1, resetAt: now + WINDOW_MS })
+      return next()
+    }
+    if (entry.count >= max) {
+      res.setHeader('Retry-After', Math.ceil((entry.resetAt - now) / 1000))
+      return res.status(429).json({ message: 'assistantRateLimited' })
+    }
+    entry.count += 1
     return next()
   }
-  if (entry.count >= MAX_PER_WINDOW) {
-    res.setHeader('Retry-After', Math.ceil((entry.resetAt - now) / 1000))
-    return res.status(429).json({ message: 'assistantRateLimited' })
-  }
-  entry.count += 1
-  return next()
 }
+
+const rateLimit = makeRateLimit(Number(process.env.ASSISTANT_RATE_LIMIT) || 20)
+// Practice mode grades one answer at a time, so mock tests need more headroom.
+const mocktestLimit = makeRateLimit(Number(process.env.MOCKTEST_RATE_LIMIT) || 120)
 
 /** Assistant provider status, without leaking the key. */
 const assistantStatus = () => ({
@@ -100,6 +108,7 @@ app.get('/api/db/health', async (_req, res) => {
 
 // --- accounts, universities, videos and mail (Postgres) ---
 if (hasDatabase) {
+  app.use('/api/mocktest', createMocktestRouter(requireUser, mocktestLimit))
   app.use('/api', apiRouter)
 } else {
   app.use('/api', (req, res, next) =>

@@ -25,6 +25,10 @@ Set these server-only variables (see `Backend/.env.example`; never prefix them w
 
 In development, leave `RAG_API_URL` empty to get a fixed sample response (mock mode; disabled in production). Run `npm run dev:all` from Frontend/ so `/api/rag` is proxied to the backend.
 
+## Mock tests (question bank)
+
+`/app/tests` builds practice and exam tests from the same external question bank (`RAG_API_URL` / `RAG_API_TOKEN`) through signed-in-only proxy routes under `/api/mocktest/*` (`Backend/server/routes/mocktest.js`). Finished attempts (ids and results only, never question text) are stored in the `mock_attempts` table, so run `npm run db:migrate` from Backend/ once (migration `0004_mock_attempts`). The routes need `DATABASE_URL`, and for local use `VITE_USE_DB=true` so you sign in against the real backend. With `RAG_API_URL` unset in development a small built-in fixture is served instead.
+
 ## Deployment
 
 The root Vercel configuration builds Frontend and exposes Backend through a small root API function adapter. Configure server secrets in Vercel project environment settings. No deployment is performed by this repository setup.
