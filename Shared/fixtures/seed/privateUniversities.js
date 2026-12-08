@@ -91,6 +91,8 @@ export const privateUniversities = (raw.universities || []).map((u) => {
     feeScheduleUrl: u.official_fee_schedule_url || null,
     sourceUrl: u.official_website || null,
     lastVerified: metadata.last_updated || null,
+    // Optional per-university note (e.g. why a band was revised)
+    costNote: u.cost_note || null,
     // Cost ranges (see notes above)
     costMin: uniRange.min,
     costMax: uniRange.max,

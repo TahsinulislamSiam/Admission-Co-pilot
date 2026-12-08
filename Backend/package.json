@@ -7,7 +7,7 @@
     "dev": "node server/index.js",
     "start": "node server/index.js",
     "dev:gemini": "node server/gemini.js",
-    "check": "node --check server/index.js && node --check server/gemini.js && node --check server/routes/api.js && node --check server/assistant.js && node --check server/db.js && node --check server/db/index.js && node --check server/db/schema.js",
+    "check": "node --check server/index.js && node --check server/gemini.js && node --check server/routes/api.js && node --check server/routes/fees.js && node --check server/routes/qsRankings.js && node --check server/lib/universityFees.js && node --check server/lib/qsRankings.js && node --check server/assistant.js && node --check server/db.js && node --check server/db/index.js && node --check server/db/schema.js",
     "test": "vitest run",
     "lint": "eslint \"server/**/*.{js,mjs}\" \"scripts/**/*.{js,mjs}\"",
     "db:check": "node scripts/db-check.js",

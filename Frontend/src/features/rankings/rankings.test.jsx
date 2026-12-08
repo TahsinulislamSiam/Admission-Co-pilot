@@ -13,7 +13,7 @@ import { RankingsPage } from './pages/RankingsPage'
 import { AdminRankingsPage } from '@/features/admin/pages/AdminRankingsPage'
 
 vi.mock('@/services/rankingService', () => ({
-  rankingService: { list: vi.fn(), create: vi.fn(), update: vi.fn(), remove: vi.fn() },
+  rankingService: { list: vi.fn(), qs: vi.fn(), create: vi.fn(), update: vi.fn(), remove: vi.fn() },
 }))
 
 const rows = [
@@ -60,6 +60,7 @@ beforeEach(async () => {
   vi.clearAllMocks()
   await i18n.changeLanguage('en')
   rankingService.list.mockResolvedValue(rows)
+  rankingService.qs.mockResolvedValue({ results: [] })
   rankingService.create.mockResolvedValue({ id: 'r3' })
   rankingService.update.mockResolvedValue({ id: 'r1' })
   rankingService.remove.mockResolvedValue({ deleted: true })
@@ -95,6 +96,79 @@ describe('RankingsPage', () => {
     renderPage(<RankingsPage />)
 
     expect(await screen.findByText('No rankings published yet')).toBeInTheDocument()
+  })
+})
+
+describe('RankingsPage with the QS feed', () => {
+  const qsPayload = {
+    source: 'qs',
+    label: 'QS World University Rankings 2027',
+    edition: 2027,
+    sourceUrl: 'https://www.topuniversities.com/world-university-rankings?countries=bd',
+    checkedAt: new Date(Date.now() - 3 * 3600e3).toISOString(),
+    counts: { ranked: 2, matched: 2, unmatched: 0 },
+    results: [
+      {
+        id: 'qs-1',
+        university: 'University of Dhaka',
+        shortName: 'DU',
+        universityId: 'du',
+        category: 'public',
+        city: 'Dhaka',
+        nationalRank: 1,
+        qsRank: 600,
+        qsBand: '=600',
+        score: 28.3,
+        sourceUrl: 'https://www.topuniversities.com/universities/university-dhaka',
+      },
+      {
+        id: 'qs-2',
+        university: 'North South University',
+        shortName: 'NSU',
+        universityId: 'nsu',
+        category: 'private',
+        city: 'Dhaka',
+        nationalRank: 3,
+        qsRank: 901,
+        qsBand: '901-950',
+        score: null,
+        sourceUrl: 'https://www.topuniversities.com/universities/north-south-university',
+      },
+    ],
+    error: null,
+  }
+
+  it('shows the QS edition, band and freshness instead of the stored table', async () => {
+    rankingService.qs.mockResolvedValue(qsPayload)
+    renderPage(<RankingsPage />)
+
+    expect(await screen.findByText(/QS World University Rankings 2027/)).toBeInTheDocument()
+    expect(screen.getByText('World =600')).toBeInTheDocument()
+    expect(screen.getByText('World 901-950')).toBeInTheDocument()
+    expect(screen.getByText(/3 hours ago/)).toBeInTheDocument()
+    expect(screen.getByText('28.3/100')).toBeInTheDocument()
+    // the stored scratch list is not shown when QS answered
+    expect(screen.queryByText('How to read this list')).not.toBeInTheDocument()
+  })
+
+  it('still filters by category on the QS rows', async () => {
+    rankingService.qs.mockResolvedValue(qsPayload)
+    const user = userEvent.setup()
+    renderPage(<RankingsPage />)
+    await screen.findByText('University of Dhaka')
+
+    await user.click(screen.getByRole('button', { name: 'Private' }))
+
+    await waitFor(() => expect(screen.queryByText('University of Dhaka')).not.toBeInTheDocument())
+    expect(screen.getByText('North South University')).toBeInTheDocument()
+  })
+
+  it('falls back to the stored list when QS returns nothing', async () => {
+    rankingService.qs.mockResolvedValue({ results: [], error: 'HTTP 403' })
+    renderPage(<RankingsPage />)
+
+    expect(await screen.findByText('How to read this list')).toBeInTheDocument()
+    expect(await screen.findByText('World #691')).toBeInTheDocument()
   })
 })
 

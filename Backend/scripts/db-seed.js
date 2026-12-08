@@ -12,6 +12,7 @@ import { privateUniversities } from '../../Shared/fixtures/seed/privateUniversit
 import { questionReviews } from '../../Shared/fixtures/seed/questions.js'
 import { tests, attempts } from '../../Shared/fixtures/seed/tests.js'
 import { circulars } from '../../Shared/fixtures/seed/circulars.js'
+import { seedVideos } from '../../Shared/fixtures/seed/videos.js'
 
 if (!db) {
   console.error('DATABASE_URL is not set in .env')
@@ -89,8 +90,34 @@ await upsert(
   { status: excluded('status'), data: excluded('data') }
 )
 
+// Starter YouTube lessons. Upserted on the id, so re-running never duplicates
+// them and an admin who deletes one gets it back only if it is still listed in
+// the seed file.
+await upsert(
+  schema.videos,
+  seedVideos.map((v) => ({
+    id: v.id,
+    title: v.title,
+    subject: v.subject,
+    topic: v.topic ?? '',
+    youtubeUrl: v.youtubeUrl,
+    youtubeId: v.youtubeId,
+    channel: v.channel ?? null,
+    createdAt: new Date(v.createdAt),
+  })),
+  {
+    title: excluded('title'),
+    subject: excluded('subject'),
+    topic: excluded('topic'),
+    youtubeUrl: excluded('youtube_url'),
+    youtubeId: excluded('youtube_id'),
+    channel: excluded('channel'),
+  }
+)
+
 console.log(
   `Seeded: ${seedUsers.length} users, ${uniRows.length} universities, ${questionReviews.length} questions, ` +
-    `${tests.length} tests, ${attempts.length} attempts, ${circulars.length} circulars`
+    `${tests.length} tests, ${attempts.length} attempts, ${circulars.length} circulars, ` +
+    `${seedVideos.length} videos`
 )
 process.exit(0)

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Building2, SearchX, Search } from 'lucide-react'
-import { usePrivateUniversities } from '../hooks/useUniversities'
+import { usePrivateUniversities, usePrivateLiveFees } from '../hooks/useUniversities'
 import { PrivateUniversityCard, DepartmentCard } from '../components/PrivateUniversityCard'
 import { SortSelect, CompareBar } from '../components/PublicFilters'
 import { Card } from '@/components/ui/Card'
@@ -36,6 +36,9 @@ export default function PrivateDirectoryPage() {
   const { loc } = useLocale()
   const navigate = useNavigate()
   const { data: universities = [], isLoading } = usePrivateUniversities()
+  // One request for every source; the server caches each page for 6 hours.
+  const { data: liveFees } = usePrivateLiveFees()
+  const feeById = (liveFees?.fees ?? []).reduce((acc, f) => ({ ...acc, [f.id]: f }), {})
 
   const [view, setView] = useState('byUniversity') // byUniversity | byDepartment
   const [search, setSearch] = useState('')
@@ -191,7 +194,7 @@ export default function PrivateDirectoryPage() {
           </p>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {uniList.map((u) => (
-              <PrivateUniversityCard key={u.id} university={u} />
+              <PrivateUniversityCard key={u.id} university={u} liveFee={feeById[u.id]} />
             ))}
           </div>
           {uniList.length === 0 && (

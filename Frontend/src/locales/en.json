@@ -356,6 +356,30 @@
     "estimatedDegreeCost": "Estimated total degree cost",
     "shortlistRank": "Ranked #{{rank}} in shortlist",
     "costNote": "About these cost estimates",
+    "live": {
+      "title": "Live fee check",
+      "checking": "Reading the university's own fee page…",
+      "checkedAt": "Read from the official page {{time}}",
+      "neverChecked": "Not read from the official page yet",
+      "viaReader": "read with a page renderer",
+      "refresh": "Check the fee page again",
+      "program": "Programme",
+      "perCredit": "Per credit",
+      "total": "Programme total",
+      "credits": "{{count}} credits",
+      "source": "Official fee page",
+      "disclaimer": "These figures come from the published fee page above; your final cost also depends on waivers, retakes and other charges.",
+      "fallback": "The official fee page could not be read, so no live figure is shown. Use the stored estimate and confirm with the university.",
+      "partialNote": "Only part of the fee schedule is published in the page text.",
+      "status": {
+        "live": "Live",
+        "stale": "Last known",
+        "partial": "Partly readable",
+        "manual": "Official page only",
+        "empty": "No fees found",
+        "unavailable": "Unavailable"
+      }
+    },
     "estimate": "estimate",
     "departments": "Departments",
     "detail": {
@@ -829,7 +853,8 @@
     "english": "English",
     "bangla": "Bangla",
     "ict": "ICT",
-    "gk": "General Knowledge"
+    "gk": "General Knowledge",
+    "motivation": "Motivation"
   },
   "videos": {
     "title": "Video Lessons",
@@ -885,9 +910,18 @@
   },
   "rankings": {
     "title": "University Rankings",
-    "subtitle": "Where Bangladeshi universities stand, category by category, with the source behind every position",
+    "subtitle": "Where Bangladeshi universities stand in the QS World University Rankings, updated automatically from QS",
     "noticeTitle": "How to read this list",
     "noticeBody": "Public and private universities are ranked separately. Rank 1 is the top of its own list. Admins type each position in from a published source — the app never estimates a rank.",
+    "qs": {
+      "sourceTitle": "Source: {{label}}",
+      "sourceBody": "Positions come straight from QS's published ranking data for Bangladesh and refresh on their own each day. The rank column is the order inside Bangladesh; the world column is the QS band (for example =600, 711-720 or 1401+). A university QS does not rank simply does not appear.",
+      "checkedAt": "Updated {{time}}",
+      "open": "Open the QS ranking",
+      "openProfile": "Open on QS",
+      "worldBand": "World {{band}}",
+      "unranked": "Not ranked by QS"
+    },
     "year": "Edition {{year}}",
     "emptyTitle": "No rankings published yet",
     "emptyBody": "An admin has not added any ranking rows. Positions appear here as soon as they do.",

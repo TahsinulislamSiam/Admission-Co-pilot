@@ -41,4 +41,23 @@ export const universityService = {
       throw normalizedError(e)
     }
   },
+
+  /** Live fee check: figures read from the university's own fee page. */
+  async liveFees() {
+    try {
+      const { data } = await api.get('/universities/private/fees')
+      return data
+    } catch (e) {
+      throw normalizedError(e)
+    }
+  },
+
+  async liveFee(id) {
+    try {
+      const { data } = await api.get(`/universities/private/fees/${id}`)
+      return data
+    } catch (e) {
+      throw normalizedError(e)
+    }
+  },
 }

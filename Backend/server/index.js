@@ -10,6 +10,8 @@
  *   GET  /api/assistant/suggestions  starter questions
  *   POST /api/assistant/chat       ask the assistant (JSON or SSE when stream)
  *   /api/mocktest/*                question-bank mock tests (routes/mocktest.js)
+ *   GET  /api/universities/private/fees  live private-university fee check (routes/fees.js)
+ *   GET  /api/rankings/qs         QS World University Rankings for Bangladesh (routes/qsRankings.js)
  *   POST /api/rag                  question search via the external RAG API (./rag.js)
  *   GET  /api/db/health            Postgres connectivity check
  *
@@ -23,6 +25,8 @@ import { healthCheck, isConfigured, close as closeDb } from './db.js'
 import { hasDatabase } from './db/index.js'
 import apiRouter, { requireUser } from './routes/api.js'
 import { createMocktestRouter } from './routes/mocktest.js'
+import { createFeesRouter } from './routes/fees.js'
+import { createRankingsRouter } from './routes/qsRankings.js'
 import { ragHandler } from './rag.js'
 
 const PORT = Number(process.env.ASSISTANT_PORT || process.env.PORT || 8787)
@@ -105,6 +109,10 @@ app.get('/api/db/health', async (_req, res) => {
   const database = await healthCheck()
   res.status(database.ok ? 200 : 503).json(database)
 })
+
+// --- live fee check and QS rankings: public, need no database ---
+app.use('/api', createFeesRouter())
+app.use('/api', createRankingsRouter())
 
 // --- accounts, universities, videos and mail (Postgres) ---
 if (hasDatabase) {

@@ -4,7 +4,7 @@
     "country": "Bangladesh",
     "currency": "BDT",
     "cost_basis": "Estimated total undergraduate degree cost (tuition and typical academic fees where included by the source)",
-    "last_updated": "2026-11-15",
+    "last_updated": "2026-12-08",
     "ranking_note": "This is a practical shortlist, not an official UGC ranking. University order follows a 2026 comparison article; rankings vary by publisher and methodology.",
     "cost_note": "Department-level figures are indicative total-program planning estimates in BDT, not verified official quotations. They are approximate ranges and may differ from each university's current published fee schedule. Actual cost depends on credit requirements, admission fees, lab/studio fees, semester charges, retakes, waivers and scholarships. Confirm each department's current fee breakdown directly with the university before making a decision.",
     "sources": [
@@ -1161,8 +1161,8 @@
         "Public Health"
       ],
       "estimated_total_degree_cost_bdt": {
-        "min": 550000,
-        "max": 720000
+        "min": 900000,
+        "max": 1200000
       },
       "estimated_per_credit_fee_bdt": {
         "min": 4000,
@@ -1173,144 +1173,155 @@
         {
           "department": "Computer Science and Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 750000
+            "min": 1000000,
+            "max": 1180000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Software Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 750000
+            "min": 950000,
+            "max": 1120000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Information Technology and Management",
           "estimated_total_degree_cost_bdt": {
-            "min": 550000,
-            "max": 680000
+            "min": 900000,
+            "max": 1050000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Electrical and Electronic Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 650000,
-            "max": 800000
+            "min": 930000,
+            "max": 1080000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Business Administration",
           "estimated_total_degree_cost_bdt": {
-            "min": 500000,
-            "max": 650000
+            "min": 900000,
+            "max": 1050000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Textile Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 750000
+            "min": 920000,
+            "max": 1060000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Nutrition and Food Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 650000,
-            "max": 800000
+            "min": 950000,
+            "max": 1100000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Pharmacy",
           "estimated_total_degree_cost_bdt": {
-            "min": 800000,
-            "max": 950000
+            "min": 1100000,
+            "max": 1200000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "English",
           "estimated_total_degree_cost_bdt": {
-            "min": 450000,
-            "max": 580000
+            "min": 900000,
+            "max": 1000000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Law",
           "estimated_total_degree_cost_bdt": {
-            "min": 500000,
-            "max": 650000
+            "min": 950000,
+            "max": 1100000
           },
           "cost_type": "estimated_total_program_cost",
-          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately"
+          "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Civil Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 950000
+            "min": 940000,
+            "max": 1100000
           },
           "cost_type": "estimated_total_program_cost",
           "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
-          "basis": "Planning estimate derived from this university's existing cost bands for comparable programmes; not an official published total. Confirm the current fee breakdown with the university."
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Mechanical Engineering",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 950000
+            "min": 940000,
+            "max": 1100000
           },
           "cost_type": "estimated_total_program_cost",
           "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
-          "basis": "Planning estimate derived from this university's existing cost bands for comparable programmes; not an official published total. Confirm the current fee breakdown with the university."
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Architecture",
           "estimated_total_degree_cost_bdt": {
-            "min": 600000,
-            "max": 950000
+            "min": 980000,
+            "max": 1150000
           },
           "cost_type": "estimated_total_program_cost",
           "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
-          "basis": "Planning estimate derived from this university's existing cost bands for comparable programmes; not an official published total. Confirm the current fee breakdown with the university."
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Journalism and Mass Communication",
           "estimated_total_degree_cost_bdt": {
-            "min": 450000,
-            "max": 650000
+            "min": 900000,
+            "max": 1020000
           },
           "cost_type": "estimated_total_program_cost",
           "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
-          "basis": "Planning estimate derived from this university's existing cost bands for comparable programmes; not an official published total. Confirm the current fee breakdown with the university."
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         },
         {
           "department": "Public Health",
           "estimated_total_degree_cost_bdt": {
-            "min": 550000,
-            "max": 680000
+            "min": 900000,
+            "max": 1040000
           },
           "cost_type": "estimated_total_program_cost",
           "includes": "Indicative tuition and typical academic fees; confirm admission, lab, semester and other charges separately",
-          "basis": "Planning estimate derived from this university's existing cost bands for comparable programmes; not an official published total. Confirm the current fee breakdown with the university."
+          "basis": "Curated band for DIU revised on 8 December 2026: programme totals published by the university run from about BDT 7.9 lakh (BBA) to BDT 11.2 lakh (B.Pharm), and this row places the programme inside the 9-12 lakh band requested for the university. Confirm the current fee breakdown with DIU."
         }
-      ]
+      ],
+      "cost_note": "DIU total programme fee range 9,00,000-12,00,000 BDT (revised 8 December 2026). Published programme totals: B.Pharm 11,18,500; CSE 10,20,450; LLB 9,54,600; BBA 7,89,575."
     },
     {
       "rank_in_shortlist": 9,

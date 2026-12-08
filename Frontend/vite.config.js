@@ -51,6 +51,11 @@ export default defineConfig(({ mode }) => {
       // Assistant API proxy
       proxy: {
         ...dbProxy,
+        // Live fee check (Backend/server/routes/fees.js). Public and database-free,
+        // so it is proxied whenever a backend is running in development.
+        '/api/universities/private/fees': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
+        // QS World University Rankings feed (Backend/server/routes/qsRankings.js)
+        '/api/rankings/qs': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
         // Question-bank mock tests (Backend/server/routes/mocktest.js)
         '/api/mocktest': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
         // RAG question search: server-side proxy in Backend/server/rag.js

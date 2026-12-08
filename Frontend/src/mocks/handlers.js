@@ -148,6 +148,20 @@ export const authHandlers = [
 ]
 
 // ---------------------------------------------------------------- universities
+/** Standing-in answer for the live fee check in demo mode. */
+const mockFeeCheck = (u) => ({
+  id: u.id,
+  status: 'manual',
+  label: u.shortName?.en || u.name?.en || u.id,
+  sourceUrl: u.feeScheduleUrl || u.sourceUrl || null,
+  checkedAt: null,
+  currency: 'BDT',
+  programs: [],
+  summary: { programCount: 0, perCreditMin: null, perCreditMax: null, totalMin: null, totalMax: null },
+  note: 'Live fee checks run on the API server (npm run dev:all); this demo build shows the stored estimate.',
+  error: null,
+})
+
 export const universityHandlers = [
   http.get('/api/universities/public', ({ request }) => {
     const url = new URL(request.url)
@@ -169,6 +183,28 @@ export const universityHandlers = [
     const u = db.publicUniversities.find((x) => x.id === params.id)
     if (!u || u.published === false) return fail(404, 'notFound')
     return ok(u)
+  }),
+
+  // --- live fee check (the real one scrapes each university's fee page, which a
+  // service worker cannot do; the demo answers honestly instead of faking it) ---
+  http.get('/api/universities/private/fees', () =>
+    ok({
+      checkedAt: new Date().toISOString(),
+      cacheTtlMs: 0,
+      readerEnabled: false,
+      counts: { live: 0, manual: db.privateUniversities.length, unavailable: 0 },
+      fees: db.privateUniversities.map(mockFeeCheck),
+    })
+  ),
+
+  http.get('/api/universities/private/fees/:id', ({ params }) => {
+    const u = db.privateUniversities.find((x) => x.id === params.id)
+    return u ? ok(mockFeeCheck(u)) : fail(404, 'notFound')
+  }),
+
+  http.get('/api/universities/private/:id/fees', ({ params }) => {
+    const u = db.privateUniversities.find((x) => x.id === params.id)
+    return u ? ok(mockFeeCheck(u)) : fail(404, 'notFound')
   }),
 
   http.get('/api/universities/private/:id', ({ params }) => {
@@ -446,6 +482,54 @@ export const testHandlers = [
 
 // ---------------------------------------------------------------- admin
 export const adminHandlers = [
+  // ------------------------------------------------------------- video lessons
+  // The starter lessons ship in the seed (Shared/fixtures/seed/videos.js); the
+  // admin screens add and remove rows exactly like the real API does.
+  http.get('/api/videos', ({ request }) => {
+    const url = new URL(request.url)
+    const subject = (url.searchParams.get('subject') || '').trim()
+    const rows = subject ? db.videos.filter((v) => v.subject === subject) : db.videos
+    return ok([...rows].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))))
+  }),
+
+  http.post('/api/admin/videos', async ({ request }) => {
+    const user = authUser(request)
+    if (!user || user.role !== 'admin') return fail(403, 'forbidden')
+    const body = await request.json()
+    const title = String(body.title ?? '').trim()
+    const subject = String(body.subject ?? '').trim().toLowerCase()
+    const youtubeId = String(body.youtubeUrl ?? '').match(
+      /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/
+    )?.[1]
+    if (!title || !subject) return fail(400, 'titleAndSubjectRequired')
+    if (!youtubeId) return fail(400, 'invalidYoutubeUrl')
+
+    const video = {
+      id: `v-${Date.now()}`,
+      title,
+      subject,
+      topic: String(body.topic ?? '').trim(),
+      youtubeUrl: String(body.youtubeUrl).trim(),
+      youtubeId,
+      channel: body.channel ? String(body.channel).trim() : null,
+      addedBy: user.id,
+      createdAt: new Date().toISOString(),
+    }
+    db.videos.unshift(video)
+    persistDb()
+    return ok(video)
+  }),
+
+  http.delete('/api/admin/videos/:id', ({ request, params }) => {
+    const user = authUser(request)
+    if (!user || user.role !== 'admin') return fail(403, 'forbidden')
+    const index = db.videos.findIndex((v) => v.id === params.id)
+    if (index === -1) return fail(404, 'notFound')
+    db.videos.splice(index, 1)
+    persistDb()
+    return ok({ deleted: true })
+  }),
+
   // Circular upload -> simulated extraction progress (AI-1)
   http.post('/api/admin/circulars', async ({ request }) => {
     await delay(1000)

@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button'
 import { PageLoader } from '@/components/common/Loader'
 import { EmptyState } from '@/components/common/EmptyState'
 import { SourceLink, VerifiedBadge } from '@/components/common/SourceLink'
+import LiveFeePanel from '../components/LiveFeePanel'
 import { Table, THead, TBody, TR, TH, TD } from '@/components/ui/Table'
 import { useLocale } from '@/hooks/useLocale'
 import { formatBDT } from '@/lib/utils'
@@ -135,6 +136,9 @@ export default function PrivateDetailPage() {
         </CardContent>
       </Card>
 
+      {/* Live fee check: figures read from the university's own fee page */}
+      <LiveFeePanel uniId={u.id} />
+
       {/* Cost scope / caveat from the dataset */}
       {privateUniversitiesMeta.costNote && (
         <Card className="mt-6">
@@ -146,6 +150,11 @@ export default function PrivateDetailPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm leading-relaxed text-slate-600">{privateUniversitiesMeta.costNote}</p>
+            {u.costNote && (
+              <p className="mt-3 rounded-lg bg-brand-50/60 px-3 py-2 text-sm leading-relaxed text-slate-700">
+                {u.costNote}
+              </p>
+            )}
           </CardContent>
         </Card>
       )}

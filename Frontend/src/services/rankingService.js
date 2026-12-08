@@ -13,6 +13,16 @@ export const rankingService = {
     }
   },
 
+  /** QS World University Rankings for Bangladesh (read from QS by the server). */
+  async qs() {
+    try {
+      const { data } = await api.get('/rankings/qs')
+      return data
+    } catch (e) {
+      throw normalizedError(e)
+    }
+  },
+
   async create(payload) {
     try {
       const { data } = await api.post('/admin/rankings', payload)

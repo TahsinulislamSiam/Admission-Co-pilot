@@ -10,6 +10,23 @@ export function useRankings(category = 'all') {
   })
 }
 
+/**
+ * QS World University Rankings for Bangladesh.
+ *
+ * The server refreshes its copy of the QS data once a day, so a six-hour client
+ * poll is a cache hit almost every time and still picks up a new edition on the
+ * day it is published.
+ */
+export function useQsRankings() {
+  return useQuery({
+    queryKey: ['rankings', 'qs'],
+    queryFn: () => rankingService.qs(),
+    staleTime: 6 * 60 * 60 * 1000,
+    refetchInterval: 6 * 60 * 60 * 1000,
+    retry: 1,
+  })
+}
+
 export function useAddRanking() {
   const qc = useQueryClient()
   return useMutation({

@@ -35,6 +35,7 @@ export const SUBJECTS = [
   { value: 'bangla', label: 'Bangla' },
   { value: 'ict', label: 'ICT' },
   { value: 'gk', label: 'General Knowledge' },
+  { value: 'motivation', label: 'Motivation' },
 ]
 
 export const DEPARTMENT_NAMES = {

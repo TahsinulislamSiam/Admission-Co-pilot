@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Building2, MapPin, Wallet, Layers, Check, Scale, Trophy } from 'lucide-react'
+import { Building2, MapPin, Wallet, Layers, Check, Scale, Trophy, Activity } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -13,7 +13,7 @@ import toast from 'react-hot-toast'
 import { cn } from '@/lib/utils'
 
 /** Private university card (FR-3) with compare toggle + lowest cost + max waiver. */
-export function PrivateUniversityCard({ university: u }) {
+export function PrivateUniversityCard({ university: u, liveFee = null }) {
   const { t } = useTranslation()
   const { loc } = useLocale()
   const compareIds = useCompareStore((s) => s.ids)
@@ -24,6 +24,15 @@ export function PrivateUniversityCard({ university: u }) {
   const maxCost = Math.max(...u.departments.map((d) => d.costMax ?? d.totalCost))
   const formatRange = (min, max) =>
     min === max ? formatBDT(min) : `${formatBDT(min)} – ${formatBDT(max)}`
+
+  // Live figures only when the university's own page was actually read.
+  const live = liveFee?.status === 'live' || liveFee?.status === 'stale' ? liveFee : null
+  const livePerCredit =
+    live && live.summary?.perCreditMin != null
+      ? formatRange(live.summary.perCreditMin, live.summary.perCreditMax)
+      : null
+  const liveTotal =
+    live && live.summary?.totalMin != null ? formatRange(live.summary.totalMin, live.summary.totalMax) : null
 
   const handleCompare = () => {
     const result = toggleCompare(u.id)
@@ -68,6 +77,19 @@ export function PrivateUniversityCard({ university: u }) {
           <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
             <Trophy className="h-3 w-3 text-amber-500" />
             {t('universities.shortlistRank', { rank: u.rank })}
+          </p>
+        )}
+
+        {/* live fee read from the university's own page (when it is fetchable) */}
+        {(livePerCredit || liveTotal) && (
+          <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-emerald-700">
+            <Activity className="h-3 w-3" />
+            <span className="font-medium">{t('universities.live.status.live')}</span>
+            <span className="text-slate-500">
+              {livePerCredit
+                ? `${t('universities.live.perCredit')}: ${livePerCredit}`
+                : `${t('universities.live.total')}: ${liveTotal}`}
+            </span>
           </p>
         )}
 
