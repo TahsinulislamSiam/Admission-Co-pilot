@@ -51,6 +51,8 @@ export default defineConfig(({ mode }) => {
       // Assistant API proxy
       proxy: {
         ...dbProxy,
+        // RAG question search: server-side proxy in Backend/server/rag.js
+        '/api/rag': { target: `http://localhost:${assistantPort}`, changeOrigin: true },
         ...(liveAssistant
           ? {
               // live mode: API proxy (Backend/server/index.js, run `npm run dev` in Backend/)

@@ -9,6 +9,7 @@
  *   GET  /api/assistant/health     assistant status (kept for older clients)
  *   GET  /api/assistant/suggestions  starter questions
  *   POST /api/assistant/chat       ask the assistant (JSON or SSE when stream)
+ *   POST /api/rag                  question search via the external RAG API (./rag.js)
  *   GET  /api/db/health            Postgres connectivity check
  *
  * AI logic lives in ./assistant.js, the database in ./db.js — this file only
@@ -20,6 +21,7 @@ import { chatHandler, suggestionsHandler } from './assistant.js'
 import { healthCheck, isConfigured, close as closeDb } from './db.js'
 import { hasDatabase } from './db/index.js'
 import apiRouter from './routes/api.js'
+import { ragHandler } from './rag.js'
 
 const PORT = Number(process.env.ASSISTANT_PORT || process.env.PORT || 8787)
 const app = express()
@@ -89,6 +91,7 @@ app.get('/api/assistant/health', (_req, res) => {
 
 app.get('/api/assistant/suggestions', suggestionsHandler)
 app.post('/api/assistant/chat', rateLimit, chatHandler)
+app.post('/api/rag', rateLimit, ragHandler)
 
 app.get('/api/db/health', async (_req, res) => {
   const database = await healthCheck()
@@ -100,7 +103,7 @@ if (hasDatabase) {
   app.use('/api', apiRouter)
 } else {
   app.use('/api', (req, res, next) =>
-    req.path.startsWith('/assistant') || req.path === '/health' || req.path === '/db/health'
+    req.path.startsWith('/assistant') || req.path === '/rag' || req.path === '/health' || req.path === '/db/health'
       ? next()
       : res.status(503).json({ message: 'databaseNotConfigured' })
   )

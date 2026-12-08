@@ -14,6 +14,17 @@ Run `npm install`, `npm run dev`, `npm test`, or `npm run lint` from Backend/. C
 
 From Frontend/, run `npm run dev:all` to start Vite and both local API processes.
 
+## Question search (RAG)
+
+`/app/ask` ("Question Search" in the sidebar) calls an external RAG API through a server-side proxy, `POST /api/rag` (`Backend/server/rag.js`). The browser never sees the token.
+
+Set these server-only variables (see `Backend/.env.example`; never prefix them with `VITE_` or commit real values):
+
+- `RAG_API_URL` — base URL of the deployed RAG API.
+- `RAG_API_TOKEN` — the same value as that API's `API_TOKEN`.
+
+In development, leave `RAG_API_URL` empty to get a fixed sample response (mock mode; disabled in production). Run `npm run dev:all` from Frontend/ so `/api/rag` is proxied to the backend.
+
 ## Deployment
 
 The root Vercel configuration builds Frontend and exposes Backend through a small root API function adapter. Configure server secrets in Vercel project environment settings. No deployment is performed by this repository setup.

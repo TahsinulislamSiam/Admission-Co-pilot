@@ -25,6 +25,7 @@ const PrivateDirectoryPage = lazy(() =>
 const PrivateDetailPage = lazy(() => import('@/features/universities/pages/PrivateDetailPage'))
 const ComparePage = lazy(() => import('@/features/universities/pages/ComparePage'))
 const AssistantPage = lazy(() => import('@/features/assistant/pages/AssistantPage'))
+const AskPage = lazy(() => import('@/features/ask/pages/AskPage'))
 const RecommendationsPage = lazy(() =>
   import('@/features/recommendations/pages/RecommendationsPage')
 )
@@ -101,6 +102,7 @@ export const router = createBrowserRouter([
           { path: 'platform', element: lz(PlatformPage) },
           { path: 'compare', element: lz(ComparePage) },
           { path: 'assistant', element: lz(AssistantPage) },
+          { path: 'ask', element: lz(AskPage) },
           { path: 'recommendations', element: lz(RecommendationsPage) },
           { path: 'tests', element: lz(TestListPage) },
           { path: 'videos', element: lz(VideoSectionPage) },

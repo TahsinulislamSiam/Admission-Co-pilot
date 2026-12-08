@@ -20,6 +20,7 @@ export const ROUTES = {
   platform: '/app/platform',
   compare: '/app/compare',
   assistant: '/app/assistant',
+  ask: '/app/ask',
   recommendations: '/app/recommendations',
   tests: '/app/tests',
   videos: '/app/videos',

@@ -20,6 +20,7 @@ import {
   Newspaper,
   Trophy,
   Layers,
+  SearchCheck,
 } from 'lucide-react'
 import { ROUTES } from '@/routes/constants'
 import { useAuthStore } from '@/store/authStore'
@@ -44,6 +45,7 @@ const navGroups = [
   ],
   [
     { to: ROUTES.assistant, icon: MessagesSquare, key: 'nav.assistant' },
+    { to: ROUTES.ask, icon: SearchCheck, key: 'nav.ask' },
     { to: ROUTES.recommendations, icon: Sparkles, key: 'nav.recommendations' },
     { to: ROUTES.platform, icon: Layers, key: 'nav.platform' },
   ],

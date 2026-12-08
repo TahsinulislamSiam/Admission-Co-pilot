@@ -65,7 +65,8 @@
     "professors": "Faculty Directory",
     "newspaper": "Newspaper",
     "rankings": "Rankings",
-    "platform": "Platform"
+    "platform": "Platform",
+    "ask": "Question Search"
   },
   "landing": {
     "badge": "AI-powered admission guidance",
@@ -944,5 +945,32 @@
     "source": "Source",
     "claimedResults": "Published claims (not a rate)",
     "datasetMeta": "Research dataset created {{date}}. Verify details with the platform before relying on them."
+  },
+  "ask": {
+    "title": "Question Search",
+    "subtitle": "Ask a question in Bangla or English and see matching verified questions",
+    "label": "Your question",
+    "placeholder": "Type or paste a question… (Bangla or English)",
+    "ask": "Ask",
+    "searching": "Searching…",
+    "coldStartHint": "First search may take a little longer (up to ~30 seconds).",
+    "retry": "Try again",
+    "answerTitle": "AI answer",
+    "aiNote": "This answer is written by an AI model and may contain mistakes. Check it against the verified sources below.",
+    "noAnswer": "No answer was returned.",
+    "sourcesTitle": "Verified sources",
+    "sourcesHint": "Original records — the correct answers and solutions here are the trustworthy part.",
+    "noSources": "No matching questions were found.",
+    "correctAnswer": "Correct answer",
+    "correctOption": "(correct answer)",
+    "solution": "Solution",
+    "error": {
+      "timeout": "The search took too long. Please try again.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "invalid": "Please enter a question of up to 2000 characters.",
+      "rate": "Too many requests right now. Please wait a moment and try again.",
+      "config": "Question search is not available right now. Please try again later.",
+      "server": "Something went wrong on our side. Please try again in a moment."
+    }
   }
 }
