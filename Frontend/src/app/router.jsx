@@ -36,6 +36,8 @@ const InstructionsPage = lazy(() => import('@/features/mock-tests/pages/Instruct
 const TestEnginePage = lazy(() => import('@/features/mock-tests/pages/TestEnginePage'))
 const ResultPage = lazy(() => import('@/features/analysis/pages/ResultPage'))
 const VideoSectionPage = lazy(() => import('@/features/videos/pages/VideoSectionPage'))
+const WrittenExamsPage = lazy(() => import('@/features/written/pages/WrittenExamsPage'))
+const WrittenPaperPage = lazy(() => import('@/features/written/pages/WrittenPaperPage'))
 const NewspaperPage = lazy(() => import('@/features/news/pages/NewspaperPage'))
 const StudentMailPage = lazy(() => import('@/features/mail/pages/StudentMailPage'))
 const ProfessorsPage = lazy(() => import('@/features/professors/pages/ProfessorsPage'))
@@ -50,6 +52,7 @@ const RecordsPage = lazy(() => import('@/features/admin/pages/RecordsPage'))
 const QuestionReviewPage = lazy(() => import('@/features/admin/pages/QuestionReviewPage'))
 const AdminUsersPage = lazy(() => import('@/features/admin/pages/AdminUsersPage'))
 const AdminVideosPage = lazy(() => import('@/features/admin/pages/AdminVideosPage'))
+const AdminWrittenPage = lazy(() => import('@/features/admin/pages/AdminWrittenPage'))
 const AdminMailPage = lazy(() => import('@/features/admin/pages/AdminMailPage'))
 const AdminProfessorsPage = lazy(() => import('@/features/admin/pages/AdminProfessorsPage'))
 const AdminRankingsPage = lazy(() => import('@/features/admin/pages/AdminRankingsPage'))
@@ -109,6 +112,8 @@ export const router = createBrowserRouter([
           { path: 'tests', element: lz(TestListPage) },
           { path: 'tests/take', element: lz(TestTakePage) },
           { path: 'tests/attempts/:id', element: lz(AttemptResultPage) },
+          { path: 'written-exams', element: lz(WrittenExamsPage) },
+          { path: 'written-exams/:id', element: lz(WrittenPaperPage) },
           { path: 'videos', element: lz(VideoSectionPage) },
           { path: 'newspaper', element: lz(NewspaperPage) },
           { path: 'mail', element: lz(StudentMailPage) },
@@ -135,6 +140,7 @@ export const router = createBrowserRouter([
           { path: 'records', element: lz(RecordsPage) },
           { path: 'questions', element: lz(QuestionReviewPage) },
           { path: 'users', element: lz(AdminUsersPage) },
+          { path: 'written', element: lz(AdminWrittenPage) },
           { path: 'videos', element: lz(AdminVideosPage) },
           { path: 'mail', element: lz(AdminMailPage) },
           { path: 'professors', element: lz(AdminProfessorsPage) },

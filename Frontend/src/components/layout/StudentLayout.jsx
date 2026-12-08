@@ -11,6 +11,7 @@ import {
   MessagesSquare,
   Sparkles,
   FileStack,
+  PenLine,
   PlayCircle,
   LifeBuoy,
   LogOut,
@@ -51,6 +52,7 @@ const navGroups = [
   ],
   [
     { to: ROUTES.tests, icon: FileStack, key: 'nav.mockTests' },
+    { to: ROUTES.writtenExams, icon: PenLine, key: 'nav.writtenExams' },
     { to: ROUTES.videos, icon: PlayCircle, key: 'nav.videos' },
     { to: ROUTES.newspaper, icon: Newspaper, key: 'nav.newspaper' },
     { to: ROUTES.mail, icon: LifeBuoy, key: 'nav.mail' },

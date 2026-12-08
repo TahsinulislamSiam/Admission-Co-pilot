@@ -278,6 +278,8 @@ const AssistantPage = pick(await import('@/features/assistant/pages/AssistantPag
 const RecommendationsPage = pick(await import('@/features/recommendations/pages/RecommendationsPage'))
 const TestListPage = pick(await import('@/features/mock-tests/pages/TestListPage'))
 const VideoSectionPage = pick(await import('@/features/videos/pages/VideoSectionPage'))
+const WrittenExamsPage = pick(await import('@/features/written/pages/WrittenExamsPage'))
+const WrittenPaperPage = pick(await import('@/features/written/pages/WrittenPaperPage'))
 const NewspaperPage = pick(await import('@/features/news/pages/NewspaperPage'))
 const StudentMailPage = pick(await import('@/features/mail/pages/StudentMailPage'))
 const ProfessorsPage = pick(await import('@/features/professors/pages/ProfessorsPage'))
@@ -289,6 +291,7 @@ const RecordsPage = pick(await import('@/features/admin/pages/RecordsPage'))
 const QuestionReviewPage = pick(await import('@/features/admin/pages/QuestionReviewPage'))
 const AdminUsersPage = pick(await import('@/features/admin/pages/AdminUsersPage'))
 const AdminVideosPage = pick(await import('@/features/admin/pages/AdminVideosPage'))
+const AdminWrittenPage = pick(await import('@/features/admin/pages/AdminWrittenPage'))
 const AdminProfessorsPage = pick(await import('@/features/admin/pages/AdminProfessorsPage'))
 const AdminRankingsPage = pick(await import('@/features/admin/pages/AdminRankingsPage'))
 const AdminMailPage = pick(await import('@/features/admin/pages/AdminMailPage'))
@@ -308,6 +311,8 @@ const PAGES = [
   ['AssistantPage', AssistantPage, '/app/assistant'],
   ['RecommendationsPage', RecommendationsPage, '/app/recommendations'],
   ['TestListPage', TestListPage, '/app/tests'],
+  ['WrittenExamsPage', WrittenExamsPage, '/app/written-exams'],
+  ['WrittenPaperPage', WrittenPaperPage, '/app/written-exams/wp-phy1'],
   ['VideoSectionPage', VideoSectionPage, '/app/videos'],
   ['NewspaperPage', NewspaperPage, '/app/newspaper'],
   ['StudentMailPage', StudentMailPage, '/app/mail'],
@@ -318,6 +323,7 @@ const PAGES = [
   ['RecordsPage', RecordsPage, '/admin/records'],
   ['QuestionReviewPage', QuestionReviewPage, '/admin/questions'],
   ['AdminUsersPage', AdminUsersPage, '/admin/users'],
+  ['AdminWrittenPage', AdminWrittenPage, '/admin/written'],
   ['AdminVideosPage', AdminVideosPage, '/admin/videos'],
   ['AdminProfessorsPage', AdminProfessorsPage, '/admin/professors'],
   ['AdminRankingsPage', AdminRankingsPage, '/admin/rankings'],

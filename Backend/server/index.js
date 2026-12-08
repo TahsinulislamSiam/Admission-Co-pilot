@@ -10,6 +10,7 @@
  *   GET  /api/assistant/suggestions  starter questions
  *   POST /api/assistant/chat       ask the assistant (JSON or SSE when stream)
  *   /api/mocktest/*                question-bank mock tests (routes/mocktest.js)
+ *   /api/written/*                 written exams: read papers, upload a PDF answer sheet (routes/written.js)
  *   GET  /api/universities/private/fees  live private-university fee check (routes/fees.js)
  *   GET  /api/rankings/qs         QS World University Rankings for Bangladesh (routes/qsRankings.js)
  *   POST /api/rag                  question search via the external RAG API (./rag.js)
@@ -25,6 +26,7 @@ import { healthCheck, isConfigured, close as closeDb } from './db.js'
 import { hasDatabase } from './db/index.js'
 import apiRouter, { requireUser } from './routes/api.js'
 import { createMocktestRouter } from './routes/mocktest.js'
+import { createWrittenRouter } from './routes/written.js'
 import { createFeesRouter } from './routes/fees.js'
 import { createRankingsRouter } from './routes/qsRankings.js'
 import { ragHandler } from './rag.js'
@@ -117,6 +119,7 @@ app.use('/api', createRankingsRouter())
 // --- accounts, universities, videos and mail (Postgres) ---
 if (hasDatabase) {
   app.use('/api/mocktest', createMocktestRouter(requireUser, mocktestLimit))
+  app.use('/api/written', createWrittenRouter(requireUser))
   app.use('/api', apiRouter)
 } else {
   app.use('/api', (req, res, next) =>

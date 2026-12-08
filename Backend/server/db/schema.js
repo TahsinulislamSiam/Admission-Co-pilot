@@ -229,3 +229,81 @@ export const mockAttempts = pgTable(
   },
   (t) => [index('mock_attempts_user_idx').on(t.userId, t.finishedAt)]
 )
+
+/**
+ * Written exam section.
+ *
+ * A paper holds written questions; a student writes the answers by hand, scans
+ * them to one PDF and uploads it against the paper. `writtenFiles` keeps the PDF
+ * bytes in their own table (base64 in a text column, drizzle-portable on Neon) so
+ * listing submissions never pulls megabytes, while `writtenSubmissions` keeps the
+ * status, marks and feedback an admin reviews.
+ */
+export const writtenPapers = pgTable(
+  'written_papers',
+  {
+    id: text('id').primaryKey(),
+    title: text('title').notNull(),
+    subject: text('subject').notNull(),
+    paper: text('paper'), // e.g. "1st Paper"
+    instructions: text('instructions'),
+    durationMin: integer('duration_min'),
+    published: boolean('published').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('written_papers_subject_idx').on(t.subject)]
+)
+
+export const writtenQuestions = pgTable(
+  'written_questions',
+  {
+    id: text('id').primaryKey(),
+    paperId: text('paper_id')
+      .notNull()
+      .references(() => writtenPapers.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull().default(1),
+    prompt: text('prompt').notNull(),
+    marks: integer('marks').notNull().default(10),
+    guidance: text('guidance'),
+  },
+  (t) => [index('written_questions_paper_idx').on(t.paperId, t.position)]
+)
+
+export const writtenSubmissions = pgTable(
+  'written_submissions',
+  {
+    id: text('id').primaryKey(),
+    paperId: text('paper_id')
+      .notNull()
+      .references(() => writtenPapers.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: text('status').notNull().default('uploaded'), // 'uploaded' | 'reviewed'
+    fileName: text('file_name'),
+    fileSize: integer('file_size').notNull().default(0),
+    note: text('note'),
+    marksAwarded: integer('marks_awarded'),
+    maxMarks: integer('max_marks'),
+    feedback: text('feedback'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    reviewedBy: text('reviewed_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('written_submissions_user_idx').on(t.userId, t.createdAt),
+    index('written_submissions_paper_idx').on(t.paperId),
+  ]
+)
+
+/** The uploaded answer sheet itself: one PDF per submission. */
+export const writtenFiles = pgTable('written_files', {
+  submissionId: text('submission_id')
+    .primaryKey()
+    .references(() => writtenSubmissions.id, { onDelete: 'cascade' }),
+  mimeType: text('mime_type').notNull().default('application/pdf'),
+  sizeBytes: integer('size_bytes').notNull().default(0),
+  data: text('data').notNull(), // base64 of the uploaded PDF
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})

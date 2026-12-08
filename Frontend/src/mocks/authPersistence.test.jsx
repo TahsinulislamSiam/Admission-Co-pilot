@@ -100,6 +100,6 @@ describe('mock auth persistence', () => {
 
   it('keeps the built-in demo accounts usable', () => {
     expect(db.users.some((u) => u.email === 'student@example.com')).toBe(true)
-    expect(db.users.some((u) => u.email === 'admin@example.com')).toBe(true)
+    expect(db.users.some((u) => u.email === 'admin@gmail.com')).toBe(true)
   })
 })

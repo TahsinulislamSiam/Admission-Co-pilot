@@ -10,6 +10,8 @@ Run `npm install`, `npm run dev`, `npm run build`, `npm test`, or `npm run lint`
 
 Run `npm install`, `npm run dev`, `npm test`, or `npm run lint` from Backend/. Copy `.env.example` to `.env` and configure server credentials locally. Database commands include `npm run db:check`, `npm run db:generate`, and `npm run db:migrate`.
 
+Admin sign-in is set by `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `Backend/.env`: `npm run db:seed` creates or updates that account (password bcrypt-hashed, an existing account with the address is promoted, otherwise the seeded admin is renamed so its history stays attached). The demo build uses the same address; the student demo account stays `student@example.com`.
+
 ## Both services
 
 From Frontend/, run `npm run dev:all` to start Vite and both local API processes.
@@ -65,6 +67,21 @@ Settings (see `Backend/.env.example`): `QS_RANKING_NID` / `QS_RANKING_EDITION` p
 The Video section ships with fourteen public YouTube lessons (`Shared/fixtures/seed/videos.js`), so it is never empty on a fresh install. They are ordinary rows in the `videos` table, grouped by subject (math, physics, chemistry, english, general knowledge and motivation) and played in a YouTube embed.
 
 `npm run db:seed` from `Backend/` upserts them on their ids, so re-running never duplicates them. Admins add and remove lessons from Admin → Videos: the form accepts a full YouTube share link (the `?si=` tracking parameter is ignored) and stores only the 11-character video id.
+
+## Written exams
+
+`/app/written-exams` sits right after the mock tests. A student opens a practice paper, reads the written questions and **writes the answers by hand**, then scans every page into one PDF and uploads it. An admin opens the PDF from Admin → Written exams and records marks and feedback, which the student sees on the paper page.
+
+Server side (`Backend/server/routes/written.js`, mounted at `/api/written`, every route needs a signed-in user):
+
+- `GET /papers`, `GET /papers/:id` — published papers with their questions and the caller's submission
+- `POST /papers/:id/submission` — the PDF arrives as a **raw `application/pdf` body**; the `%PDF-` signature is checked, 8 MB is the ceiling, and a new upload replaces the previous sheet (which clears any earlier review)
+- `GET /submissions` (`?all=1` for admins), `GET /submissions/:id/file` (owner or admin), `DELETE /submissions/:id`
+- `PATCH /admin/submissions/:id` — marks and feedback; `POST /admin/papers` — add a paper with its questions
+
+Storage: `written_papers`, `written_questions`, `written_submissions` and `written_files` (migration `0005_written_exams`). The PDF bytes live in their own table so listing submissions never pulls megabytes. Three practice papers ship in `Shared/fixtures/seed/writtenExams.js`; `npm run db:seed` loads them.
+
+In demo mode (MSW) the same flow works, but the sheet stays in the browser and is not downloadable.
 
 ## Deployment
 

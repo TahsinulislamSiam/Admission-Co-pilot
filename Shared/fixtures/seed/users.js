@@ -1,6 +1,7 @@
 /**
  * Seed users for the mock API.
- * Login with: student@example.com / password123 or admin@example.com / admin123
+ * Login with: student@example.com / password123 or admin@gmail.com / admin123
+ * (the real backend admin is configurable: ADMIN_EMAIL / ADMIN_PASSWORD in Backend/.env)
  */
 export const seedUsers = [
   {
@@ -27,7 +28,7 @@ export const seedUsers = [
     id: 'u2',
     name: 'অ্যাডমিন',
     nameEn: 'Admin User',
-    email: 'admin@example.com',
+    email: 'admin@gmail.com',
     password: 'admin123',
     role: 'admin',
     token: 'mock-jwt-u2',

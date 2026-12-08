@@ -66,7 +66,8 @@
     "newspaper": "Newspaper",
     "rankings": "Rankings",
     "platform": "Platform",
-    "ask": "Question Search"
+    "ask": "Question Search",
+    "writtenExams": "Written Exams"
   },
   "landing": {
     "badge": "AI-powered admission guidance",
@@ -587,7 +588,8 @@
       "videos": "Videos",
       "mail": "Mail",
       "professors": "Professors",
-      "rankings": "Rankings"
+      "rankings": "Rankings",
+      "written": "Written exams"
     },
     "overview": {
       "title": "Overview",
@@ -842,6 +844,21 @@
         "universityRequired": "University name is required",
         "rankRequired": "A position of 1 or higher is required",
         "serverError": "Could not save. Check the database connection and try again."
+      }
+    },
+    "written": {
+      "title": "Written exam review",
+      "subtitle": "Uploaded answer sheets, newest first. Open the PDF, then record marks and feedback.",
+      "openSheet": "Open PDF",
+      "marks": "Marks",
+      "feedback": "Feedback",
+      "feedbackPlaceholder": "What was strong, what was missing",
+      "saveReview": "Save review",
+      "saved": "Review saved",
+      "emptyTitle": "No answer sheets yet",
+      "emptyBody": "Student uploads appear here as soon as they submit a written paper.",
+      "errors": {
+        "serverError": "Could not save the review."
       }
     }
   },
@@ -1115,5 +1132,52 @@
     "historyTitle": "Your tests",
     "emptyTitle": "No tests yet",
     "emptyDesc": "Set up your first test above. Your results will appear here."
+  },
+  "written": {
+    "title": "Written Exams",
+    "subtitle": "Read the written questions, write the answers on your own paper, then upload one scanned PDF. An admin reviews what you send.",
+    "backToList": "Back to written exams",
+    "how": {
+      "title": "How this section works",
+      "step1": "Open a paper and read every question carefully.",
+      "step2": "Write the answers by hand on your own paper and number them the same way.",
+      "step3": "Scan all pages into one PDF (under 8 MB) and upload it here — you can replace it until it is reviewed."
+    },
+    "emptyTitle": "No written papers yet",
+    "emptyBody": "An admin has not published a written paper yet. Papers appear here as soon as they do.",
+    "notFoundTitle": "Paper not found",
+    "notFoundBody": "This written paper is no longer available.",
+    "questions": "{{count}} questions",
+    "marks": "{{count}} marks total",
+    "minutes": "{{count}} minutes",
+    "questionsTitle": "Questions",
+    "questionMarks": "{{count}} marks",
+    "uploadTitle": "Upload your answer sheet",
+    "chooseFile": "Answer sheet (PDF)",
+    "fileHint": "One PDF containing every page you wrote. Maximum 8 MB.",
+    "noteLabel": "Note for the reviewer (optional)",
+    "notePlaceholder": "e.g. Handwritten, 4 pages, question 3 continues on page 4",
+    "uploadSheet": "Upload answer sheet",
+    "replaceSheet": "Replace answer sheet",
+    "viewSheet": "View my sheet",
+    "withdraw": "Withdraw",
+    "uploaded": "Answer sheet uploaded",
+    "withdrawn": "Submission withdrawn",
+    "submittedOn": "Uploaded {{date}}",
+    "reviewedMarks": "Reviewed: {{marks}} / {{total}}",
+    "openPaper": "Open paper",
+    "startPaper": "Start this paper",
+    "status": {
+      "notSubmitted": "Not submitted",
+      "uploaded": "Waiting for review",
+      "reviewed": "Reviewed"
+    },
+    "errors": {
+      "notAPdf": "Choose a PDF file.",
+      "fileTooLarge": "That PDF is larger than 8 MB. Compress it or scan at a lower quality.",
+      "fileRequired": "Choose a PDF to upload first.",
+      "notAPdf_server": "That file is not a PDF.",
+      "serverError": "Upload failed. Please try again."
+    }
   }
 }

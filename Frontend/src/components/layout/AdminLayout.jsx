@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   Users,
   Youtube,
+  PenLine,
   Mail,
   Trophy,
   LogOut,
@@ -29,6 +30,7 @@ const adminNav = [
   { to: ROUTES.adminProfessors, icon: GraduationCap, key: 'admin.nav.professors' },
   { to: ROUTES.adminRankings, icon: Trophy, key: 'admin.nav.rankings' },
   { to: ROUTES.adminUsers, icon: Users, key: 'admin.nav.users' },
+  { to: ROUTES.adminWritten, icon: PenLine, key: 'admin.nav.written' },
   { to: ROUTES.adminVideos, icon: Youtube, key: 'admin.nav.videos' },
   { to: ROUTES.adminMail, icon: Mail, key: 'admin.nav.mail' },
 ]

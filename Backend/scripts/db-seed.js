@@ -4,7 +4,7 @@
  * Run via vite-node because the seed modules use extensionless imports.
  */
 import bcrypt from 'bcryptjs'
-import { sql } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { db, schema } from '../server/db/index.js'
 import { seedUsers } from '../../Shared/fixtures/seed/users.js'
 import { publicUniversities } from '../../Shared/fixtures/seed/publicUniversityData.js'
@@ -13,6 +13,7 @@ import { questionReviews } from '../../Shared/fixtures/seed/questions.js'
 import { tests, attempts } from '../../Shared/fixtures/seed/tests.js'
 import { circulars } from '../../Shared/fixtures/seed/circulars.js'
 import { seedVideos } from '../../Shared/fixtures/seed/videos.js'
+import { writtenPapersSeed } from '../../Shared/fixtures/seed/writtenExams.js'
 
 if (!db) {
   console.error('DATABASE_URL is not set in .env')
@@ -41,6 +42,48 @@ await db
     }))
   )
   .onConflictDoNothing()
+
+/**
+ * Admin sign-in from the environment.
+ *
+ * Seeded users use demo addresses, so the account an operator actually logs in
+ * with is set separately: ADMIN_EMAIL / ADMIN_PASSWORD in Backend/.env. The
+ * password is hashed here, an existing account with that email is promoted, and
+ * otherwise the seeded admin is renamed so its data and references (circulars,
+ * reviews) stay attached instead of creating a second admin.
+ */
+const ensureAdmin = async () => {
+  const email = String(process.env.ADMIN_EMAIL ?? '').trim().toLowerCase()
+  const password = String(process.env.ADMIN_PASSWORD ?? '')
+  if (!email || !password) return null
+
+  const passwordHash = bcrypt.hashSync(password, 10)
+  const [existing] = await db.select().from(schema.users).where(eq(schema.users.email, email))
+
+  if (existing) {
+    await db.update(schema.users).set({ role: 'admin', passwordHash }).where(eq(schema.users.id, existing.id))
+    return { action: 'updated', email, id: existing.id }
+  }
+
+  const [seededAdmin] = await db.select().from(schema.users).where(eq(schema.users.role, 'admin'))
+  if (seededAdmin) {
+    await db.update(schema.users).set({ email, passwordHash }).where(eq(schema.users.id, seededAdmin.id))
+    return { action: 'renamed', email, id: seededAdmin.id }
+  }
+
+  await db.insert(schema.users).values({
+    id: 'u-admin',
+    email,
+    name: 'Admin',
+    nameEn: 'Admin User',
+    passwordHash,
+    role: 'admin',
+    profile: null,
+  })
+  return { action: 'created', email, id: 'u-admin' }
+}
+
+const admin = await ensureAdmin()
 
 const uniRows = [
   ...publicUniversities.map((u) => ({ ...u, type: 'public' })),
@@ -115,9 +158,53 @@ await upsert(
   }
 )
 
+// Written exam papers and their questions (the section a student uploads a PDF to).
+await upsert(
+  schema.writtenPapers,
+  writtenPapersSeed.map((p) => ({
+    id: p.id,
+    title: p.title,
+    subject: p.subject,
+    paper: p.paper ?? null,
+    instructions: p.instructions ?? null,
+    durationMin: p.durationMin ?? null,
+    published: p.published !== false,
+    createdAt: new Date(p.createdAt),
+  })),
+  {
+    title: excluded('title'),
+    subject: excluded('subject'),
+    paper: excluded('paper'),
+    instructions: excluded('instructions'),
+    durationMin: excluded('duration_min'),
+    published: excluded('published'),
+  }
+)
+
+await upsert(
+  schema.writtenQuestions,
+  writtenPapersSeed.flatMap((p) =>
+    (p.questions ?? []).map((q) => ({
+      id: q.id,
+      paperId: p.id,
+      position: q.position,
+      prompt: q.prompt,
+      marks: q.marks ?? 10,
+      guidance: q.guidance ?? null,
+    }))
+  ),
+  {
+    position: excluded('position'),
+    prompt: excluded('prompt'),
+    marks: excluded('marks'),
+    guidance: excluded('guidance'),
+  }
+)
+
 console.log(
   `Seeded: ${seedUsers.length} users, ${uniRows.length} universities, ${questionReviews.length} questions, ` +
     `${tests.length} tests, ${attempts.length} attempts, ${circulars.length} circulars, ` +
-    `${seedVideos.length} videos`
+    `${seedVideos.length} videos, ${writtenPapersSeed.length} written papers` +
+    (admin ? `, admin ${admin.action} (${admin.email})` : '')
 )
 process.exit(0)

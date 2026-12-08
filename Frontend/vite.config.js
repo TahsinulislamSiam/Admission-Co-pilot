@@ -26,6 +26,7 @@ export default defineConfig(({ mode }) => {
           '/api/admin/professors',
           '/api/rankings',
           '/api/admin/rankings',
+          '/api/written',
           '/api/news',
         ].map((p) => [
           p,

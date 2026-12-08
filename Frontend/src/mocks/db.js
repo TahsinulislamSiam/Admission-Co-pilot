@@ -9,6 +9,7 @@ import { questionReviews } from '@shared/seed/questions'
 import { tests, attempts } from '@shared/seed/tests'
 import { circulars } from '@shared/seed/circulars'
 import { seedVideos } from '@shared/seed/videos'
+import { writtenPapersSeed } from '@shared/seed/writtenExams'
 
 /**
  * localStorage key for the mock DB snapshot.
@@ -32,7 +33,7 @@ export const DB_STORAGE_KEY = 'acbd-mock-db'
  * /auth/register. Dropping it made every previously registered account vanish
  * (login then failed with "no account found with this email").
  */
-export const SEED_VERSION = 6
+export const SEED_VERSION = 7
 
 const seedSnapshot = () => ({
   __seedVersion: SEED_VERSION,
@@ -44,6 +45,13 @@ const seedSnapshot = () => ({
   attempts: JSON.parse(JSON.stringify(attempts)),
   circulars: JSON.parse(JSON.stringify(circulars)),
   videos: JSON.parse(JSON.stringify(seedVideos)),
+  writtenPapers: JSON.parse(JSON.stringify(writtenPapersSeed.map(({ questions: _q, ...p }) => p))),
+  writtenQuestions: JSON.parse(
+    JSON.stringify(
+      writtenPapersSeed.flatMap((p) => (p.questions ?? []).map((q) => ({ ...q, paperId: p.id })))
+    )
+  ),
+  writtenSubmissions: [],
 })
 
 const hasStorage = () => typeof window !== 'undefined' && !!window.localStorage

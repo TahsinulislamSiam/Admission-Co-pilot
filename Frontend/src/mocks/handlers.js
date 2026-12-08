@@ -3,6 +3,7 @@
  * Swap for a real API later without touching the UI: services keep the same paths.
  */
 import { http, HttpResponse, delay } from 'msw'
+import { writtenHandlers } from '@/features/written/mocks/writtenHandlers'
 import db, { createAttemptId, persistDb } from './db'
 import { buildResult, buildDashboardAnalytics } from './engine/analysis'
 import { buildRecommendations } from './engine/recommendations'
@@ -706,6 +707,7 @@ export const handlers = [
   ...assistantHandlers.filter((h) => h.info.path !== '/api/assistant/chat'),
   ...recommendationHandlers,
   ...testHandlers,
+  ...writtenHandlers,
   ...adminHandlers,
 ]
 
